@@ -2,8 +2,10 @@
 """Builds the static site. Edit the content below, then run: python3 build.py"""
 from html import escape as e
 from pathlib import Path
+import hashlib
 
 ROOT = Path(__file__).parent
+VER = hashlib.md5((ROOT/"assets/styles.css").read_bytes()+(ROOT/"assets/site.js").read_bytes()).hexdigest()[:8]
 EMAIL = "ammmayasser@gmail.com"
 PHONE = "+971 56 310 1572"
 PHONE_TEL = "+971563101572"
@@ -28,7 +30,7 @@ def page(slug, title, body, desc="Ammar Rakha — engineer, researcher and produ
 <meta name="description" content="{e(desc)}">
 <title>{e(title)}</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f0bc42'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%23171411'%3EAR%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/styles.css?v={VER}">
 </head>
 <body>
 <div class="shell">
@@ -50,7 +52,7 @@ def page(slug, title, body, desc="Ammar Rakha — engineer, researcher and produ
   <nav aria-label="Footer">{foot}</nav>
 </footer>
 </div>
-<script src="/assets/site.js"></script>
+<script src="/assets/site.js?v={VER}"></script>
 </body>
 </html>
 """

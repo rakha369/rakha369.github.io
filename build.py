@@ -457,9 +457,12 @@ def contact():
     body = f"""<section class="contact-section">
   <div>
     <p class="contact-label">Contact me</p>
-    <h1>Let’s talk shop.</h1>
-    <p class="contact-line">Products, research, judging or a business model that needs building. I’m in Dubai with a valid UAE visa.</p>
-    <button class="contact-chip" type="button" aria-label="Light up the chip">{CHIP_SVG.replace('viewBox="0 0 400 500"', 'viewBox="60 60 282 390"').replace('<rect width="400" height="500" fill="#f0bc42"/><rect width="400" height="500" fill="url(#dots)"/>', '')}</button>
+    <h1>Let’s have gahwa and talk.</h1>
+    <p class="contact-line">Looking to hire, or need something built? The dallah is warm and the dates are out.</p>
+    <div class="gahwa-wrap">
+      <button class="contact-art" type="button" aria-label="Pour a cup of Arabic coffee">{(ROOT/"partials/dallah.svg").read_text()}</button>
+      <span class="pour-hint" aria-hidden="true">Tap to pour</span>
+    </div>
     <div class="contact-actions">
       <a href="mailto:{EMAIL}">{EMAIL}</a>
       <a href="tel:{PHONE_TEL}">{PHONE}</a>

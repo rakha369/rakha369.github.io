@@ -33,6 +33,20 @@
     });
   }));
 
+  // gahwa pour
+  const art = document.querySelector('.contact-art');
+  if (art) {
+    const sec = art.closest('.contact-section');
+    let busy = false;
+    art.addEventListener('pointerenter', () => sec.classList.add('is-hot'));
+    art.addEventListener('pointerleave', () => sec.classList.remove('is-hot'));
+    art.addEventListener('click', () => {
+      if (busy) return; busy = true;
+      sec.classList.add('is-pouring');
+      setTimeout(() => { sec.classList.remove('is-pouring'); sec.classList.add('is-filled'); busy = false; }, 2300);
+    });
+  }
+
   // contact glow + chip follow the pointer
   const contact = document.querySelector('.contact-section');
   if (contact && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -44,7 +58,5 @@
     contact.addEventListener('pointerleave', () => {
       contact.style.setProperty('--mx', 0); contact.style.setProperty('--my', 0);
     });
-    const chip = contact.querySelector('.contact-chip');
-    if (chip) chip.addEventListener('click', () => contact.classList.toggle('is-hot'));
   }
 })();

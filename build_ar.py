@@ -41,7 +41,7 @@ def page(slug, title, body, desc="عمّار رخا: مهندس وباحث وي�
 <main>
 {body}
 </main>
-{site_footer("ar", foot)}
+{site_footer("ar", foot, slug == "")}
 </div>
 <script src="/assets/site.js?v={VER}"></script>
 </body>
@@ -225,13 +225,13 @@ def home():
     body = f"""<section class="hero-section">
   <div class="hero-copy">
     <p class="eyebrow">مهندس ورائد أعمال مصري. مقيم في الإمارات.</p>
-    <h1>أسوّي منتجات تبدا نبضة كهربائية… وتخلص خطط بزنس.</h1>
+    <h1>أسوّي منتجات تشتغل. وبعدين تتحوّل لخطط بزنس.</h1>
     <p class="hero-lede">أنا عمّار ياسر رخا، مهندس ورائد أعمال مصري مقيم في الإمارات. مهندس إلكترونيات واتصالات وباحث ماجستير في هندسة الحاسبات، وعندي أكثر من 3 سنين خبرة عملية في تطوير المنتجات في <b>AgriTech</b> و<b>SportsTech</b> و<b>EdTech</b>. أركّب الـIoT، وأدرّب الموديل، وبعدين أكتب البزنس موديل، عسب المشروع ما يتقاعد كسلايد في مشروع التخرج.</p>
     <div class="hero-actions"><a class="primary-action" href="/ar/projects/">شوف شغلي</a><a class="secondary-action" href="{RESUME}" target="_blank" rel="noopener">السيرة الذاتية</a></div>
   </div>
   <div class="hero-card">
     <img class="hero-photo" src="/assets/ammar.jpg" alt="صورة عمّار رخا" width="900" height="1350">
-    <div class="status-note"><span>الحالة الحين</span><strong>باحث ماجستير، أعلّم الـLLMs يصمّمون PCB</strong></div>
+    <div class="status-note"><span>الحالة الحين</span><strong>Product Owner، وعندي حياة استثنائية برّا الدوام</strong></div>
   </div>
 </section>
 """ + coffee_section("ar", False)

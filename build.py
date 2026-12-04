@@ -11,6 +11,7 @@ PHONE = "+971 56 310 1572"
 PHONE_TEL = "+971563101572"
 LINKEDIN = "https://www.linkedin.com/search/results/all/?keywords=Ammar%20Rakha"  # TODO: replace with profile URL
 RESUME = "/assets/Ammar_Rakha_CV.pdf"
+BOOKING = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Z07f9KlRQvCGbkPbzP6X5hbBIoga4ektjltDZhV3RY22hpIMsdf7-obQiCbmGB7JIDT0TymBt"  # Google Calendar booking page: Coffee with Ammar
 
 NAV = [("about", "About"), ("experience", "Experience"), ("projects", "Projects"),
        ("awards", "Awards"), ("education", "Education"), ("contact", "Contact")]
@@ -48,7 +49,7 @@ def page(slug, title, body, desc="Ammar Rakha — engineer, researcher and produ
 <main>
 {body}
 </main>
-{site_footer("en", foot)}
+{site_footer("en", foot, slug == "")}
 </div>
 <script src="/assets/site.js?v={VER}"></script>
 </body>
@@ -109,16 +110,16 @@ def uae_map(lang):
         svg = svg.replace("{" + k + "}", e(v))
     return svg
 
-def site_footer(lang, nav_html):
+def site_footer(lang, nav_html, with_map=False):
     a, b, c = FOOT_TXT[lang]
-    return f"""<footer class="site-footer">
+    return f"""<footer class="site-footer{' has-map' if with_map else ''}">
   <div class="foot-copy">
     <p class="section-kicker">{e(a)}</p>
     <p class="foot-line">{e(b)}</p>
     <nav aria-label="Footer">{nav_html}</nav>
     <p class="foot-copyright">{e(c)}</p>
   </div>
-  <div class="footer-map">{uae_map(lang)}</div>
+  {f'<div class="footer-map">{uae_map(lang)}</div>' if with_map else ''}
 </footer>"""
 
 COFFEE_TXT = {
@@ -153,7 +154,7 @@ def coffee_section(lang, page_title=True):
     <p class="contact-label">{t['label']}</p>
     <{tag} class="coffee-title">{t['title']}</{tag}>
     <p class="coffee-sub">{t['sub']}</p>
-    <a class="coffee-cta" href="mailto:{EMAIL}?subject={t['subject']}">{t['cta']}</a>
+    <a class="coffee-cta" href="{BOOKING}" target="_blank" rel="noopener">{t['cta']}</a>
     <div class="gahwa-wrap"><div class="contact-art">{art}</div></div>
     {extra}
   </div>
@@ -332,13 +333,13 @@ def home():
     body = f"""<section class="hero-section">
   <div class="hero-copy">
     <p class="eyebrow">Egyptian engineer & entrepreneur. Based in the UAE.</p>
-    <h1>I build products that start as an electric pulse and end up as business plans.</h1>
+    <h1>I build products that work. Then they end up as business plans.</h1>
     <p class="hero-lede">I’m Ammar Yasser Rakha, an Egyptian engineer and entrepreneur based in the UAE. I’m an ECE engineer and MSc researcher in Computer Engineering with 3+ years of hands-on product development across <b>AgriTech</b>, <b>SportsTech</b> and <b>EdTech</b>. I wire the IoT, train the model, then write the business model, so the project doesn’t retire as a graduation slide.</p>
     <div class="hero-actions"><a class="primary-action" href="/projects/">See the work</a><a class="secondary-action" href="{RESUME}" target="_blank" rel="noopener">Resume</a></div>
   </div>
   <div class="hero-card">
     <img class="hero-photo" src="/assets/ammar.jpg" alt="Portrait of Ammar Rakha" width="900" height="1350">
-    <div class="status-note"><span>Current status</span><strong>MSc researcher, teaching LLMs to design PCBs</strong></div>
+    <div class="status-note"><span>Current status</span><strong>Product Owner, with an extraordinary life outside work</strong></div>
   </div>
 </section>
 """ + coffee_section("en", False)

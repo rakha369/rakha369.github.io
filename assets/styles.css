@@ -342,7 +342,8 @@ html[dir=rtl] .dossier-masthead h1{line-height:1.1}
 .contact-section.is-home{min-height:0;padding:3rem 1rem 4.5rem;margin-top:1rem}
 
 /* footer with UAE map */
-.site-footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,25rem);gap:2rem;align-items:center;padding:2.5rem 0 3rem}
+.site-footer{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center;padding:2.5rem 0 3rem}
+.site-footer.has-map{grid-template-columns:minmax(0,1fr) minmax(0,25rem)}
 .foot-copy{display:grid;gap:.6rem;align-content:center}
 .foot-copy .section-kicker{margin:0}
 .foot-line{color:#312923;font-weight:700;font-size:1.05rem}
@@ -361,4 +362,4 @@ html[dir=rtl] .uae-map .map-label text{font-size:10px;font-weight:500}
 @keyframes pulse{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.6);opacity:0}}
 .uae-map .map-pin path{animation:pinbob 1.8s ease-in-out infinite}
 @keyframes pinbob{50%{transform:translateY(-3px)}}
-@media(max-width:860px){.site-footer{grid-template-columns:1fr}.footer-map{max-width:26rem}}
+@media(max-width:860px){.site-footer,.site-footer.has-map{grid-template-columns:1fr}.footer-map{max-width:26rem}}

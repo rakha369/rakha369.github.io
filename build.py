@@ -268,7 +268,7 @@ def home():
     <div class="hero-actions"><a class="primary-action" href="/projects/">See the work</a><a class="secondary-action" href="{RESUME}" target="_blank" rel="noopener">Resume</a></div>
   </div>
   <div class="hero-card">
-    <div class="hero-art">{CHIP_SVG}</div>
+    <img class="hero-photo" src="/assets/ammar.jpg" alt="Portrait of Ammar Rakha" width="900" height="1350">
     <div class="status-note"><span>Current status</span><strong>MSc researcher, teaching LLMs to design PCBs</strong></div>
   </div>
 </section>

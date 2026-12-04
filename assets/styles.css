@@ -66,6 +66,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero-lede{color:#312923;font-size:clamp(1.08rem,2vw,1.35rem);font-weight:650;line-height:1.65;margin-top:1.5rem;max-width:720px}
 .hero-card{position:relative;transform:rotate(2deg)}
 .hero-art{aspect-ratio:4/5;background:var(--yellow);border:3px solid var(--line);box-shadow:var(--shadow);overflow:hidden;display:block;width:100%}
+.hero-photo{aspect-ratio:4/5;background:var(--paper-strong);border:3px solid var(--line);box-shadow:var(--shadow);display:block;width:100%;height:auto;object-fit:cover;object-position:50% 18%}
 .hero-art svg{width:100%;height:100%;display:block}
 .status-note{position:absolute;right:-1rem;bottom:1.5rem;max-width:280px;background:var(--yellow);border:2px solid var(--line);box-shadow:5px 5px 0 var(--line);padding:1rem;transform:rotate(-5deg)}
 .status-note span,.project-card span.kind,.timeline-item span.org,.label-sm{display:block;color:var(--muted);font-size:.78rem;font-weight:950;text-transform:uppercase}

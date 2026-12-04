@@ -224,29 +224,15 @@ def home():
     feat = "".join(project_card(p) for p in PROJECTS[:4])
     body = f"""<section class="hero-section">
   <div class="hero-copy">
-    <p class="eyebrow">مهندس إلكترونيات واتصالات. دبي.</p>
-    <h1>أسوّي منتجات تبدا دوائر كهربائية… وتخلص خطط بزنس.</h1>
-    <p class="hero-lede">أنا عمّار ياسر رخا، مهندس إلكترونيات واتصالات وباحث ماجستير في هندسة الحاسبات، وعندي أكثر من 3 سنين خبرة عملية في تطوير المنتجات في <b>AgriTech</b> و<b>SportsTech</b> و<b>EdTech</b>. أركّب الـIoT، وأدرّب الموديل، وبعدين أكتب البزنس موديل، عسب المشروع ما يتقاعد كسلايد في مشروع التخرج.</p>
+    <p class="eyebrow">مهندس ورائد أعمال مصري. مقيم في الإمارات.</p>
+    <h1>أسوّي منتجات تبدا نبضة كهربائية… وتخلص خطط بزنس.</h1>
+    <p class="hero-lede">أنا عمّار ياسر رخا، مهندس ورائد أعمال مصري مقيم في الإمارات. مهندس إلكترونيات واتصالات وباحث ماجستير في هندسة الحاسبات، وعندي أكثر من 3 سنين خبرة عملية في تطوير المنتجات في <b>AgriTech</b> و<b>SportsTech</b> و<b>EdTech</b>. أركّب الـIoT، وأدرّب الموديل، وبعدين أكتب البزنس موديل، عسب المشروع ما يتقاعد كسلايد في مشروع التخرج.</p>
     <div class="hero-actions"><a class="primary-action" href="/ar/projects/">شوف شغلي</a><a class="secondary-action" href="{RESUME}" target="_blank" rel="noopener">السيرة الذاتية</a></div>
   </div>
   <div class="hero-card">
     <img class="hero-photo" src="/assets/ammar.jpg" alt="صورة عمّار رخا" width="900" height="1350">
     <div class="status-note"><span>الحالة الحين</span><strong>باحث ماجستير، أعلّم الـLLMs يصمّمون PCB</strong></div>
   </div>
-</section>
-<section class="stats-section wrap">
-  <a class="card stat-card" href="/ar/experience/"><div class="stat-card-copy"><strong>+3 سنين</strong><span>خبرة عملية في تطوير المنتجات في AgriTech وSportsTech وEdTech</span></div><div class="stat-card-foot">خبراتي <span>←</span></div></a>
-  <a class="card stat-card" href="/ar/awards/"><div class="stat-card-copy"><strong>10 مراكز أولى</strong><span>من NASA Space Apps لين Startup Grind Global، وفوقهم 3 بطولات باسكت</span></div><div class="stat-card-foot">جوايزي <span>←</span></div></a>
-  <a class="card stat-card" href="/ar/education/"><div class="stat-card-copy"><strong>3.875 / 4.00</strong><span>معدّل الماجستير في هندسة الحاسبات، وأبحث في الـLLMs لتصميم الـPCB</span></div><div class="stat-card-foot">دراستي <span>←</span></div></a>
-</section>
-<section class="section">
-  <div class="section-heading"><p class="section-kicker">التابات</p><h2>اختار تاب… وكل واحد فيه السالفة كاملة.</h2></div>
-  <div class="tab-grid">{tabcards}</div>
-</section>
-<section class="section" style="padding-top:0">
-  <div class="section-heading"><p class="section-kicker">مشاريع مختارة</p><h2>كم ملف يستاهل تفتحه أول.</h2></div>
-  <div class="project-grid">{feat}</div>
-  <div class="hero-actions"><a class="secondary-action" href="/ar/projects/">كل المشاريع ←</a></div>
 </section>
 """ + coffee_section("ar", False)
     w("", "عمّار رخا | مهندس", body)

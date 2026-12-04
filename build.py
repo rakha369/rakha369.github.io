@@ -457,9 +457,9 @@ def contact():
     body = f"""<section class="contact-section">
   <div>
     <p class="contact-label">Contact me</p>
-    <h1 class="ar" lang="ar" dir="rtl">العذر قهوة… والمقصد شوفتك</h1>
-    <p class="contact-en">The coffee is the excuse. Seeing you is the point.</p>
-    <p class="contact-line">Looking to hire, or need something built? The dallah is pouring and the dates are on me.</p>
+    <h1 class="ar" lang="ar" dir="rtl">الْقَهْوَةُ لُغَةٌ تَجْمَعُنَا..</h1>
+    <p class="contact-ar" lang="ar" dir="rtl">خلّنا نتقهوى ونسولف كيف بنتعاون ونطلع بشي مميّز.</p>
+    <a class="coffee-cta" lang="ar" dir="rtl" href="mailto:{EMAIL}?subject=%D8%AD%D8%AC%D8%B2%20%D9%82%D9%87%D9%88%D8%A9">احجز قهوتك</a>
     <div class="gahwa-wrap">
       <div class="contact-art">{(ROOT/"partials/dallah.svg").read_text()}</div>
     </div>
@@ -471,7 +471,7 @@ def contact():
     <p class="contact-note">Arabic (native) · English (B2)</p>
   </div>
 </section>"""
-    write("contact", page("contact", "Contact | Ammar Rakha", body, extra_head='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500&display=swap" rel="stylesheet">'))
+    write("contact", page("contact", "Contact | Ammar Rakha", body, extra_head='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&display=swap" rel="stylesheet">'))
 
 def not_found():
     body = head("404", "This page shorted out.", 'Try the <a class="text-link" href="/">home page</a> instead.')

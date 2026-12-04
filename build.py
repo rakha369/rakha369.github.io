@@ -461,8 +461,7 @@ def contact():
     <p class="contact-en">The coffee is the excuse. Seeing you is the point.</p>
     <p class="contact-line">Looking to hire, or need something built? The dallah is pouring and the dates are on me.</p>
     <div class="gahwa-wrap">
-      <button class="contact-art" type="button" aria-label="Speed up the coffee pour">{(ROOT/"partials/dallah.svg").read_text()}</button>
-      <span class="pour-hint" aria-hidden="true">Tap to pour faster</span>
+      <div class="contact-art">{(ROOT/"partials/dallah.svg").read_text()}</div>
     </div>
     <div class="contact-actions">
       <a href="mailto:{EMAIL}">{EMAIL}</a>

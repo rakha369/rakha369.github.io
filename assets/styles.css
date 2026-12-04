@@ -259,13 +259,12 @@ a.stat-card{transition:transform .18s,box-shadow .18s}a.stat-card:hover{box-shad
 .contact-label{color:var(--red);font-size:.82rem;font-weight:950;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.85rem;position:relative;z-index:1}
 .contact-section h1{font-size:clamp(2.6rem,7.4vw,6.2rem);line-height:.92;font-weight:400;position:relative;z-index:1}
 .contact-line{color:#312923;font-size:clamp(1.05rem,2vw,1.28rem);font-weight:700;line-height:1.5;margin:.9rem auto 0;max-width:34rem;position:relative;z-index:1}
-.contact-section h1.ar{font-family:Rubik,"Noto Sans Arabic","Segoe UI",sans-serif;font-weight:500;line-height:1.15;font-size:clamp(2.6rem,7vw,5.6rem)}
-.contact-en{font-size:clamp(1.3rem,2.6vw,1.9rem);font-weight:400;margin-top:.5rem;position:relative;z-index:1}
-.gahwa-wrap{position:relative;width:min(94vw,48rem);margin:.6rem auto 0;z-index:2}
-.contact-art{display:block;width:100%;background:none;border:0;padding:0;cursor:pointer;will-change:transform;transform:translate(calc(var(--mx)*-60px),calc(var(--my)*-24px)) rotate(calc(var(--mx)*-3deg));transition:transform .28s cubic-bezier(.22,1,.36,1)}
-.contact-art:focus-visible{outline-offset:8px}
+.contact-section h1.ar{font-family:Rubik,"Noto Sans Arabic","Segoe UI",sans-serif;font-weight:500;line-height:1.2;font-size:clamp(1.9rem,4vw,3.2rem)}
+.contact-en{font-size:clamp(1.1rem,2vw,1.45rem);font-weight:400;margin-top:.5rem;position:relative;z-index:1}
+.gahwa-wrap{position:relative;width:min(92vw,40rem);margin:.6rem auto 0;z-index:2}
+.contact-art{display:block;width:100%;will-change:transform;transform:translate(calc(var(--mx)*-60px),calc(var(--my)*-24px)) rotate(calc(var(--mx)*-3deg));transition:transform .28s cubic-bezier(.22,1,.36,1)}
 .gahwa{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 22px 18px rgba(32,24,19,.16));--d:3.2s}
-.contact-section.is-hot .gahwa{--d:1.9s}
+
 .gahwa .dallah-move{transform-box:view-box;transform-origin:300px 390px;animation:pour var(--d) cubic-bezier(.45,0,.25,1) infinite}
 @keyframes pour{0%{transform:translateY(0) rotate(0)}12%{transform:translateY(-34px) rotate(2deg)}26%,62%{transform:translateY(-30px) rotate(-26deg)}74%{transform:translateY(-34px) rotate(0)}86%{transform:translateY(0) rotate(0)}92%{transform:translateY(-8px)}100%{transform:translateY(0)}}
 .gahwa .dallah-shadow{transform-box:fill-box;transform-origin:center;animation:shadow var(--d) cubic-bezier(.45,0,.25,1) infinite}
@@ -282,12 +281,12 @@ a.stat-card{transition:transform .18s,box-shadow .18s}a.stat-card:hover{box-shad
 .gahwa .steam path{opacity:0;animation:wisp 2.2s ease-out infinite}
 .gahwa .steam path:nth-child(2){animation-delay:.7s}.gahwa .steam path:nth-child(3){animation-delay:1.4s}
 @keyframes wisp{0%{opacity:0;transform:translateY(10px)}30%{opacity:.85}100%{opacity:0;transform:translateY(-28px)}}
-.gahwa .offer{transform-box:view-box;transform-origin:600px 130px;animation:offer 2.2s ease-in-out infinite}
-@keyframes offer{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg) translateY(-3px)}}
-.gahwa .head{transform-box:view-box;transform-origin:650px 112px;transform:rotate(calc(var(--mx)*7deg));transition:transform .3s cubic-bezier(.22,1,.36,1)}
-.gahwa .eyes{transform-box:fill-box;transform-origin:center;animation:blink 3.6s infinite}
-@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
-.pour-hint{position:absolute;left:4%;top:4%;background:var(--yellow);border:2px solid var(--line);box-shadow:3px 3px 0 var(--line);font-weight:950;font-size:.82rem;padding:.4rem .7rem;transform:rotate(-6deg);animation:bob 2.2s ease-in-out infinite;pointer-events:none}
+
+
+
+
+
+
 .contact-section .contact-actions{justify-content:center;position:relative;z-index:3;margin-top:1.25rem}
 .contact-section .contact-actions a{background:var(--ink);color:var(--paper-strong)}
 .contact-section .contact-actions a.li{background:#084a8d;color:#fff}

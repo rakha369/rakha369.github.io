@@ -33,17 +33,6 @@
     });
   }));
 
-  // gahwa: tap to speed the pour up / back down
-  const art = document.querySelector('.contact-art');
-  if (art) {
-    const sec = art.closest('.contact-section');
-    const hint = document.querySelector('.pour-hint');
-    art.addEventListener('click', () => {
-      const hot = sec.classList.toggle('is-hot');
-      if (hint) hint.textContent = hot ? 'Tap to slow down' : 'Tap to pour faster';
-    });
-  }
-
   // contact glow + chip follow the pointer
   const contact = document.querySelector('.contact-section');
   if (contact && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

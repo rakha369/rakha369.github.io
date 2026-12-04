@@ -2,335 +2,74 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fff8e8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ammar Rakha — engineer, researcher and product builder.">
 <title>Ammar Rakha | Engineer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-/* VOICE: confident, dry, a little cheeky — like the reference site, facts straight from the CV
-   IDEA: an engineer's dossier pinned to a cork-free board: chunky bordered cards, hard shadows
-   PICTURE: hero monogram card sitting on a drawn PCB with traces running into it
-   COLOUR and TYPE: warm paper ground, ink black, signal yellow, solder-green CTA, red labels; Inter
-   LAYOUT: sticky nav, hero split, stat cards, timeline, dossiers, trophy shelf, contact */
-:root{color-scheme:light;--bg:#fff8e8;--card:#fffdf6;--ink:#171411;--mute:#5a5148;--line:#171411;--yel:#f5c842;--red:#c8361b;--grn:#1f7a4d;--blu:#2c56c9;--sh:#171411}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
-.band{padding:clamp(48px,7vw,96px) 0}
-.lbl{color:var(--red);font-weight:800;font-size:13px;margin:0 0 10px}
-h2{font-weight:400;font-size:clamp(32px,4.4vw,50px);line-height:1.08;margin:0 0 28px;text-wrap:balance;max-width:20ch}
-.box{background:var(--card);border:3px solid var(--line);box-shadow:7px 7px 0 var(--sh)}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;font-weight:800;font-size:14px;text-decoration:none;border:3px solid var(--line);box-shadow:4px 4px 0 var(--sh);transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--sh)}
-.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blu);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f0bc42'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%23171411'%3EAR%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/styles.css">
 </head>
 <body>
-
-<style>
-nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:3px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
-.logo{width:44px;height:44px;display:grid;place-items:center;background:var(--yel);color:#171411;border:3px solid var(--line);font-weight:800;text-decoration:none;box-shadow:3px 3px 0 var(--sh)}
-.links{display:flex;gap:22px;margin-left:auto;font-weight:700;font-size:14px}
-.links a{text-decoration:none}.links a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
-nav .btn{background:var(--ink);color:var(--bg)}
-@media(max-width:760px){.links{display:none}nav .btn{margin-left:auto}}
-</style>
-<nav><div class="wrap">
-  <a class="logo" href="#top" aria-label="Home">AR</a>
-  <div class="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#awards">Awards</a><a href="#education">Education</a><a href="#contact">Contact</a></div>
-  <a class="btn" href="#contact">Hire me</a>
-</div></nav>
-
-<style>
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding-top:clamp(36px,6vw,72px)}
-.hero h1{font-weight:400;font-size:clamp(38px,5.6vw,66px);line-height:1.04;margin:0 0 22px;letter-spacing:-.01em;text-wrap:balance}
-.hero p.sub{font-size:17px;max-width:58ch;margin:0 0 28px}
-.hero b{font-weight:800}
-.cta{display:flex;flex-wrap:wrap;gap:14px}.cta .go{background:var(--grn);color:#fff}.cta .alt{background:var(--card)}
-.pic{position:relative;aspect-ratio:1/1.02;background:var(--yel);border:3px solid var(--line);box-shadow:10px 10px 0 var(--sh);overflow:hidden}
-.pic svg{position:absolute;inset:0;width:100%;height:100%}
-.status{position:absolute;left:-14px;bottom:26px;background:var(--yel);color:#171411;border:3px solid var(--line);box-shadow:5px 5px 0 var(--sh);padding:10px 14px;max-width:72%;font-weight:800;font-size:14px;line-height:1.35;transform:rotate(-2deg)}
-.status small{display:block;color:#a12a12;font-size:11px;margin-bottom:2px}
-.picwrap{position:relative;padding-left:14px}
-@media(max-width:820px){.hero{grid-template-columns:1fr}.picwrap{max-width:440px}}
-</style>
-<header id="top" class="wrap hero">
-  <div>
-    <p class="lbl">Electronics &amp; communications engineer. Dubai.</p>
-    <h1>I build products that start as circuits and end up as business plans.</h1>
-    <p class="sub">I’m <b>Ammar Yasser Rakha</b>, an ECE engineer and MSc researcher in Computer Engineering with 3+ years of hands-on product development across <b>AgriTech</b>, <b>SportsTech</b> and <b>EdTech</b>. I wire the IoT, train the model, and then write the business model, so the project doesn’t retire as a graduation slide.</p>
-    <div class="cta"><a class="btn go" href="#projects">See the work</a><a class="btn alt" href="#contact">Get in touch</a></div>
-  </div>
-  <div class="picwrap">
-    <div class="pic" aria-hidden="true">
-      <svg viewBox="0 0 400 410" preserveAspectRatio="xMidYMid slice">
-        <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#171411" opacity=".18"/></pattern></defs>
-        <rect width="400" height="410" fill="url(#g)"/>
-        <g fill="none" stroke="#1f7a4d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M0 80h70l30 30h40"/><path d="M0 150h110"/><path d="M0 300h60l40-40h40"/><path d="M400 70h-60l-30 40h-50"/><path d="M400 190h-140"/><path d="M400 330h-70l-40-40h-30"/><path d="M160 0v80"/><path d="M240 0v40l-20 20v20"/><path d="M180 410v-70"/><path d="M250 410v-40l-20-20v-10"/>
-        </g>
-        <g fill="#fff8e8" stroke="#171411" stroke-width="4">
-          <circle cx="0" cy="80" r="0"/><circle cx="70" cy="80" r="8"/><circle cx="60" cy="300" r="8"/><circle cx="340" cy="70" r="8"/><circle cx="330" cy="330" r="8"/><circle cx="160" cy="20" r="8"/><circle cx="250" cy="370" r="8"/>
-        </g>
-        <g>
-          <rect x="128" y="96" width="156" height="226" fill="#171411" transform="translate(9 9)"/>
-          <rect x="128" y="96" width="156" height="226" fill="#211d18" stroke="#171411" stroke-width="4"/>
-          <g fill="#d9d2c2" stroke="#171411" stroke-width="3">
-            <rect x="112" y="120" width="16" height="10"/><rect x="112" y="150" width="16" height="10"/><rect x="112" y="180" width="16" height="10"/><rect x="112" y="210" width="16" height="10"/><rect x="112" y="240" width="16" height="10"/><rect x="112" y="270" width="16" height="10"/>
-            <rect x="284" y="120" width="16" height="10"/><rect x="284" y="150" width="16" height="10"/><rect x="284" y="180" width="16" height="10"/><rect x="284" y="210" width="16" height="10"/><rect x="284" y="240" width="16" height="10"/><rect x="284" y="270" width="16" height="10"/>
-          </g>
-          <circle cx="148" cy="116" r="6" fill="#f5c842"/>
-          <text x="206" y="222" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="64" fill="#fff8e8">AR</text>
-          <text x="206" y="256" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="#f5c842">RAKHA-01</text>
-          <text x="206" y="276" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#bfb29c">IoT · AI · FPGA · BI</text>
-        </g>
-      </svg>
+<div class="shell">
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand-mark" href="/" aria-label="Home">AR</a>
+    <nav aria-label="Main"><a href="/about/">About</a><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/awards/">Awards</a><a href="/education/">Education</a><a href="/contact/">Contact</a></nav>
+    <div class="header-actions">
+      <a class="resume-link" href="/assets/Ammar_Rakha_CV.pdf" target="_blank" rel="noopener">Resume</a>
+      <button class="nav-toggle" aria-expanded="false" type="button">Menu</button>
     </div>
-    <div class="status"><small>Current status</small>MSc researcher: teaching LLMs to design PCBs</div>
   </div>
 </header>
-
-<style>
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.about p{margin:0 0 14px;max-width:62ch}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
-.stat{padding:22px}
-.stat b{display:block;font-size:clamp(30px,3.4vw,40px);line-height:1.05;font-weight:800;margin-bottom:8px}
-.stat span{font-weight:700;font-size:14px;color:var(--mute)}
-.stat.y{background:var(--yel);color:#171411}.stat.y span{color:#3d352c}
-@media(max-width:820px){.about{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
-</style>
-<section id="about" class="band"><div class="wrap">
-  <p class="lbl">About</p>
-  <div class="about">
-    <h2>Hardware by training. AI by thesis. Business by habit.</h2>
-    <div>
-      <p>I studied Electronics and Communications Engineering at Mansoura University, and I’m now doing my MSc in Computer Engineering there. My work spans IoT, AI and machine learning, FPGA-based digital design, and data analysis with SQL and Power BI, plus a couple of NASA Space Apps projects for good measure.</p>
-      <p>Building across AgriTech, SportsTech and EdTech taught me to pick up unfamiliar industries quickly, find the problem that actually matters, and turn engineering concepts into solutions that work and don’t cost a fortune. I tend to look past the task in front of me to see how the whole system behaves.</p>
-    </div>
+<main>
+<section class="hero-section">
+  <div class="hero-copy">
+    <p class="eyebrow">Electronics & communications engineer. Dubai.</p>
+    <h1>I build products that start as circuits and end up as business plans.</h1>
+    <p class="hero-lede">I’m Ammar Yasser Rakha, an ECE engineer and MSc researcher in Computer Engineering with 3+ years of hands-on product development across <b>AgriTech</b>, <b>SportsTech</b> and <b>EdTech</b>. I wire the IoT, train the model, then write the business model, so the project doesn’t retire as a graduation slide.</p>
+    <div class="hero-actions"><a class="primary-action" href="/projects/">See the work</a><a class="secondary-action" href="/assets/Ammar_Rakha_CV.pdf" target="_blank" rel="noopener">Resume</a></div>
   </div>
-  <div class="stats">
-    <div class="box stat y"><b>3+ years</b><span>hands-on product development, from cattle collars to medical devices</span></div>
-    <div class="box stat"><b>10× 1st place</b><span>from NASA Space Apps to Startup Grind Global, plus three basketball titles</span></div>
-    <div class="box stat"><b>3.875 / 4.00</b><span>MSc GPA, Computer Engineering &amp; Control Systems</span></div>
+  <div class="hero-card">
+    <div class="hero-art"><svg viewBox="0 0 400 500" role="img" aria-label="Illustration of a circuit board with a chip labelled AR">
+<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#171411" opacity=".16"/></pattern></defs>
+<rect width="400" height="500" fill="#f0bc42"/><rect width="400" height="500" fill="url(#dots)"/>
+<g fill="none" stroke="#1f7a58" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 95h70l30 30h28"/><path d="M0 175h128"/><path d="M0 345h60l40-40h28"/><path d="M400 85h-60l-30 40h-38"/><path d="M400 215h-128"/><path d="M400 395h-70l-40-50h-18"/><path d="M165 0v105"/><path d="M240 0v50l-20 20v35"/><path d="M180 500v-100"/><path d="M250 500v-50l-20-20v-30"/></g>
+<g fill="#fff8e8" stroke="#171411" stroke-width="4"><circle cx="70" cy="95" r="9"/><circle cx="60" cy="345" r="9"/><circle cx="340" cy="85" r="9"/><circle cx="330" cy="395" r="9"/><circle cx="165" cy="22" r="9"/><circle cx="250" cy="455" r="9"/></g>
+<rect x="137" y="114" width="146" height="296" fill="#171411"/>
+<rect x="128" y="105" width="146" height="296" fill="#211d18" stroke="#171411" stroke-width="4"/>
+<g fill="#d9d2c2" stroke="#171411" stroke-width="3">
+<rect x="110" y="130" width="18" height="11"/><rect x="110" y="170" width="18" height="11"/><rect x="110" y="210" width="18" height="11"/><rect x="110" y="250" width="18" height="11"/><rect x="110" y="290" width="18" height="11"/><rect x="110" y="330" width="18" height="11"/><rect x="110" y="370" width="18" height="11"/>
+<rect x="274" y="130" width="18" height="11"/><rect x="274" y="170" width="18" height="11"/><rect x="274" y="210" width="18" height="11"/><rect x="274" y="250" width="18" height="11"/><rect x="274" y="290" width="18" height="11"/><rect x="274" y="330" width="18" height="11"/><rect x="274" y="370" width="18" height="11"/></g>
+<circle class="led" cx="150" cy="128" r="7" fill="#f0bc42"/>
+<text x="201" y="262" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="72" fill="#fff8e8">AR</text>
+<text x="201" y="298" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="14" fill="#f0bc42">RAKHA-01</text>
+<text x="201" y="320" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#bfb29c">IoT · AI · FPGA · BI</text>
+</svg></div>
+    <div class="status-note"><span>Current status</span><strong>MSc researcher, teaching LLMs to design PCBs</strong></div>
   </div>
-</div></section>
-
-<style>
-.tl{display:grid;gap:22px}
-.job{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;padding:24px}
-.when{color:var(--blu);font-weight:800;font-size:14px}
-.job h3{margin:4px 0 2px;font-size:24px;line-height:1.15}
-.org{font-weight:800;font-size:13px;color:var(--mute)}
-.job ul{margin:0;padding-left:18px}.job li{margin-bottom:6px}
-.callout{margin-top:40px;padding:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;background:var(--ink);color:var(--bg);border:3px solid var(--line);box-shadow:7px 7px 0 var(--yel)}
-.callout .big{font-size:clamp(48px,7vw,84px);font-weight:800;line-height:1;color:var(--yel)}
-.callout h3{margin:0 0 6px;font-size:22px}.callout p{margin:0;max-width:60ch}
-.tag{display:inline-block;background:var(--yel);color:#171411;font-weight:800;font-size:12px;padding:3px 10px;border:2px solid #171411;margin-bottom:10px;transform:rotate(-2deg)}
-@media(max-width:720px){.job,.callout{grid-template-columns:1fr}}
-</style>
-<section id="experience" class="band"><div class="wrap">
-  <p class="lbl">Experience</p>
-  <h2>What I do when someone’s counting on it.</h2>
-  <div class="tl" id="jobs"></div>
-  <div class="callout">
-    <div class="big">#1</div>
-    <div><span class="tag">Read this first</span><h3>1st place globally at Startup Grind Global Conference 2025.</h3><p>With Dignotix, a low-cost AI and nanotechnology medical-analysis device for resource-constrained hospitals. I worked on the business plan, which survived nine elimination rounds against 2,200+ teams.</p></div>
-  </div>
-</div></section>
-
-<style>
-.train{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.tr{padding:20px}.tr h3{margin:6px 0 2px;font-size:18px;line-height:1.25}.tr p{margin:8px 0 0;font-size:15px}
-@media(max-width:900px){.train{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.train{grid-template-columns:1fr}}
-</style>
-<section class="band" style="padding-top:0"><div class="wrap">
-  <p class="lbl">Internships &amp; training</p>
-  <h2>Six trainee badges, one very full 2023.</h2>
-  <div class="train" id="train"></div>
-</div></section>
-
-<style>
-.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.dos{padding:0;display:flex;flex-direction:column}
-.dos .top{padding:22px 22px 14px;border-bottom:3px solid var(--line)}
-.dos .kind{font-weight:800;font-size:12px;color:var(--red)}
-.dos h3{margin:4px 0 2px;font-size:28px;line-height:1.1}
-.dos .meta{font-weight:700;font-size:13px;color:var(--mute)}
-.dos .bd{padding:16px 22px 20px;flex:1;display:flex;flex-direction:column}
-.dos .bd>p{margin:0 0 12px}
-.dos details{margin-top:auto}
-.dos summary{cursor:pointer;font-weight:800;font-size:14px;list-style:none;min-height:44px;display:flex;align-items:center}
-.dos summary::-webkit-details-marker{display:none}
-.dos summary::after{content:" →";margin-left:6px}.dos details[open] summary::after{content:" ↓"}
-.dos ul{margin:0;padding-left:18px;font-size:15px}.dos li{margin-bottom:6px}
-.dos.hl .top{background:var(--yel);color:#171411}.dos.hl .kind{color:#a12a12}.dos.hl .meta{color:#3d352c}
-@media(max-width:760px){.proj{grid-template-columns:1fr}}
-</style>
-<section id="projects" class="band"><div class="wrap">
-  <p class="lbl">Projects</p>
-  <h2>Engineering and research projects, plus the startups they turned into.</h2>
-  <div class="proj" id="proj"></div>
-</div></section>
-
-<style>
-.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.aw{padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
-.medal{width:44px;height:44px;border:3px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:15px;background:var(--yel);color:#171411}
-.medal.s{background:#d9d2c2}.medal.r{background:var(--card);color:var(--ink)}
-.aw h3{margin:0;font-size:16px;line-height:1.3}.aw p{margin:4px 0 0;font-size:14px;color:var(--mute)}
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
-.filters button{font:inherit;font-weight:800;font-size:14px;min-height:44px;padding:0 16px;background:var(--card);color:var(--ink);border:3px solid var(--line);cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-@media(max-width:900px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.shelf{grid-template-columns:1fr}}
-</style>
-<section id="awards" class="band"><div class="wrap">
-  <p class="lbl">Awards &amp; honors</p>
-  <h2>The trophy shelf. It needed reinforcing.</h2>
-  <div class="filters" role="group" aria-label="Filter awards">
-    <button data-f="all" aria-pressed="true">All</button><button data-f="1" aria-pressed="false">1st place</button><button data-f="2" aria-pressed="false">2nd place</button><button data-f="r" aria-pressed="false">Finalist &amp; recognition</button>
-  </div>
-  <div class="shelf" id="shelf"></div>
-</div></section>
-
-<style>
-.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.ed{padding:24px}.ed h3{margin:6px 0 4px;font-size:22px;line-height:1.2}.ed p{margin:10px 0 0}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{border:3px solid var(--line);background:var(--card);padding:6px 12px;font-weight:700;font-size:14px}
-.grp{margin-bottom:22px}.grp h3{font-size:15px;margin:0 0 10px}
-.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:clamp(48px,6vw,80px)}
-.ri{padding:24px;background:var(--yel);color:#171411}.ri ul{margin:0;padding-left:18px;font-weight:700}.ri li{margin-bottom:6px}
-@media(max-width:820px){.edu,.two{grid-template-columns:1fr}}
-</style>
-<section id="education" class="band"><div class="wrap">
-  <p class="lbl">Education &amp; research</p>
-  <h2>Two degrees from Mansoura, one thesis I’m excited about.</h2>
-  <div class="edu">
-    <div class="box ed"><span class="when">2025 – Present</span><h3>MSc in Computer Engineering</h3><span class="org">Mansoura University · Computer Engineering &amp; Control Systems · GPA 3.875/4.00</span><p><b>Thesis:</b> Using Large Language Models for PCB Design Generation and Agentic AI in Workflow Automation.</p></div>
-    <div class="box ed"><span class="when">2019 – 2024</span><h3>BEng in Electronics &amp; Communications</h3><span class="org">Mansoura University</span><p><b>Graduation project:</b> Smart Cattle Monitoring System Using IoT and AI for Heat Detection. Grade: Excellent.</p></div>
-  </div>
-  <div class="two">
-    <div>
-      <p class="lbl">Stack</p>
-      <div id="stack"></div>
-    </div>
-    <div>
-      <p class="lbl">Research interests</p>
-      <div class="box ri"><ul><li>Digital Twins</li><li>Agentic AI</li><li>Intelligent energy management</li><li>Smart grids</li><li>Data centres</li><li>Smart infrastructure</li></ul></div>
-    </div>
-  </div>
-</div></section>
-
-<style>
-.char{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;padding:0;margin:0;list-style:none}
-.char li{border-top:3px solid var(--line);padding-top:12px;font-size:18px}
-@media(max-width:700px){.char{grid-template-columns:1fr}}
-</style>
-<section class="band" style="padding-top:0"><div class="wrap">
-  <p class="lbl">Character</p>
-  <h2>How I actually operate.</h2>
-  <ul class="char">
-    <li>Curious first. Problem-solving second. Usually both before lunch.</li>
-    <li>I look past the task to see how the whole system works.</li>
-    <li>If it’s not cost-effective, it’s not finished.</li>
-    <li>Engineering effort should land as real business value, not just a demo.</li>
-    <li>New industry? Give me a week and a stakeholder to interview.</li>
-    <li>Off the clock: faculty basketball champion in 2019, 2021 and 2022.</li>
-  </ul>
-</div></section>
-
-<style>
-.contact{background:var(--yel);color:#171411;border-top:3px solid var(--line)}
-.contact h2{max-width:none}
-.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.ci{background:#fff8e8;color:#171411;border:3px solid #171411;box-shadow:6px 6px 0 #171411;padding:18px 20px;text-decoration:none;display:block}
-.ci small{display:block;font-weight:800;font-size:12px;color:#a12a12}.ci b{font-size:17px;overflow-wrap:anywhere}
-.ci:hover{transform:translate(2px,2px);box-shadow:4px 4px 0 #171411}
-footer{padding:24px 0 40px;font-size:13px;color:#3d352c}
-@media(max-width:760px){.cgrid{grid-template-columns:1fr}}
-</style>
-<section id="contact" class="band contact"><div class="wrap">
-  <p class="lbl" style="color:#a12a12">Contact me</p>
-  <h2>Let’s talk shop. Products, research, or both.</h2>
-  <p style="max-width:58ch;margin:-10px 0 28px;font-size:17px">Based in Dubai with a valid UAE visa. Arabic native, English B2. If you need something built, judged, or turned into a business model, I’m in.</p>
-  <div class="cgrid">
-    <a class="ci" href="mailto:ammmayasser@gmail.com"><small>Email</small><b>ammmayasser@gmail.com</b></a>
-    <a class="ci" href="tel:+971563101572"><small>Phone</small><b>+971 56 310 1572</b></a>
-    <a class="ci" href="https://www.linkedin.com/search/results/all/?keywords=Ammar%20Rakha"><small>LinkedIn</small><b>Ammar Rakha</b></a>
-  </div>
-  <footer>© Ammar Yasser Rakha · Dubai, UAE</footer>
-</div></section>
-
-<script>
-{
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const jobs=[
- {w:'Jun 2026',t:'Technical & Business Projects Judge',o:'WE Applied Technology Schools · Tanta, Egypt',b:['Evaluated 100 Grade 10 and 11 projects across software development, networking and IoT, scoring implementation, functionality, innovation and scalability.','Assessed business feasibility and Business Model Canvases alongside engineering quality, then gave teams actionable technical and commercial feedback.']},
- {w:'Dec 2025 – Mar 2026',t:'Startup Incubator Participant',o:'Orange Corners Egypt · Dakahlia · Hybrid',b:['Completed the Orange Corners Dakahlia Incubation Programme with DG Collar, the IoT and AI cattle-monitoring solution.','Entrepreneurship training, mentorship, business-model development and market validation.']},
- {w:'Mar 2024 – May 2025',t:'Business Developer',o:'Dignotix · Remote, Egypt',b:['Built the business model and commercialization plan for a low-cost AI and nanotechnology medical-analysis device for resource-constrained hospitals.','Contributed to the business plan that placed 1st globally at Startup Grind Global Conference 2025.']},
- {w:'Jun 2023 – Jun 2024',t:'Regional Judge & Instructor',o:'Intel ISEF · Mansoura, Egypt',b:['Judged student research at STEM School, Delta International Schools and El Salam Private Language Schools.','Taught Scratch, App Inventor, Arduino, Python and data analysis to 100+ students, plus statistics, data cleaning and visualization.']}
-];
-document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="box job"><div><span class="when">${esc(j.w)}</span><h3>${esc(j.t)}</h3><span class="org">${esc(j.o)}</span></div><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
-
-const train=[
- {w:'Sep 2023',t:'Project Management Trainee',o:'AmCham Egypt',d:'Project planning, risk management, stakeholder analysis and user-centered design, plus partnerships, licensing and marketing.'},
- {w:'Aug – Sep 2023',t:'Business Intelligence Trainee',o:'Information Technology Institute (ITI)',d:'End-to-end BI with SQL, ETL and Power BI; wrote and optimized advanced SQL for analysis and reporting.'},
- {w:'Aug – Sep 2023',t:'AI Trainee',o:'Huawei ICT Academy Egypt',d:'900/1000 on the HCIA-AI V3.0 mock exam and top-achiever recognition from the Faculty Dean and Huawei.'},
- {w:'Jul – Sep 2023',t:'AI Trainee',o:'Instant Software Solutions',d:'NLP projects in movie recommendation and Twitter sentiment analysis, plus RAG and LLM work.'},
- {w:'Sep – Nov 2022',t:'Data Scientist Trainee',o:'Orange Digital Center Egypt',d:'1 of 60 picked from 3,000+ applicants. ML on an agricultural use case took 2nd place in the final project.'},
- {w:'Jul – Aug 2022',t:'Hardware Maintenance Trainee',o:'Life Medical Equipment · Abu Dhabi',d:'Operation and maintenance of DVT-2600, DTS-3000 and radiofrequency ablation systems, with a UAE, Indian and Filipino team.'}
-];
-document.getElementById('train').innerHTML=train.map(t=>`<div class="box tr"><span class="when">${esc(t.w)}</span><h3>${esc(t.t)}</h3><span class="org">${esc(t.o)}</span><p>${esc(t.d)}</p></div>`).join('');
-
-const proj=[
- {k:'AgriTech · IoT + AI',n:'DG Collar',m:'Team Leader · Graduation project · 2024',hl:1,p:'A collar that tracks cattle health and activity to detect heat and pin down the right insemination timing.',b:['Graduation project graded Excellent; recognized for integrated engineering output.','Raised EGP 75,000+ in non-equity funding and built the business model.','Later incubated at Orange Corners Dakahlia (2025–2026).','Best Graduation Project (Egyptian Engineers Syndicate, 600+ teams) and Best Integrated Output (IEEE & NTRA 2024).']},
- {k:'Space data · Renewables',n:'Sheblanga',m:'Team Leader · NASA Space Apps Mansoura · Oct 2021',p:'NASA solar-radiation data turned into a renewable-energy plan. It won 1st place.',b:['Solar-suitability analysis with AI-enabled analytical reporting.','Proposed smart solar tracking, wireless energy charging and IoT/AI integration.','Aligned requirements for panels, battery capacity and indicative system costs.']},
- {k:'Space data · Climate',n:'Eureka',m:'Team Leader · NASA Space Apps Cairo · 2022',p:'Making the Most of NASA’s Airborne Data: climate patterns and candidate sites for renewable-energy stations.',b:['Led a 5-member team to the Top Finalist Stage.','Coordinated the proposal, team contributions and video submission.','Analysed NASA airborne-campaign data for regional climate patterns.']},
- {k:'EdTech · Generative AI',n:'NaFees AI',m:'Formerly Anatomy Lab',hl:1,p:'An EdTech startup that keeps showing up on podiums.',b:['2nd place, Startup Track, EUI Generative AI for Education Hackathon 2026: 32 finalists out of 228 teams and 1,000 registrations.','Best EdTech Startup of the Year 2024.']},
- {k:'SportsTech',n:'RakTech Sports',m:'Sports performance startup',p:'Sports-tech startup that took first place in a national youth and sports incubator.',b:['1st place, Ministry of Youth and Sports Incubator, among 90+ startups.']},
- {k:'Digital design · FPGA',n:'ALU on FPGA',m:'Academic university project · Sep 2021',p:'An Arithmetic Logic Unit, the part of a computer that does the maths and the logic, designed as a team on a Digilent Basys 2 FPGA kit.',b:['Applied digital electronics and digital logic from the training track.','Took the ALU from concept to working hardware design.']},
- {k:'Renewables · Water',n:'Portable Solar Water Distillation',m:'Intel ISEF project · 2016 – 2018',p:'Solar energy for portable water distillation: renewables, water treatment and practical hardware in one box.',b:['1st place, Intel ISEF Gharbia Governorate Regional Competition.']}
-];
-document.getElementById('proj').innerHTML=proj.map(p=>`<article class="box dos${p.hl?' hl':''}"><div class="top"><span class="kind">${esc(p.k)}</span><h3>${esc(p.n)}</h3><span class="meta">${esc(p.m)}</span></div><div class="bd"><p>${esc(p.p)}</p><details><summary>Open dossier</summary><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details></div></article>`).join('');
-
-const aw=[
- ['1','Startup Grind Global Conference 2025','Global · Dignotix · 9 rounds, 2,200+ teams'],
- ['1','NASA Space Apps 2021, Mansoura','Local competition · Sheblanga'],
- ['1','Made in Egypt 2024','Business Track + Best Business Model Canvas · 400+ teams'],
- ['1','Eduvation Catalyst 2024','Among 40+ MENA startups'],
- ['1','Ministry of Youth and Sports Incubator','RakTech Sports · 90+ startups'],
- ['1','RC Rover','38th National Radio Science Conference'],
- ['1','Intel ISEF','Gharbia Governorate Regional Competition'],
- ['1','Momentum water-cleaning robot','Supported the winning team at Dassault Systèmes Worldwide 2021, Dragon Summit Camp 2021 and 14th UGRF'],
- ['1','Ibdaa, Mansoura University','Entrepreneurship Track'],
- ['1','Mansoura University Basketball','Faculty team · 2019, 2021, 2022'],
- ['2','EUI Generative AI for Education Hackathon 2026','Startup Track · NaFees AI · 228 teams'],
- ['2','Orange Digital Center Egypt','Final ML internship project · 2022'],
- ['r','Top 10 Finalist','Egypt AI and IoT Challenge 2024'],
- ['r','Global Top Five','Hult Prize 2022 · Campus Director Award'],
- ['r','Best Graduation Project','Egyptian Engineers Syndicate · 600+ teams'],
- ['r','Best Integrated Output','IEEE and NTRA 2024 · 100+ teams'],
- ['r','Best EdTech Startup of the Year 2024','NaFees AI']
-];
-const shelf=document.getElementById('shelf');
-const draw=f=>{shelf.innerHTML=aw.filter(a=>f==='all'||a[0]===f).map(a=>`<div class="box aw"><div class="medal ${a[0]==='2'?'s':a[0]==='r'?'r':''}">${a[0]==='r'?'★':esc(a[0])+(a[0]==='1'?'st':'nd')}</div><div><h3>${esc(a[1])}</h3><p>${esc(a[2])}</p></div></div>`).join('')};
-draw('all');
-document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f)}));
-
-const stack=[
- ['Electronics & hardware',['Digital Electronics','PCB Design','IoT','Arduino','FPGA','Renewable Energy Systems']],
- ['AI & data',['Machine Learning','Deep Learning','NLP','LLMs','Agentic AI','RAG','Python','SQL','ETL','Power BI']],
- ['Product & project',['Product Development','Project Planning','Risk Management','Business Model Development']]
-];
-document.getElementById('stack').innerHTML=stack.map(g=>`<div class="grp"><h3>${esc(g[0])}</h3><div class="chips">${g[1].map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div></div>`).join('');
-}
-</script>
+</section>
+<section class="stats-section wrap">
+  <a class="card stat-card" href="/experience/"><div class="stat-card-copy"><strong>3+ years</strong><span>of hands-on product development across AgriTech, SportsTech and EdTech</span></div><div class="stat-card-foot">Experience <span>→</span></div></a>
+  <a class="card stat-card" href="/awards/"><div class="stat-card-copy"><strong>10× 1st place</strong><span>from NASA Space Apps to Startup Grind Global, plus three basketball titles</span></div><div class="stat-card-foot">Awards <span>→</span></div></a>
+  <a class="card stat-card" href="/education/"><div class="stat-card-copy"><strong>3.875 / 4.00</strong><span>MSc GPA in Computer Engineering, researching LLMs for PCB design</span></div><div class="stat-card-foot">Education <span>→</span></div></a>
+</section>
+<section class="section">
+  <div class="section-heading"><p class="section-kicker">The tabs</p><h2>Pick a tab. Each one has the full story.</h2></div>
+  <div class="tab-grid"><a class="card tab-card" href="/about/"><span class="label-sm">Tab</span><h3>About</h3><p>Who I am, how I work, and the stack I reach for.</p><span class="cta">Open about →</span></a><a class="card tab-card" href="/experience/"><span class="label-sm">Tab</span><h3>Experience</h3><p>Judging, incubation, business development, teaching and six internships.</p><span class="cta">Open experience →</span></a><a class="card tab-card" href="/projects/"><span class="label-sm">Tab</span><h3>Projects</h3><p>Seven project dossiers, from cattle collars to FPGAs.</p><span class="cta">Open projects →</span></a><a class="card tab-card" href="/awards/"><span class="label-sm">Tab</span><h3>Awards</h3><p>The trophy shelf, sorted by first, second and everything else.</p><span class="cta">Open awards →</span></a><a class="card tab-card" href="/education/"><span class="label-sm">Tab</span><h3>Education</h3><p>Two Mansoura degrees, one thesis on LLMs and PCBs, and my research interests.</p><span class="cta">Open education →</span></a><a class="card tab-card" href="/contact/"><span class="label-sm">Tab</span><h3>Contact</h3><p>Email, phone and LinkedIn. Dubai-based, valid UAE visa.</p><span class="cta">Open contact →</span></a></div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="section-heading"><p class="section-kicker">Featured projects</p><h2>A few dossiers worth opening first.</h2></div>
+  <div class="project-grid"><a class="card project-card" href="/projects/dg-collar/"><span class="project-mark">DG</span><span class="kind">AgriTech · IoT + AI</span><h3>DG Collar</h3><p>A smart collar that tracks cattle health and activity to detect heat and pin down the right insemination timing.</p><span class="cta">Open dossier →</span></a><a class="card project-card" href="/projects/sheblanga/"><span class="project-mark">SH</span><span class="kind">Space data · Solar</span><h3>Sheblanga</h3><p>NASA solar-radiation data turned into a renewable-energy plan. It took 1st place at NASA Space Apps Mansoura 2021.</p><span class="cta">Open dossier →</span></a><a class="card project-card" href="/projects/eureka/"><span class="project-mark">EU</span><span class="kind">Space data · Climate</span><h3>Eureka</h3><p>NASA airborne-campaign data used to read regional climate patterns and find candidate sites for renewable-energy stations.</p><span class="cta">Open dossier →</span></a><a class="card project-card" href="/projects/nafees-ai/"><span class="project-mark">NF</span><span class="kind">EdTech · Generative AI</span><h3>NaFees AI</h3><p>An EdTech startup, formerly Anatomy Lab, that keeps showing up on podiums.</p><span class="cta">Open dossier →</span></a></div>
+  <div class="hero-actions"><a class="secondary-action" href="/projects/">All projects →</a></div>
+</section>
+</main>
+<footer class="site-footer">
+  <p>© Ammar Yasser Rakha · Dubai, UAE</p>
+  <nav aria-label="Footer"><a href="/about/">About</a><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/awards/">Awards</a><a href="/education/">Education</a><a href="/contact/">Contact</a></nav>
+</footer>
+</div>
+<script src="/assets/site.js"></script>
 </body>
 </html>

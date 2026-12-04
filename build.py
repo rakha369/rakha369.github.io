@@ -48,10 +48,7 @@ def page(slug, title, body, desc="Ammar Rakha — engineer, researcher and produ
 <main>
 {body}
 </main>
-<footer class="site-footer">
-  <p>© Ammar Yasser Rakha · Dubai, UAE</p>
-  <nav aria-label="Footer">{foot}</nav>
-</footer>
+{site_footer("en", foot)}
 </div>
 <script src="/assets/site.js?v={VER}"></script>
 </body>
@@ -92,6 +89,75 @@ CHIP_SVG = """<svg viewBox="0 0 400 500" role="img" aria-label="Illustration of 
 <text x="201" y="298" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="14" fill="#f0bc42">RAKHA-01</text>
 <text x="201" y="320" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#bfb29c">IoT · AI · FPGA · BI</text>
 </svg>"""
+
+
+# ---------------------------------------------------------------- shared partials
+MAP_TXT = {
+    "en": dict(ARIA="Illustrated map of the United Arab Emirates with a pin on Dubai", TITLE="UNITED ARAB EMIRATES",
+               ABU="ABU DHABI", SHJ="SHARJAH", RAK="RAS AL KHAIMAH", FUJ="FUJAIRAH", AIN="AL AIN", TAG="Dubai · I’m here", TAGW="96", TAGX="48"),
+    "ar": dict(ARIA="خريطة مرسومة للإمارات العربية المتحدة وعليها دبوس في دبي", TITLE="الإمارات العربية المتحدة",
+               ABU="أبوظبي", SHJ="الشارقة", RAK="رأس الخيمة", FUJ="الفجيرة", AIN="العين", TAG="دبي · أنا هني", TAGW="84", TAGX="42"),
+}
+FOOT_TXT = {
+    "en": ("Based in Dubai, UAE", "Valid UAE visa · open to work across the Emirates.", "© Ammar Yasser Rakha"),
+    "ar": ("ساكن في دبي، الإمارات", "فيزا إماراتية سارية · جاهز أشتغل في أي إمارة.", "© عمّار ياسر رخا"),
+}
+
+def uae_map(lang):
+    svg = (ROOT / "partials/uae_map.svg").read_text()
+    for k, v in MAP_TXT[lang].items():
+        svg = svg.replace("{" + k + "}", e(v))
+    return svg
+
+def site_footer(lang, nav_html):
+    a, b, c = FOOT_TXT[lang]
+    return f"""<footer class="site-footer">
+  <div class="foot-copy">
+    <p class="section-kicker">{e(a)}</p>
+    <p class="foot-line">{e(b)}</p>
+    <nav aria-label="Footer">{nav_html}</nav>
+    <p class="foot-copyright">{e(c)}</p>
+  </div>
+  <div class="footer-map">{uae_map(lang)}</div>
+</footer>"""
+
+COFFEE_TXT = {
+    "en": dict(label="Contact me", title="Coffee is the language that brings us together..",
+               sub="Let’s grab a coffee, talk about how we can work together, and build something special.",
+               cta="Book your coffee", subject="Coffee%20chat",
+               aria="Illustration of an Arabic coffee dallah pouring into a finjan, with a second finjan and a bowl of dates",
+               note="Arabic (native) · English (B2)", li="LinkedIn", more="More ways to reach me →"),
+    "ar": dict(label="تواصل ويّاي", title="الْقَهْوَةُ لُغَةٌ تَجْمَعُنَا..",
+               sub="خلّنا نتقهوى ونسولف كيف بنتعاون ونطلع بشي مميّز.",
+               cta="احجز قهوتك", subject="%D8%AD%D8%AC%D8%B2%20%D9%82%D9%87%D9%88%D8%A9",
+               aria="رسمة دلّة قهوة عربية تصب في فنجان، ويمّها فنجان ثاني وطبق تمر",
+               note="العربي (اللغة الأم) · الإنجليزي (B2)", li="لينكدإن", more="طرق ثانية للتواصل ←"),
+}
+
+def coffee_section(lang, page_title=True):
+    t = COFFEE_TXT[lang]
+    tag = "h1" if page_title else "h2"
+    pre = "/ar" if lang == "ar" else ""
+    art = (ROOT / "partials/dallah.svg").read_text().replace("{ARIA}", e(t["aria"]))
+    if page_title:
+        extra = f"""<div class="contact-actions">
+      <a href="mailto:{EMAIL}" dir="ltr">{EMAIL}</a>
+      <a href="tel:{PHONE_TEL}" dir="ltr">{PHONE}</a>
+      <a class="li" href="{LINKEDIN}" target="_blank" rel="noopener">{t['li']}</a>
+    </div>
+    <p class="contact-note">{t['note']}</p>"""
+    else:
+        extra = f'<p class="contact-note"><a class="text-link" href="{pre}/contact/">{t["more"]}</a></p>'
+    return f"""<section class="contact-section{'' if page_title else ' is-home'}">
+  <div>
+    <p class="contact-label">{t['label']}</p>
+    <{tag} class="coffee-title">{t['title']}</{tag}>
+    <p class="coffee-sub">{t['sub']}</p>
+    <a class="coffee-cta" href="mailto:{EMAIL}?subject={t['subject']}">{t['cta']}</a>
+    <div class="gahwa-wrap"><div class="contact-art">{art}</div></div>
+    {extra}
+  </div>
+</section>"""
 
 # ---------------------------------------------------------------- content
 JOBS = [
@@ -284,7 +350,8 @@ def home():
   <div class="section-heading"><p class="section-kicker">Featured projects</p><h2>A few dossiers worth opening first.</h2></div>
   <div class="project-grid">{feat}</div>
   <div class="hero-actions"><a class="secondary-action" href="/projects/">All projects →</a></div>
-</section>"""
+</section>
+""" + coffee_section("en", False)
     write("", page("", "Ammar Rakha | Engineer", body))
 
 def about():
@@ -455,24 +522,7 @@ def education():
     write("education", page("education", "Education | Ammar Rakha", body))
 
 def contact():
-    body = f"""<section class="contact-section">
-  <div>
-    <p class="contact-label">Contact me</p>
-    <h1 class="ar" lang="ar" dir="rtl">الْقَهْوَةُ لُغَةٌ تَجْمَعُنَا..</h1>
-    <p class="contact-ar" lang="ar" dir="rtl">خلّنا نتقهوى ونسولف كيف بنتعاون ونطلع بشي مميّز.</p>
-    <a class="coffee-cta" lang="ar" dir="rtl" href="mailto:{EMAIL}?subject=%D8%AD%D8%AC%D8%B2%20%D9%82%D9%87%D9%88%D8%A9">احجز قهوتك</a>
-    <div class="gahwa-wrap">
-      <div class="contact-art">{(ROOT/"partials/dallah.svg").read_text()}</div>
-    </div>
-    <div class="contact-actions">
-      <a href="mailto:{EMAIL}">{EMAIL}</a>
-      <a href="tel:{PHONE_TEL}">{PHONE}</a>
-      <a class="li" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-    <p class="contact-note">Arabic (native) · English (B2)</p>
-  </div>
-</section>"""
-    write("contact", page("contact", "Contact | Ammar Rakha", body, extra_head='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&display=swap" rel="stylesheet">'))
+    write("contact", page("contact", "Contact | Ammar Rakha", coffee_section("en", True)))
 
 def not_found():
     body = head("404", "This page shorted out.", 'Try the <a class="text-link" href="/">home page</a> instead.')

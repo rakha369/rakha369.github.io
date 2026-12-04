@@ -1,5 +1,5 @@
 """Arabic (Emirati dialect) version of the site, built under /ar/. Run via: python3 build.py"""
-from build import e, bullets, slot, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RESUME
+from build import e, bullets, slot, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RESUME, site_footer, coffee_section
 
 NAV = [("about", "نبذة عنّي"), ("experience", "خبراتي"), ("projects", "مشاريعي"),
        ("awards", "جوايزي"), ("education", "دراستي"), ("contact", "تواصل")]
@@ -41,10 +41,7 @@ def page(slug, title, body, desc="عمّار رخا: مهندس وباحث وي�
 <main>
 {body}
 </main>
-<footer class="site-footer">
-  <p>© عمّار ياسر رخا · دبي، الإمارات</p>
-  <nav aria-label="روابط الفوتر">{foot}</nav>
-</footer>
+{site_footer("ar", foot)}
 </div>
 <script src="/assets/site.js?v={VER}"></script>
 </body>
@@ -250,7 +247,8 @@ def home():
   <div class="section-heading"><p class="section-kicker">مشاريع مختارة</p><h2>كم ملف يستاهل تفتحه أول.</h2></div>
   <div class="project-grid">{feat}</div>
   <div class="hero-actions"><a class="secondary-action" href="/ar/projects/">كل المشاريع ←</a></div>
-</section>"""
+</section>
+""" + coffee_section("ar", False)
     w("", "عمّار رخا | مهندس", body)
 
 def about():
@@ -418,24 +416,7 @@ def education():
     w("education", "دراستي" + SUFFIX, body)
 
 def contact():
-    body = f"""<section class="contact-section">
-  <div>
-    <p class="contact-label">تواصل ويّاي</p>
-    <h1 class="ar">الْقَهْوَةُ لُغَةٌ تَجْمَعُنَا..</h1>
-    <p class="contact-ar">خلّنا نتقهوى ونسولف كيف بنتعاون ونطلع بشي مميّز.</p>
-    <a class="coffee-cta" href="mailto:{EMAIL}?subject=%D8%AD%D8%AC%D8%B2%20%D9%82%D9%87%D9%88%D8%A9">احجز قهوتك</a>
-    <div class="gahwa-wrap">
-      <div class="contact-art">{(ROOT/"partials/dallah.svg").read_text()}</div>
-    </div>
-    <div class="contact-actions">
-      <a href="mailto:{EMAIL}" dir="ltr">{EMAIL}</a>
-      <a href="tel:{PHONE_TEL}" dir="ltr">{PHONE}</a>
-      <a class="li" href="{LINKEDIN}" target="_blank" rel="noopener">لينكدإن</a>
-    </div>
-    <p class="contact-note">العربي (اللغة الأم) · الإنجليزي (B2)</p>
-  </div>
-</section>"""
-    w("contact", "تواصل" + SUFFIX, body)
+    w("contact", "تواصل" + SUFFIX, coffee_section("ar", True))
 
 def not_found():
     body = head("404", "هالصفحة احترقت.", 'جرّب <a class="text-link" href="/ar/">الصفحة الرئيسية</a>.')

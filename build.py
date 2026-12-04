@@ -39,6 +39,7 @@ def page(slug, title, body, desc="Ammar Rakha — engineer, researcher and produ
     <a class="brand-mark" href="/" aria-label="Home">AR</a>
     <nav aria-label="Main">{links}</nav>
     <div class="header-actions">
+      <a class="lang-switch" href="/ar/{'' if slug in ('', '404') else slug + '/'}" lang="ar" hreflang="ar">عربي</a>
       <a class="resume-link" href="{RESUME}" target="_blank" rel="noopener">Resume</a>
       <button class="nav-toggle" aria-expanded="false" type="button">Menu</button>
     </div>
@@ -350,7 +351,7 @@ def experience():
     <button class="quote-toggle" type="button" aria-expanded="false">
       <h3>1st place globally at Startup Grind 2025.</h3>
       <span class="quote-meta">Dignotix · Business Developer</span>
-      <span class="quote-cta">Open to read it →</span>
+      <span class="quote-cta" data-open="Open to read it →" data-close="Close it ↑">Open to read it →</span>
     </button>
     <div class="quote-panel"><div><div class="inner">
       <p>Dignotix is an AI-driven healthcare technology: a low-cost medical-analysis device combining AI and nanotechnology, intended for resource-constrained hospitals.</p>
@@ -479,4 +480,6 @@ def not_found():
 
 if __name__ == "__main__":
     home(); about(); experience(); projects(); awards(); education(); contact(); not_found()
+    import build_ar
+    build_ar.build_all()
     print("built")

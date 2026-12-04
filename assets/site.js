@@ -5,7 +5,7 @@
     toggle.addEventListener('click', () => {
       const open = header.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', open);
-      toggle.textContent = open ? 'Close' : 'Menu';
+      toggle.textContent = open ? (toggle.dataset.close || 'Close') : (toggle.dataset.menu || 'Menu');
     });
   }
   const onScroll = () => header && header.classList.toggle('is-compact', window.scrollY > 24);
@@ -19,7 +19,7 @@
     btn.addEventListener('click', () => {
       const open = card.classList.toggle('is-open');
       btn.setAttribute('aria-expanded', open);
-      if (cta) cta.textContent = open ? 'Close it ↑' : 'Open to read it →';
+      if (cta) cta.textContent = open ? (cta.dataset.close || 'Close it ↑') : (cta.dataset.open || 'Open to read it →');
     });
   });
 

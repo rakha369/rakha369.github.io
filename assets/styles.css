@@ -330,3 +330,9 @@ html[dir=rtl] .dossier-masthead h1{line-height:1.1}
  html[dir=rtl] .dossier-pager-link.next{text-align:left}
  .lang-switch{min-height:3rem}
 }
+@media(max-width:480px){
+ .header-actions{gap:.4rem;flex-wrap:nowrap}
+ .site-header-inner{flex-wrap:wrap}
+ .lang-switch,.resume-link,.nav-toggle{min-height:2.6rem;height:2.6rem;padding:0 .6rem;font-size:.85rem;box-shadow:3px 3px 0 var(--line)}
+ .brand-mark{width:2.6rem;height:2.6rem}
+}

@@ -33,17 +33,14 @@
     });
   }));
 
-  // gahwa pour
+  // gahwa: tap to speed the pour up / back down
   const art = document.querySelector('.contact-art');
   if (art) {
     const sec = art.closest('.contact-section');
-    let busy = false;
-    art.addEventListener('pointerenter', () => sec.classList.add('is-hot'));
-    art.addEventListener('pointerleave', () => sec.classList.remove('is-hot'));
+    const hint = document.querySelector('.pour-hint');
     art.addEventListener('click', () => {
-      if (busy) return; busy = true;
-      sec.classList.add('is-pouring');
-      setTimeout(() => { sec.classList.remove('is-pouring'); sec.classList.add('is-filled'); busy = false; }, 2300);
+      const hot = sec.classList.toggle('is-hot');
+      if (hint) hint.textContent = hot ? 'Tap to slow down' : 'Tap to pour faster';
     });
   }
 

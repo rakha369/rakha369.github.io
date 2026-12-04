@@ -16,7 +16,7 @@ NAV = [("about", "About"), ("experience", "Experience"), ("projects", "Projects"
        ("awards", "Awards"), ("education", "Education"), ("contact", "Contact")]
 
 # ---------------------------------------------------------------- layout
-def page(slug, title, body, desc="Ammar Rakha — engineer, researcher and product builder."):
+def page(slug, title, body, desc="Ammar Rakha — engineer, researcher and product builder.", extra_head=""):
     links = "".join(
         f'<a href="/{s}/"{" aria-current=page" if slug.split("/")[0] == s else ""}>{n}</a>' for s, n in NAV)
     foot = "".join(f'<a href="/{s}/">{n}</a>' for s, n in NAV)
@@ -30,7 +30,7 @@ def page(slug, title, body, desc="Ammar Rakha — engineer, researcher and produ
 <meta name="description" content="{e(desc)}">
 <title>{e(title)}</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f0bc42'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%23171411'%3EAR%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/styles.css?v={VER}">
+<link rel="stylesheet" href="/assets/styles.css?v={VER}">{extra_head}
 </head>
 <body>
 <div class="shell">
@@ -457,11 +457,12 @@ def contact():
     body = f"""<section class="contact-section">
   <div>
     <p class="contact-label">Contact me</p>
-    <h1>Let’s have gahwa and talk.</h1>
-    <p class="contact-line">Looking to hire, or need something built? The dallah is warm and the dates are out.</p>
+    <h1 class="ar" lang="ar" dir="rtl">العذر قهوة… والمقصد شوفتك</h1>
+    <p class="contact-en">The coffee is the excuse. Seeing you is the point.</p>
+    <p class="contact-line">Looking to hire, or need something built? The dallah is pouring and the dates are on me.</p>
     <div class="gahwa-wrap">
-      <button class="contact-art" type="button" aria-label="Pour a cup of Arabic coffee">{(ROOT/"partials/dallah.svg").read_text()}</button>
-      <span class="pour-hint" aria-hidden="true">Tap to pour</span>
+      <button class="contact-art" type="button" aria-label="Speed up the coffee pour">{(ROOT/"partials/dallah.svg").read_text()}</button>
+      <span class="pour-hint" aria-hidden="true">Tap to pour faster</span>
     </div>
     <div class="contact-actions">
       <a href="mailto:{EMAIL}">{EMAIL}</a>
@@ -471,7 +472,7 @@ def contact():
     <p class="contact-note">Arabic (native) · English (B2)</p>
   </div>
 </section>"""
-    write("contact", page("contact", "Contact | Ammar Rakha", body))
+    write("contact", page("contact", "Contact | Ammar Rakha", body, extra_head='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500&display=swap" rel="stylesheet">'))
 
 def not_found():
     body = head("404", "This page shorted out.", 'Try the <a class="text-link" href="/">home page</a> instead.')

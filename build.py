@@ -332,17 +332,15 @@ def home():
     feat = "".join(project_card(p) for p in PROJECTS[:4])
     body = f"""<section class="hero-section">
   <div class="hero-copy">
-    <p class="eyebrow">Egyptian engineer & entrepreneur. Based in the UAE.</p>
-    <h1 class="long">I build solutions by asking “How?” and “Why?” Sometimes those solutions become startups, lessons that shape my personality, or even something I never imagined creating.</h1>
-    <p class="hero-lede">I’m Ammar Yasser Rakha, an Egyptian engineer and entrepreneur based in the UAE. I hold a BEng in Electronics and Communications Engineering and am currently an MSc researcher in Computer Engineering, with hands-on product development across SportsTech and EdTech.</p>
-    <p class="hero-lede">Through all of it, I keep asking Allah for one thing: Barakah in my life, my work, my journey, and whatever I leave behind.</p>
-    <p class="hero-lede dua">I would be grateful if you would make dua for my parents.</p>
+    <p class="eyebrow">Software Engineer &amp; Entrepreneur Based in the UAE.</p>
+    <h1>I build solutions by asking “How?” and “Why?”</h1>
+    <p class="hero-lede">Sometimes they become side businesses or lessons that shape my personality. But it always ends up with things I never imagined I would create. Through it all, I keep asking Allah for one thing: barakah in my life and for my family, so I would be grateful if you would make dua for my parents.</p>
     <p class="dua-verse" lang="ar" dir="rtl">﴿رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾</p>
     <div class="hero-actions"><a class="primary-action" href="/projects/">See the work</a><a class="secondary-action" href="{RESUME}" target="_blank" rel="noopener">Resume</a></div>
   </div>
   <div class="hero-card">
     <img class="hero-photo" src="/assets/ammar.jpg" alt="Portrait of Ammar Rakha" width="900" height="1350">
-    <div class="status-note"><span>Current status</span><strong>Software Engineer. Seeking extraordinary fingerprints on the world around me.</strong></div>
+    <div class="status-note"><span>Current status</span><strong>Software Engineer, seeking to leave extraordinary fingerprints on the world.</strong></div>
   </div>
 </section>
 """ + coffee_section("en", False)

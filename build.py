@@ -337,6 +337,7 @@ def home():
     <p class="hero-lede">I’m Ammar Yasser Rakha, an Egyptian engineer and entrepreneur based in the UAE. I hold a BEng in Electronics and Communications Engineering and am currently an MSc researcher in Computer Engineering, with hands-on product development across SportsTech and EdTech.</p>
     <p class="hero-lede">Through all of it, I keep asking Allah for one thing: Barakah in my life, my work, my journey, and whatever I leave behind.</p>
     <p class="hero-lede dua">I would be grateful if you would make dua for my parents.</p>
+    <figure class="dua-art"><img src="/assets/dua-parents.jpg" alt="رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا" width="1000" height="661" loading="lazy"></figure>
     <div class="hero-actions"><a class="primary-action" href="/projects/">See the work</a><a class="secondary-action" href="{RESUME}" target="_blank" rel="noopener">Resume</a></div>
   </div>
   <div class="hero-card">

@@ -333,9 +333,8 @@ def home():
     body = f"""<section class="hero-section">
   <div class="hero-copy">
     <p class="eyebrow">Egyptian engineer & entrepreneur. Based in the UAE.</p>
-    <h1>I build products that work. Then they end up as business plans.</h1>
+    <h1 class="long">I build solutions by asking “How?” and “Why?” Sometimes those solutions become startups, lessons that shape my personality, or even something I never imagined creating.</h1>
     <p class="hero-lede">I’m Ammar Yasser Rakha, an Egyptian engineer and entrepreneur based in the UAE. I hold a BEng in Electronics and Communications Engineering and am currently an MSc researcher in Computer Engineering, with hands-on product development across SportsTech and EdTech.</p>
-    <p class="hero-lede">I build solutions by asking “How?” and “Why?” Sometimes those solutions become startups, lessons that shape my personality, or even something I never imagined creating.</p>
     <p class="hero-lede">Through all of it, I keep asking Allah for one thing: Barakah in my life, my work, my journey, and whatever I leave behind.</p>
     <p class="hero-lede dua">I would be grateful if you would make dua for my parents.</p>
     <div class="hero-actions"><a class="primary-action" href="/projects/">See the work</a><a class="secondary-action" href="{RESUME}" target="_blank" rel="noopener">Resume</a></div>

@@ -320,7 +320,7 @@ HOME_STACK = ["Python", "HTML", "CSS", "SQL", "MySQL", "PostgreSQL", "GCP", "Jup
 def home_sections():
     tl = "".join(f"""<article class="card timeline-item">
   <div><p class="when">{e(j['w'])}</p><h3>{e(j['t'])}</h3><span class="org">{e(j['o'])}</span></div>
-  {bullets([e(x) for x in j['b']])}
+  <p class="desc">{e(" ".join(j["b"]))}</p>
   {slot("Photo slot", j['ph'], "timeline-photo")}
 </article>""" for j in JOBS)
     cards = "".join(project_card(p) for p in PROJECTS)
@@ -488,7 +488,7 @@ def about():
 def experience():
     tl = "".join(f"""<article class="card timeline-item">
   <div><p class="when">{e(j['w'])}</p><h3>{e(j['t'])}</h3><span class="org">{e(j['o'])}</span></div>
-  {bullets([e(x) for x in j['b']])}
+  <p class="desc">{e(" ".join(j["b"]))}</p>
   {slot("Photo slot", j['ph'], "timeline-photo")}
 </article>""" for j in JOBS)
     tr = "".join(f'<div class="card train-card"><span class="when">{e(w)}</span><h3>{e(t)}</h3><span class="label-sm">{e(o)}</span><p>{e(d)}</p></div>' for w, t, o, d in TRAIN)

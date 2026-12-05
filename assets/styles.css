@@ -363,3 +363,8 @@ html[dir=rtl] .uae-map .map-label text{font-size:10px;font-weight:500}
 .uae-map .map-pin path{animation:pinbob 1.8s ease-in-out infinite}
 @keyframes pinbob{50%{transform:translateY(-3px)}}
 @media(max-width:860px){.site-footer,.site-footer.has-map{grid-template-columns:1fr}.footer-map{max-width:26rem}}
+
+.hero-lede+.hero-lede{margin-top:.9rem}
+.hero-lede.dua{font-size:1rem;color:var(--muted);font-style:italic}
+html[dir=rtl] .hero-lede.dua{font-style:normal}
+@media(max-width:860px){.hero-lede{order:2}.hero-lede+.hero-lede{margin-top:.6rem}}

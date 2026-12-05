@@ -226,12 +226,15 @@ def home():
   <div class="hero-copy">
     <p class="eyebrow">مهندس ورائد أعمال مصري. مقيم في الإمارات.</p>
     <h1>أسوّي منتجات تشتغل. وبعدين تتحوّل لخطط بزنس.</h1>
-    <p class="hero-lede">أنا عمّار ياسر رخا، مهندس ورائد أعمال مصري مقيم في الإمارات. مهندس إلكترونيات واتصالات وباحث ماجستير في هندسة الحاسبات، وعندي أكثر من 3 سنين خبرة عملية في تطوير المنتجات في <b>AgriTech</b> و<b>SportsTech</b> و<b>EdTech</b>. أركّب الـIoT، وأدرّب الموديل، وبعدين أكتب البزنس موديل، عسب المشروع ما يتقاعد كسلايد في مشروع التخرج.</p>
+    <p class="hero-lede">أنا عمّار ياسر رخا، مهندس ورائد أعمال مصري مقيم في الإمارات. خلّصت بكالوريوس هندسة الإلكترونيات والاتصالات، والحين باحث ماجستير في هندسة الحاسبات، وعندي خبرة عملية في تطوير المنتجات في SportsTech وEdTech.</p>
+    <p class="hero-lede">أبني الحلول وأنا أسأل «كيف؟» و«ليش؟». أحياناً هالحلول تصير شركات ناشئة، أو دروس تشكّل شخصيتي، أو حتى شي ما تخيّلت يوم إني بسوّيه.</p>
+    <p class="hero-lede">وفي كل هذا، أسأل الله شي واحد: البركة في حياتي، وشغلي، ومسيرتي، وفي كل شي أخلّفه ورايي.</p>
+    <p class="hero-lede dua">وبكون ممنون لو تدعي لوالديّ.</p>
     <div class="hero-actions"><a class="primary-action" href="/ar/projects/">شوف شغلي</a><a class="secondary-action" href="{RESUME}" target="_blank" rel="noopener">السيرة الذاتية</a></div>
   </div>
   <div class="hero-card">
     <img class="hero-photo" src="/assets/ammar.jpg" alt="صورة عمّار رخا" width="900" height="1350">
-    <div class="status-note"><span>الحالة الحين</span><strong>Product Owner، وعندي حياة استثنائية برّا الدوام</strong></div>
+    <div class="status-note"><span>الحالة الحين</span><strong>Software Engineer. أدوّر أترك بصمات استثنائية في العالم اللي حولي.</strong></div>
   </div>
 </section>
 """ + coffee_section("ar", False)

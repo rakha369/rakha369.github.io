@@ -334,12 +334,15 @@ def home():
   <div class="hero-copy">
     <p class="eyebrow">Egyptian engineer & entrepreneur. Based in the UAE.</p>
     <h1>I build products that work. Then they end up as business plans.</h1>
-    <p class="hero-lede">I’m Ammar Yasser Rakha, an Egyptian engineer and entrepreneur based in the UAE. I’m an ECE engineer and MSc researcher in Computer Engineering with 3+ years of hands-on product development across <b>AgriTech</b>, <b>SportsTech</b> and <b>EdTech</b>. I wire the IoT, train the model, then write the business model, so the project doesn’t retire as a graduation slide.</p>
+    <p class="hero-lede">I’m Ammar Yasser Rakha, an Egyptian engineer and entrepreneur based in the UAE. I hold a BEng in Electronics and Communications Engineering and am currently an MSc researcher in Computer Engineering, with hands-on product development across SportsTech and EdTech.</p>
+    <p class="hero-lede">I build solutions by asking “How?” and “Why?” Sometimes those solutions become startups, lessons that shape my personality, or even something I never imagined creating.</p>
+    <p class="hero-lede">Through all of it, I keep asking Allah for one thing: Barakah in my life, my work, my journey, and whatever I leave behind.</p>
+    <p class="hero-lede dua">I would be grateful if you would make dua for my parents.</p>
     <div class="hero-actions"><a class="primary-action" href="/projects/">See the work</a><a class="secondary-action" href="{RESUME}" target="_blank" rel="noopener">Resume</a></div>
   </div>
   <div class="hero-card">
     <img class="hero-photo" src="/assets/ammar.jpg" alt="Portrait of Ammar Rakha" width="900" height="1350">
-    <div class="status-note"><span>Current status</span><strong>Product Owner, with an extraordinary life outside work</strong></div>
+    <div class="status-note"><span>Current status</span><strong>Software Engineer. Seeking extraordinary fingerprints on the world around me.</strong></div>
   </div>
 </section>
 """ + coffee_section("en", False)

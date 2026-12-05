@@ -419,3 +419,6 @@ html[lang=en] .status-note{right:-1.4rem;bottom:2rem;max-width:300px}
  html[lang=en] .dua-verse{font-size:1.45rem;margin-top:.25rem}
  html[lang=en] .hero-actions{margin-top:.75rem}
 }
+html[lang=en] .hero-copy h1+.hero-lede{margin-top:1.4rem}
+@media(max-width:860px){html[lang=en] .hero-copy h1+.hero-lede{margin-top:.25rem}}
+.hero-copy h1+.hero-lede{margin-top:1.4rem}

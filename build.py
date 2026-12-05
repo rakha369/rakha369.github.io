@@ -337,7 +337,7 @@ def home():
     <p class="hero-lede">I’m Ammar Yasser Rakha, an Egyptian engineer and entrepreneur based in the UAE. I hold a BEng in Electronics and Communications Engineering and am currently an MSc researcher in Computer Engineering, with hands-on product development across SportsTech and EdTech.</p>
     <p class="hero-lede">Through all of it, I keep asking Allah for one thing: Barakah in my life, my work, my journey, and whatever I leave behind.</p>
     <p class="hero-lede dua">I would be grateful if you would make dua for my parents.</p>
-    <figure class="dua-art"><img src="/assets/dua-parents.jpg" alt="رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا" width="1000" height="661"></figure>
+    <p class="dua-verse" lang="ar" dir="rtl">﴿رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾</p>
     <div class="hero-actions"><a class="primary-action" href="/projects/">See the work</a><a class="secondary-action" href="{RESUME}" target="_blank" rel="noopener">Resume</a></div>
   </div>
   <div class="hero-card">
@@ -346,7 +346,7 @@ def home():
   </div>
 </section>
 """ + coffee_section("en", False)
-    write("", page("", "Ammar Rakha | Engineer", body))
+    write("", page("", "Ammar Rakha | Engineer", body, extra_head='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">'))
 
 def about():
     stack = "".join(f'<div><h3>{e(g)}</h3><div class="stack-list">{"".join(f"<span>{e(x)}</span>" for x in xs)}</div></div>' for g, xs in STACK)

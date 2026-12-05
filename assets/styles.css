@@ -393,9 +393,6 @@ html[dir=rtl] .page-head h1,html[dir=rtl] .section h2{font-weight:500}
  .hero-copy .hero-lede:first-of-type{margin-top:.5rem}
 }
 
-/* dua image, blended into the page */
-.dua-art{margin:.4rem 0 0;max-width:30rem;pointer-events:none}
-.dua-art img{display:block;width:100%;height:auto;mix-blend-mode:multiply;filter:brightness(1.1) contrast(1.12) sepia(.08) saturate(.85);
- -webkit-mask-image:radial-gradient(ellipse 58% 50% at 50% 47%,#000 40%,rgba(0,0,0,.55) 62%,transparent 88%);
- mask-image:radial-gradient(ellipse 58% 50% at 50% 47%,#000 40%,rgba(0,0,0,.55) 62%,transparent 88%)}
-@media(max-width:860px){.dua-art{order:2;max-width:100%;margin:0 auto}}
+/* dua verse */
+.dua-verse{font-family:Amiri,"Noto Naskh Arabic","Traditional Arabic",serif;font-weight:700;font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.9;color:var(--ink);margin-top:.35rem;max-width:58ch;text-align:left}
+@media(max-width:860px){.dua-verse{order:2;font-size:1.45rem}}

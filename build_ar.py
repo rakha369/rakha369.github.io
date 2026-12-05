@@ -233,7 +233,7 @@ def home():
   </div>
   <div class="hero-card">
     <img class="hero-photo" src="/assets/ammar.jpg" alt="صورة عمّار رخا" width="900" height="1350">
-    <div class="status-note"><span>الحالة الحين</span><strong>Software Engineer. أدوّر أترك بصمات استثنائية في العالم اللي حولي.</strong></div>
+    <div class="status-note"><span>الحالة الحين</span><strong>مهندس برمجيات. أدوّر أترك بصمات استثنائية في العالم اللي حولي.</strong></div>
   </div>
 </section>
 """ + coffee_section("ar", False)

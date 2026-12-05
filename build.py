@@ -313,6 +313,106 @@ RESEARCH = [
     ("Smart grids", "Interest"), ("Data centres", "Interest"), ("Smart infrastructure", "Interest"),
 ]
 
+
+# ---------------------------------------------------------------- EN home: long-scroll sections (YG order)
+HOME_STACK = ["Python", "HTML", "CSS", "SQL", "MySQL", "PostgreSQL", "GCP", "Jupyter Notebook", "ETL"]
+
+def home_sections():
+    tl = "".join(f"""<article class="card timeline-item">
+  <div><p class="when">{e(j['w'])}</p><h3>{e(j['t'])}</h3><span class="org">{e(j['o'])}</span></div>
+  {bullets([e(x) for x in j['b']])}
+  {slot("Photo slot", j['ph'], "timeline-photo")}
+</article>""" for j in JOBS)
+    cards = "".join(project_card(p) for p in PROJECTS)
+    chips = "".join(f"<span>{e(x)}</span>" for x in HOME_STACK)
+    return f"""
+<section id="about" class="section intro-section">
+  <div><p class="section-kicker">About</p><h2>Production by day.<br>Side projects after.</h2></div>
+  <div class="intro-grid body-copy">
+    <p>I graduated from Mansoura University’s Faculty of Engineering in Electronics and Communications Engineering, class of 2024, then went into the MSc program in Computer and Control Engineering.</p>
+    <p>Beside that, I build side products, teach, and make videos. The vibe is simple: serious about the craft, unserious about pretending software is more glamorous than a well-named variable and a passing build.</p>
+  </div>
+</section>
+
+<section id="work" class="section">
+  <div class="section-heading"><p class="section-kicker">Experience</p><h2>What I do for a living.</h2></div>
+  <div class="timeline">{tl}</div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="feature-grid">
+    <div class="feature-copy">
+      <p class="section-kicker">United Arab Emirates</p>
+      <h2>My hardware internship was in Abu Dhabi.</h2>
+      <p class="body-copy">July to August 2022 at Life Medical Equipment, learning how real medical systems are run and maintained, not the brochure version.</p>
+      <p class="body-copy">I studied the operation and maintenance of DVT-2600, DTS-3000 and radiofrequency ablation systems, and worked with colleagues and clients from the UAE, India and the Philippines.</p>
+    </div>
+    <div class="feature-photos">{slot("Photo slot", "Abu Dhabi, 2022")}{slot("Photo slot", "On the equipment")}</div>
+  </div>
+  <div class="quote-card">
+    <span class="quote-flag">Read this first</span>
+    <button class="quote-toggle" type="button" aria-expanded="false">
+      <h3>1st place globally at Startup Grind 2025.</h3>
+      <span class="quote-meta">Dignotix · Business Developer</span>
+      <span class="quote-cta" data-open="Open to read it →" data-close="Close it ↑">Open to read it →</span>
+    </button>
+    <div class="quote-panel"><div><div class="inner">
+      <p>Dignotix is an AI-driven healthcare technology: a low-cost medical-analysis device combining AI and nanotechnology, intended for resource-constrained hospitals.</p>
+      <p>I developed the business model and commercialization plan, and contributed to the business plan that placed 1st globally at Startup Grind Global Conference 2025, after nine elimination rounds involving 2,200+ teams.</p>
+    </div></div></div>
+  </div>
+  <div class="hero-actions"><a class="secondary-action" href="/experience/">Full experience and internships →</a></div>
+</section>
+
+<section id="projects" class="section">
+  <div class="section-heading"><p class="section-kicker">Projects</p><h2>Personal projects, research, and the startups they turned into.</h2></div>
+  <div class="project-grid">{cards}</div>
+</section>
+
+<section id="stack" class="wrap">
+  <div class="card stack-section">
+    <div><p class="section-kicker">Stack</p><h2 class="stack-title">Tools I use when the problem refuses to solve itself.</h2></div>
+    <div class="stack-list">{chips}</div>
+  </div>
+</section>
+
+<section id="campus" class="section">
+  <div class="section-heading"><p class="section-kicker">Campus life</p><h2>The part university didn’t grade.</h2></div>
+  <p class="campus-lede body-copy">At Mansoura University I played for the faculty basketball team, competed in the Ibdaa entrepreneurship track, and earned the Hult Prize Campus Director Award.</p>
+  <div class="campus-photos">{slot("Photo slot", "Faculty basketball team")}{slot("Photo slot", "Ibdaa, Mansoura University")}{slot("Photo slot", "Hult Prize 2022")}</div>
+  <div class="campus-stats">
+    <div class="card campus-stat"><span>Faculty basketball</span><strong>3× champions</strong><p>Mansoura University faculty team: 2019, 2021 and 2022.</p></div>
+    <div class="card campus-stat"><span>Ibdaa, Mansoura University</span><strong>1st place</strong><p>Entrepreneurship track.</p></div>
+    <div class="card campus-stat"><span>Hult Prize 2022</span><strong>Global top 5</strong><p>Plus the Campus Director Award.</p></div>
+  </div>
+</section>
+
+<section id="life" class="section">
+  <div class="section-heading"><p class="section-kicker">Off the clock</p><h2>Videos, teaching, and a basketball court.</h2></div>
+  <div class="life-grid">
+    <article class="card life-card"><span class="label-sm">Making videos</span><h3>I make videos.</h3>{slot("Photo slot", "Send a still from one of your videos")}</article>
+    <article class="card life-card"><span class="label-sm">Teaching</span><h3>100+ students and counting.</h3><p>Scratch, App Inventor, Arduino, Python and data analysis.</p>{slot("Photo slot", "A teaching session")}</article>
+    <article class="card life-card"><span class="label-sm">Basketball</span><h3>Three faculty titles.</h3><p>With Mansoura University’s faculty team.</p>{slot("Photo slot", "On the court")}</article>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="card character-section">
+    {slot("Photo slot", "Send a photo and it goes here.")}
+    <div>
+      <p class="section-kicker">Character</p>
+      <h2 class="stack-title">How I actually operate.</h2>
+      <div class="principles">
+        <p>Curiosity first, problem-solving right after.</p>
+        <p>I look past the task in front of me to see how the whole system works.</p>
+        <p>New industry? I learn it fast and look for the practical challenge.</p>
+        <p>If it isn’t functional and cost-effective, it isn’t finished.</p>
+        <p>Technical effort should end in a meaningful outcome and real business value.</p>
+      </div>
+    </div>
+  </div>
+</section>
+"""
+
 # ---------------------------------------------------------------- pages
 def home():
     stats = f"""<section class="stats-section wrap">
@@ -336,14 +436,14 @@ def home():
     <h1>I build solutions by asking “How?” and “Why?”</h1>
     <p class="hero-lede">Sometimes they become side businesses or lessons that shape my personality. But it always ends up with things I never imagined I would create. Through it all, I keep asking Allah for one thing: barakah in my life and for my family, so I would be grateful if you would make dua for my parents.</p>
     <p class="dua-verse" lang="ar" dir="rtl">﴿رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾</p>
-    <div class="hero-actions"><a class="primary-action" href="/projects/">See the work</a><a class="secondary-action" href="{RESUME}" target="_blank" rel="noopener">Resume</a></div>
+    <div class="hero-actions"><a class="primary-action" href="#work">See the work</a><a class="secondary-action" href="{RESUME}" target="_blank" rel="noopener">Resume</a></div>
   </div>
   <div class="hero-card">
     <img class="hero-photo" src="/assets/ammar.jpg" alt="Portrait of Ammar Rakha" width="900" height="1350">
     <div class="status-note"><span>Current status</span><strong>Software Engineer, seeking to leave extraordinary fingerprints on the world.</strong></div>
   </div>
 </section>
-""" + coffee_section("en", False)
+""" + home_sections() + coffee_section("en", False).replace('<section class="contact-section is-home">', '<section id="contact" class="contact-section is-home">')
     write("", page("", "Ammar Rakha | Engineer", body, extra_head='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">'))
 
 def about():

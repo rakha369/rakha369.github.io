@@ -396,3 +396,26 @@ html[dir=rtl] .page-head h1,html[dir=rtl] .section h2{font-weight:500}
 /* dua verse */
 .dua-verse{font-family:Amiri,"Noto Naskh Arabic","Traditional Arabic",serif;font-weight:700;font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.9;color:var(--ink);margin-top:.35rem;max-width:58ch;text-align:left}
 @media(max-width:860px){.dua-verse{order:2;font-size:1.45rem}}
+
+/* ---- EN home hero: bigger photo, clean vertical rhythm (EN only) ---- */
+html[lang=en] .hero-section{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:center;min-height:0;padding:3.5rem 0 5rem}
+html[lang=en] .hero-card{justify-self:end;width:100%;max-width:33rem}
+html[lang=en] .hero-copy .eyebrow{margin:0 0 1rem}
+html[lang=en] .hero-copy h1.long{font-size:clamp(1.9rem,2.7vw,2.6rem);line-height:1.18;max-width:none;margin:0}
+html[lang=en] .hero-copy .hero-lede{font-size:1.06rem;line-height:1.72;font-weight:600;max-width:none;margin:0}
+html[lang=en] .hero-copy .hero-lede:first-of-type{margin-top:1.4rem}
+html[lang=en] .hero-copy .hero-lede+.hero-lede{margin-top:.85rem}
+html[lang=en] .hero-copy .hero-lede.dua{margin-top:1.4rem;padding-top:1rem;font-size:.98rem}
+html[lang=en] .dua-verse{margin-top:.5rem;font-size:clamp(1.55rem,2.1vw,1.85rem);line-height:1.8}
+html[lang=en] .hero-actions{margin-top:1.8rem}
+html[lang=en] .status-note{right:-1.4rem;bottom:2rem;max-width:300px}
+@media(max-width:860px){
+ html[lang=en] .hero-section{display:flex;padding:1.25rem 0 2.5rem;gap:1rem}
+ html[lang=en] .hero-card{width:min(22rem,86vw);max-width:none;justify-self:auto;margin:0 0 1.25rem}
+ html[lang=en] .status-note{right:-1.2rem;bottom:-.6rem;max-width:14rem}
+ html[lang=en] .hero-copy h1.long{font-size:clamp(1.6rem,6.4vw,2rem)}
+ html[lang=en] .hero-copy .hero-lede{font-size:1rem}
+ html[lang=en] .hero-copy .hero-lede:first-of-type{margin-top:.25rem}
+ html[lang=en] .dua-verse{font-size:1.45rem;margin-top:.25rem}
+ html[lang=en] .hero-actions{margin-top:.75rem}
+}

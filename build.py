@@ -5,6 +5,7 @@ from pathlib import Path
 import hashlib
 
 ROOT = Path(__file__).parent
+SITE = "https://rakha369.github.io"
 VER = hashlib.md5((ROOT/"assets/styles.css").read_bytes()+(ROOT/"assets/site.js").read_bytes()).hexdigest()[:8]
 EMAIL = "ammmayasser@gmail.com"
 PHONE = "+971 56 310 1572"
@@ -30,10 +31,12 @@ def page(slug, title, body, desc="Ammar Rakha — engineer, researcher and produ
 <meta name="theme-color" content="#fff8e8">
 <meta name="description" content="{e(desc)}">
 <title>{e(title)}</title>
+{seo_tags(slug, title, desc)}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f0bc42'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%23171411'%3EAR%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/assets/styles.css?v={VER}">{extra_head}
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="shell">
 <header class="site-header">
   <div class="site-header-inner">
@@ -46,7 +49,7 @@ def page(slug, title, body, desc="Ammar Rakha — engineer, researcher and produ
     </div>
   </div>
 </header>
-<main>
+<main id="main">
 {body}
 </main>
 {site_footer("en", foot, slug == "")}
@@ -55,6 +58,37 @@ def page(slug, title, body, desc="Ammar Rakha — engineer, researcher and produ
 </body>
 </html>
 """
+
+def seo_tags(slug, title, desc):
+    if slug == "404":
+        return '<meta name="robots" content="noindex">'
+    url = SITE + "/" + (slug + "/" if slug else "")
+    ar = SITE + "/ar/" + (slug + "/" if slug else "")
+    tags = f"""<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="en" href="{url}">
+<link rel="alternate" hreflang="ar" href="{ar}">
+<meta property="og:type" content="{'profile' if not slug else 'website'}">
+<meta property="og:site_name" content="Ammar Rakha">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/assets/ammar.jpg">
+<meta property="og:image:alt" content="Portrait of Ammar Rakha">
+<meta name="twitter:card" content="summary_large_image">"""
+    if not slug:
+        import json
+        ld = {"@context": "https://schema.org", "@type": "Person", "name": "Ammar Yasser Rakha",
+              "jobTitle": "Software Engineer & Entrepreneur", "url": SITE + "/", "image": SITE + "/assets/ammar.jpg",
+              "address": {"@type": "PostalAddress", "addressCountry": "AE"},
+              "alumniOf": {"@type": "CollegeOrUniversity", "name": "Mansoura University"}}
+        tags += '\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>'
+    return tags
+
+def write_sitemap():
+    pages = ["", "about/", "experience/", "projects/", "awards/", "education/", "contact/"] + [f"projects/{p['slug']}/" for p in PROJECTS]
+    urls = "".join(f"<url><loc>{SITE}/{p}</loc></url><url><loc>{SITE}/ar/{p}</loc></url>" for p in pages)
+    (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 
 def write(slug, html):
     path = ROOT / (slug + "/index.html" if slug else "index.html")
@@ -70,6 +104,14 @@ def head(kicker, h1, lede="", crumbs=None):
 
 def bullets(items):
     return "<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
+
+def photo(key, alt, cls=""):
+    """Real photo if assets/photos/<key>.jpg|png|webp exists; otherwise nothing (no public placeholders)."""
+    for ext in ("jpg", "jpeg", "png", "webp"):
+        f = ROOT / "assets" / "photos" / f"{key}.{ext}"
+        if f.exists():
+            return f'<img class="photo {cls}" src="/assets/photos/{key}.{ext}" alt="{e(alt)}" loading="lazy" decoding="async">'
+    return ""
 
 def slot(title, note, cls=""):
     return f'<div class="media-slot {cls}"><strong>{e(title)}</strong><p>{e(note)}</p></div>'
@@ -318,11 +360,11 @@ RESEARCH = [
 HOME_STACK = ["Python", "HTML", "CSS", "SQL", "MySQL", "PostgreSQL", "GCP", "Jupyter Notebook", "ETL"]
 
 def home_sections():
-    tl = "".join(f"""<article class="card timeline-item">
+    tl = "".join((lambda ph: f"""<article class="card timeline-item{'' if ph else ' no-photo'}">
   <div><p class="when">{e(j['w'])}</p><h3>{e(j['t'])}</h3><span class="org">{e(j['o'])}</span></div>
   {bullets([e(x) for x in j['b']])}
-  {slot("Photo slot", j['ph'], "timeline-photo")}
-</article>""" for j in JOBS)
+  {ph}
+</article>""")(photo(k, j['ph'], "timeline-photo")) for j, k in zip(JOBS, ["we-schools", "orange-corners", "dignotix", "intel-isef"]))
     cards = "".join(project_card(p) for p in PROJECTS)
     chips = "".join(f"<span>{e(x)}</span>" for x in HOME_STACK)
     return f"""
@@ -339,14 +381,14 @@ def home_sections():
   <div class="timeline">{tl}</div>
 </section>
 <section class="section" style="padding-top:0">
-  <div class="feature-grid">
+  <div class="feature-grid{'' if (ROOT/'assets/photos').glob('abu-dhabi-*') and any((ROOT/'assets/photos').glob('abu-dhabi-*')) else ' solo'}">
     <div class="feature-copy">
       <p class="section-kicker">United Arab Emirates</p>
       <h2>My hardware internship was in Abu Dhabi.</h2>
       <p class="body-copy">July to August 2022 at Life Medical Equipment, learning how real medical systems are run and maintained, not the brochure version.</p>
       <p class="body-copy">I studied the operation and maintenance of DVT-2600, DTS-3000 and radiofrequency ablation systems, and worked with colleagues and clients from the UAE, India and the Philippines.</p>
     </div>
-    <div class="feature-photos">{slot("Photo slot", "Abu Dhabi, 2022")}{slot("Photo slot", "On the equipment")}</div>
+    {(lambda a: f'<div class="feature-photos">{a}</div>' if a else "")(photo("abu-dhabi-1", "Abu Dhabi, 2022") + photo("abu-dhabi-2", "On the equipment"))}
   </div>
   <div class="quote-card">
     <span class="quote-flag">Read this first</span>
@@ -378,7 +420,7 @@ def home_sections():
 <section id="campus" class="section">
   <div class="section-heading"><p class="section-kicker">Campus life</p><h2>The part university didn’t grade.</h2></div>
   <p class="campus-lede body-copy">At Mansoura University I played for the faculty basketball team, competed in the Ibdaa entrepreneurship track, and earned the Hult Prize Campus Director Award.</p>
-  <div class="campus-photos">{slot("Photo slot", "Faculty basketball team")}{slot("Photo slot", "Ibdaa, Mansoura University")}{slot("Photo slot", "Hult Prize 2022")}</div>
+  {(lambda a: f'<div class="campus-photos">{a}</div>' if a else "")(photo("campus-basketball", "Faculty basketball team") + photo("campus-ibdaa", "Ibdaa, Mansoura University") + photo("campus-hult", "Hult Prize 2022"))}
   <div class="campus-stats">
     <div class="card campus-stat"><span>Faculty basketball</span><strong>3× champions</strong><p>Mansoura University faculty team: 2019, 2021 and 2022.</p></div>
     <div class="card campus-stat"><span>Ibdaa, Mansoura University</span><strong>1st place</strong><p>Entrepreneurship track.</p></div>
@@ -389,15 +431,15 @@ def home_sections():
 <section id="life" class="section">
   <div class="section-heading"><p class="section-kicker">Off the clock</p><h2>Videos, teaching, and a basketball court.</h2></div>
   <div class="life-grid">
-    <article class="card life-card"><span class="label-sm">Making videos</span><h3>I make videos.</h3>{slot("Photo slot", "Send a still from one of your videos")}</article>
-    <article class="card life-card"><span class="label-sm">Teaching</span><h3>100+ students and counting.</h3><p>Scratch, App Inventor, Arduino, Python and data analysis.</p>{slot("Photo slot", "A teaching session")}</article>
-    <article class="card life-card"><span class="label-sm">Basketball</span><h3>Three faculty titles.</h3><p>With Mansoura University’s faculty team.</p>{slot("Photo slot", "On the court")}</article>
+    <article class="card life-card"><span class="label-sm">Making videos</span><h3>I make videos.</h3>{photo("life-videos", "Making videos")}</article>
+    <article class="card life-card"><span class="label-sm">Teaching</span><h3>100+ students and counting.</h3><p>Scratch, App Inventor, Arduino, Python and data analysis.</p>{photo("life-teaching", "A teaching session")}</article>
+    <article class="card life-card"><span class="label-sm">Basketball</span><h3>Three faculty titles.</h3><p>With Mansoura University’s faculty team.</p>{photo("life-basketball", "On the basketball court")}</article>
   </div>
 </section>
 
 <section class="wrap">
-  <div class="card character-section">
-    {slot("Photo slot", "Send a photo and it goes here.")}
+  <div class="card character-section{'' if photo("character", "Ammar") else ' solo'}">
+    {photo("character", "Ammar Rakha")}
     <div>
       <p class="section-kicker">Character</p>
       <h2 class="stack-title">How I actually operate.</h2>
@@ -439,12 +481,12 @@ def home():
     <div class="hero-actions"><a class="primary-action" href="#work">See the work</a><a class="secondary-action" href="{RESUME}" target="_blank" rel="noopener">Resume</a></div>
   </div>
   <div class="hero-card">
-    <img class="hero-photo" src="/assets/ammar.jpg" alt="Portrait of Ammar Rakha" width="900" height="1350">
+    <img class="hero-photo" src="/assets/ammar.jpg" alt="Portrait of Ammar Rakha" width="900" height="1350" fetchpriority="high" decoding="async">
     <div class="status-note"><span>Current status</span><strong>Software Engineer, seeking to leave extraordinary fingerprints on the world.</strong></div>
   </div>
 </section>
 """ + home_sections() + coffee_section("en", False).replace('<section class="contact-section is-home">', '<section id="contact" class="contact-section is-home">')
-    write("", page("", "Ammar Rakha | Engineer", body, extra_head='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">'))
+    write("", page("", "Ammar Rakha | Software Engineer & Entrepreneur", body, "Ammar Rakha, Software Engineer & Entrepreneur based in the UAE. I build solutions by asking “How?” and “Why?”", extra_head='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">'))
 
 def about():
     stack = "".join(f'<div><h3>{e(g)}</h3><div class="stack-list">{"".join(f"<span>{e(x)}</span>" for x in xs)}</div></div>' for g, xs in STACK)
@@ -468,8 +510,8 @@ def about():
     <div><p class="section-kicker">Stack</p><h2 style="font-size:clamp(2rem,3.6vw,3.2rem);line-height:1;font-weight:400">Tools I use when the problem refuses to solve itself.</h2></div>
     <div class="stack-groups">{stack}</div>
   </div>
-  <div class="card character-section">
-    {slot("Photo slot", "Send a portrait and it goes here.")}
+  <div class="card character-section{'' if photo("character", "Ammar") else ' solo'}">
+    {photo("character", "Ammar Rakha")}
     <div>
       <p class="section-kicker">Character</p>
       <h2 style="font-size:clamp(2rem,3.6vw,3.2rem);line-height:1;font-weight:400">How I actually operate.</h2>
@@ -486,24 +528,24 @@ def about():
     write("about", page("about", "About | Ammar Rakha", body))
 
 def experience():
-    tl = "".join(f"""<article class="card timeline-item">
+    tl = "".join((lambda ph: f"""<article class="card timeline-item{'' if ph else ' no-photo'}">
   <div><p class="when">{e(j['w'])}</p><h3>{e(j['t'])}</h3><span class="org">{e(j['o'])}</span></div>
   {bullets([e(x) for x in j['b']])}
-  {slot("Photo slot", j['ph'], "timeline-photo")}
-</article>""" for j in JOBS)
+  {ph}
+</article>""")(photo(k, j['ph'], "timeline-photo")) for j, k in zip(JOBS, ["we-schools", "orange-corners", "dignotix", "intel-isef"]))
     tr = "".join(f'<div class="card train-card"><span class="when">{e(w)}</span><h3>{e(t)}</h3><span class="label-sm">{e(o)}</span><p>{e(d)}</p></div>' for w, t, o, d in TRAIN)
     body = head("Experience", "What I do when someone’s counting on it.",
                 "Judging, incubation, business development and teaching, plus six internships that made 2023 very busy.") + f"""
 <section class="section" style="padding-top:2rem"><div class="timeline">{tl}</div></section>
 <section class="section">
-  <div class="feature-grid">
+  <div class="feature-grid{'' if (ROOT/'assets/photos').glob('abu-dhabi-*') and any((ROOT/'assets/photos').glob('abu-dhabi-*')) else ' solo'}">
     <div class="feature-copy">
       <p class="section-kicker">United Arab Emirates</p>
       <h2>My hardware internship was in Abu Dhabi.</h2>
       <p class="body-copy">July to August 2022 at Life Medical Equipment, learning how real medical systems are run and maintained, not the brochure version.</p>
       <p class="body-copy">I studied the operation and maintenance of DVT-2600, DTS-3000 and radiofrequency ablation systems, and worked with colleagues and clients from the UAE, India and the Philippines.</p>
     </div>
-    <div class="feature-photos">{slot("Photo slot", "Abu Dhabi, 2022")}{slot("Photo slot", "On the equipment")}</div>
+    {(lambda a: f'<div class="feature-photos">{a}</div>' if a else "")(photo("abu-dhabi-1", "Abu Dhabi, 2022") + photo("abu-dhabi-2", "On the equipment"))}
   </div>
   <div class="quote-card">
     <span class="quote-flag">Read this first</span>
@@ -553,7 +595,7 @@ def projects():
       <div class="dossier-meta">{"".join(f"<span>{e(m)}</span>" for m in p['meta'])}</div>
       <div class="dossier-stack">{"".join(f"<span>{e(s)}</span>" for s in p['stack'])}</div>
     </div>
-    <div class="dossier-cover">{slot("Cover image slot", "Send a photo of " + p['name'] + " and it goes here.")}</div>
+    <div class="dossier-cover">{photo("project-" + p["slug"], p["name"]) or f'<div class="cover-art c{i % 4}"><span class="cover-mark">{e(p["mark"])}</span><span class="cover-kind">{e(p["kind"])}</span></div>'}</div>
   </header>
   <div class="dossier-body">
     <nav class="dossier-rail" aria-label="Dossier chapters">{rail}</nav>
@@ -622,6 +664,7 @@ def not_found():
 
 if __name__ == "__main__":
     home(); about(); experience(); projects(); awards(); education(); contact(); not_found()
+    write_sitemap()
     import build_ar
     build_ar.build_all()
     print("built")

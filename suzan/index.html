@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>سوزان | دعوة حفل التخرج</title>
-<meta name="description" content="دعوة لحضور حفل تخرجي من كلية الطب والعلوم الصحية - جامعة الإمارات العربية المتحدة">
-<meta property="og:title" content="سوزان | دعوة حفل التخرج 🎓">
+<title>مناقشة سوزان 🎓</title>
+<meta name="description" content="دعوة لحضور مناقشة رسالة الماجستير — كلية الطب والعلوم الصحية، جامعة الإمارات العربية المتحدة">
+<meta property="og:title" content="مناقشة سوزان 🎓">
 <meta property="og:description" content="بكل فخر، أدعوكم لمشاركتي فرحة تخرجي — خريجة العين دار الزين">
 <meta name="theme-color" content="#ED5552">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -539,6 +539,9 @@ main h2{scale:calc(1 + var(--beat)*.035)}
 .wstep.on{border-color:var(--gold);transform:translateY(-3px)}
 @media (min-width:700px){.wstep{flex-basis:46%}}
 
+.lang-sw{position:fixed;top:12px;left:12px;z-index:6;padding:6px 14px;border-radius:30px;background:rgba(74,21,25,.85);color:#f3dc98;font-family:'Cairo';font-size:13px;font-weight:700;text-decoration:none;border:1px solid #c9a24a;opacity:0;transition:.4s;letter-spacing:.5px}
+body.ready .lang-sw{opacity:1}
+
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -823,6 +826,7 @@ main h2{scale:calc(1 + var(--beat)*.035)}
 </main>
 <div id="lightbox"><img alt=""></div>
 
+<a class="lang-sw" href="en/">English</a>
 <button id="replay" title="احتفال">🎓</button>
 <button id="music" title="الأغنية" aria-label="تشغيل/إيقاف الأغنية"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1f1f24" stroke="#c9a24a"/><circle cx="12" cy="12" r="6" fill="none" stroke="#3a3a44"/><circle cx="12" cy="12" r="2.6" fill="#ED5552"/></svg></button>
 <audio id="song" loop preload="auto"></audio>
@@ -1219,7 +1223,6 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   // اللافتات
   label('مبنى الواحة F3',0,13.2,10,'#4a1519','rgba(255,250,240,.95)',1.1);
   label('المدخل من جوّا الكامبس',0,3.6,19);
-  label('الباب الزجاج',4.6,3.4,12);
   label('الأسانسير',-6.3,11.2,3.2);
   label('الدور الأول',9,6.6,-2,'#8a6420');
   const hl=label('قاعة 134 / 106',-1,10.4,-10,'#fff','rgba(125,22,38,.96)',1.2);

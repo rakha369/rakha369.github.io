@@ -71,7 +71,7 @@ section:before{content:"";position:absolute;inset:8px;border:1px dashed rgba(201
 .banner{width:100%;border-radius:6px;display:block;box-shadow:0 6px 18px rgba(74,21,25,.12)}
 .hero{padding-top:20px}
 .hero .lead{color:var(--muted);font-size:15px;margin:22px 0 4px}
-.name-ar{font-family:'Aref Ruqaa',serif;font-size:clamp(70px,22vw,110px);line-height:1.2;color:var(--red);
+.name-ar{white-space:nowrap;font-family:'Aref Ruqaa',serif;font-size:clamp(58px,17vw,104px);line-height:1.2;color:var(--red);
   background:linear-gradient(100deg,var(--red-d) 20%,var(--gold) 45%,var(--red) 60%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   background-size:250% 100%;animation:shine 5s linear infinite}
 @keyframes shine{to{background-position:-250% 0}}
@@ -929,7 +929,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
   // اسم سوزان بيتمدّ مع التمرير
   const nm=document.querySelector('.name-ar');
-  if(nm)ScrollTrigger.create({trigger:nm,start:'top 60%',end:'bottom top',scrub:true,onUpdate:s=>{nm.textContent='سـ'+T(s.progress*7)+'وزان';}});
+  if(nm)ScrollTrigger.create({trigger:nm,start:'top 60%',end:'bottom top',scrub:true,onUpdate:s=>{nm.textContent='سـ'+T(s.progress*3.4)+'وزان';}});
 
   // العناوين بتطلع من تحت
   gsap.utils.toArray('main h2').forEach(h=>gsap.from(h,{yPercent:60,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 90%'}}));

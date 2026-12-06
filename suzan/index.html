@@ -840,7 +840,7 @@ const CONFIG = {
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=UAEU+Al+Waha+Building+F3+Al+Ain",           // رابط Google Maps للمكان
   whatsapp: "",          // رقم الواتساب لتأكيد الحضور بصيغة دولية بدون + مثال: "9715XXXXXXXX"
   song: "",              // الأغنية مدمجة داخل الملف. لاستخدام ملف خارجي اكتبي اسمه هنا مثل "song.mp3"
-  wishesApi: ""          // رابط Google Apps Script لسجل التهاني (الخطوات في ملف guestbook-apps-script.gs)
+  wishesApi: "https://script.google.com/macros/s/AKfycbwlvPz_OjfFpAhMOiRDdFeEqSQ0e74lOvfW3i-G6Nx2M1Lujx3jTmG0kR1ZDAeu7owf/exec"          // رابط Google Apps Script لسجل التهاني (الخطوات في ملف guestbook-apps-script.gs)
 };
 /* ========================================================== */
 
@@ -901,11 +901,12 @@ async function loadWishes(){
   if(CONFIG.wishesApi){try{list=await (await fetch(CONFIG.wishesApi)).json();}catch(e){}}
   else list=localWishes();
   wList.innerHTML='';list.forEach(w=>addWish(w,false));wEmpty.hidden=list.length>0;}
-loadWishes();
+loadWishes();if(CONFIG.wishesApi)setInterval(loadWishes,60000);
 wishForm.onsubmit=async ev=>{ev.preventDefault();
   const w={name:wName.value.trim(),msg:wMsg.value.trim(),t:new Date().toISOString()};if(!w.name||!w.msg)return;
   addWish(w,true);burst(90);wishForm.reset();
-  if(CONFIG.wishesApi){fetch(CONFIG.wishesApi,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(w)}).catch(()=>{});}
+  if(CONFIG.wishesApi){const bt=wishForm.querySelector('button');bt.disabled=true;const old=bt.innerHTML;bt.textContent='جاري الحفظ…';
+    fetch(CONFIG.wishesApi,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(w)}).then(()=>{bt.textContent='اتحفظت تهنئتك 🤍';}).catch(()=>{bt.textContent='حصلت مشكلة، جرّب تاني';}).finally(()=>setTimeout(()=>{bt.innerHTML=old;bt.disabled=false;},2500));}
   else{try{const l=localWishes();l.unshift(w);localStorage.setItem('suzan_wishes',JSON.stringify(l));}catch(e){}}
 };
 

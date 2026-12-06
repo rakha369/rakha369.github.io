@@ -539,8 +539,30 @@ main h2{scale:calc(1 + var(--beat)*.035)}
 .wstep.on{border-color:var(--gold);transform:translateY(-3px)}
 @media (min-width:700px){.wstep{flex-basis:46%}}
 
-.lang-sw{position:fixed;top:12px;left:12px;z-index:6;padding:6px 14px;border-radius:30px;background:rgba(74,21,25,.85);color:#f3dc98;font-family:'Cairo';font-size:13px;font-weight:700;text-decoration:none;border:1px solid #c9a24a;opacity:0;transition:.4s;letter-spacing:.5px}
-body.ready .lang-sw{opacity:1}
+.lang-sw{position:fixed;top:12px;left:12px;z-index:60;cursor:pointer;padding:6px 14px;border-radius:30px;background:rgba(74,21,25,.85);color:#f3dc98;font-family:'Cairo';font-size:13px;font-weight:700;text-decoration:none;border:1px solid #c9a24a;transition:.3s;letter-spacing:.5px}
+
+
+/* ===== English overrides ===== */
+html[lang=en] body{font-family:'Cairo',sans-serif}
+html[lang=en] .name-ar{font-family:'Cormorant Garamond',serif;font-weight:600}
+html[lang=en] .name-en.ruqaa{font-family:'Aref Ruqaa',serif;font-size:clamp(34px,10vw,48px)}
+html[lang=en] .k1,html[lang=en] .k3{font-family:'Cormorant Garamond',serif;font-weight:600}
+html[lang=en] .k2{direction:ltr;font-family:'Cormorant Garamond',serif}
+html[lang=en] .cc-1{font-family:'Cormorant Garamond',serif;font-size:16cqw}.cc-2{font-family:'Cormorant Garamond',serif;font-size:22cqw}
+html[lang=en] .e3-en.huge{font-size:66px;font-family:'Caveat',cursive;font-weight:700}
+html[lang=en] .e3-en.sm{font-size:21px}.e3-en.sm text{font-family:'Caveat',cursive;font-size:22px;fill:#fff}
+html[lang=en] .e3-name.sm{font-size:34px}
+html[lang=en] .takharojt{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:54px}
+html[lang=en] .takharojt:after{left:-6%;right:-6%;transform-origin:left}
+html[lang=en] .speech p.t{text-align:left;text-align-last:left}
+html[lang=en] .speech .ayah small{font-size:13px;color:#8a6420}
+html[lang=en] .zain .big{font-family:'Cormorant Garamond',serif;font-weight:600}
+html[lang=en] .jub-txt,html[lang=en] .words{font-family:'Cormorant Garamond',serif;font-size:19px}
+html[lang=en] .kc-text{font-family:'Caveat',cursive;font-size:clamp(15px,4.6vw,24px)}
+html[lang=en] .wish{text-align:left;border-right:none;border-left:4px solid var(--red)}
+html[lang=en] .lang-sw{left:auto;right:12px;font-family:'Aref Ruqaa'}
+html[lang=en] .side-balloons{right:0}
+html[lang=en] .lang-sw{left:auto;right:12px}
 
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
@@ -826,12 +848,43 @@ body.ready .lang-sw{opacity:1}
 </main>
 <div id="lightbox"><img alt=""></div>
 
-<a class="lang-sw" href="en/">English</a>
+<button class="lang-sw" id="langSw" type="button">English</button>
 <button id="replay" title="احتفال">🎓</button>
 <button id="music" title="الأغنية" aria-label="تشغيل/إيقاف الأغنية"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1f1f24" stroke="#c9a24a"/><circle cx="12" cy="12" r="6" fill="none" stroke="#3a3a44"/><circle cx="12" cy="12" r="2.6" fill="#ED5552"/></svg></button>
 <audio id="song" loop preload="auto"></audio>
 <svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="3"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter><filter id="rough2"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="11"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter></svg>
 
+<script>
+/* ===== اللغة: زر واحد بيبدّل بين العربي والإنجليزي ===== */
+window.LANG=(new URLSearchParams(location.search).get('lang'))||(function(){try{return localStorage.getItem('suzanLang')}catch(e){return null}})()||'ar';
+window.tr=(a,e)=>LANG==='en'?e:a;
+(function(){
+  const D={"t": [[[0, 0, 1, 1], 0, "مبروووووووك", "Congraaaats"], [[0, 0, 1, 2], 0, "التخرّج", "Graduate!"], [[0, 0, 1, 3], 0, "يا سوزان 🤍", "Suzan 🤍"], [[0, 0, 4, 1, 0], 0, "«ومن سار على الدربِ وصل»", "“Who walks the path, arrives”"], [[0, 1], 0, "افتح الدعوة · Open", "Open the invitation"], [[0, 2], 0, "لديك دعوة خاصة 💌", "You have a special invitation 💌"], [[0, 2, 0], 0, "You have a special invitation", "لديك دعوة خاصة"], [[9, 0, 2], 0, "بكل فخر وامتنان", "With pride and gratitude"], [[9, 0, 3], 0, "سوزان", "Suzan"], [[9, 0, 6], 0, "تتشرف بدعوتكم لحضور مناقشة", "cordially invites you to attend"], [[9, 0, 6], 1, "رسالة الماجستير وفرحة تخرّجها", "her Master's thesis defense"], [[9, 0, 7], 0, "cordially invites you to celebrate her graduation", "and share the joy of her graduation"], [[9, 0, 8], 0, "كلية الطب والعلوم الصحية · جامعة الإمارات العربية المتحدة", "College of Medicine and Health Sciences · United Arab Emirates University"], [[9, 1, 0], 0, "مبـروك", "Congrats"], [[9, 1, 1, 0], 0, "سوزان · دفعة ٢٠٢٦ · خرّيجة العين · سوزان · دفعة ٢٠٢٦ · خرّيجة العين ·", "Suzan · Class of 2026 · Al Ain Graduate · Suzan · Class of 2026 · Al Ain Graduate ·"], [[9, 1, 2], 0, "يا خرّيجة", "Graduate!"], [[9, 2, 0], 0, "دفعة اليوبيل الذهبي", "Golden Jubilee Class"], [[9, 2, 1], 0, "Golden Jubilee Class", "دفعة اليوبيل الذهبي"], [[9, 3, 0, 3], 0, "مرّر لأسفل", "Scroll down"], [[9, 3, 0, 5, 0, 0], 0, "الحكاية بدأت من هنا", "Where it all began"], [[9, 3, 0, 5, 0, 1], 0, "Where it all began", "الحكاية بدأت من هنا"], [[9, 3, 0, 5, 1, 1], 0, "عدد خاص · دفعة 2026", "Special Edition · Class of 2026"], [[9, 3, 0, 5, 2, 0], 0, "في عام اليوبيل الذهبي", "In the Golden Jubilee year"], [[9, 3, 0, 5, 2, 1], 0, "UAEU · Golden Jubilee", "UAEU · 1976–2026"], [[9, 3, 0, 5, 3, 0], 0, "مناقشة رسالة الماجستير", "Master's Thesis Defense"], [[9, 3, 0, 5, 3, 1], 0, "Master's Thesis Defense", "مناقشة رسالة الماجستير"], [[9, 3, 0, 5, 4, 0], 0, "٩ ديسمبر · ٣–٥ مساءً", "Dec 9 · 3–5 PM"], [[9, 4, 4], 0, "ما سلكنا البدايات إلا بتيسيره، وما بلغنا النهايات إلا بتوفيقه،", "We set out only by His ease, we arrived only by His help,"], [[9, 4, 4], 1, "وما حققنا الغايات إلا بفضله.", "and we reached our goals only by His grace."], [[9, 4, 4], 2, "سنواتٌ من الانتظار والتعب، ذابت كلها في لحظة الوصول…", "Years of waiting and effort melted away in the moment of arrival…"], [[9, 4, 4], 3, "فالحمد لله الذي بنعمته تتمّ الصالحات", "All praise to God, by whose blessing good things are completed."], [[9, 4, 5], 0, "تخرّجت", "I graduated"], [[9, 5, 1], 0, "اضغط على الجريدة لتكبيرها 🔍", "Tap the newspaper to enlarge 🔍"], [[9, 6, 0, 0, 0], 0, "خطاب الخرّيجة", "The Graduate's Speech"], [[9, 6, 0, 0, 1], 0, "بسم الله الرحمن الرحيم", "In the name of God, the Most Gracious, the Most Merciful"], [[9, 6, 0, 0, 4, 0], 0, "أهدي تخرّجي إلى من كل ما أملك،", "I dedicate my graduation to those who are everything I have,"], [[9, 6, 0, 0, 4, 1], 0, "إلى العمود الثابت في عثرات أيامي،", "the steady pillar through the stumbles of my days,"], [[9, 6, 0, 0, 4, 2], 0, "إلى من هم في الحياة حياة،", "those who are life within life,"], [[9, 6, 0, 0, 4, 3], 0, "إلى من بذلوا جهد السنين من أجلي:", "those who gave years of effort for me:"], [[9, 6, 0, 0, 4, 4], 0, "«أبي وأمي».", "“my father and my mother.”"], [[9, 6, 0, 0, 5, 0], 0, "كما أهدي تخرّجي إلى إخوتي،", "I also dedicate my graduation to my siblings,"], [[9, 6, 0, 0, 5, 1], 0, "إلى من وقفوا بجانبي في السرّاء والضرّاء،", "who stood beside me in good times and hard times,"], [[9, 6, 0, 0, 5, 2], 0, "ولكل روحٍ عانقتني بالحب والدعوات.", "and to every soul that embraced me with love and prayers."], [[9, 6, 0, 0, 5, 3], 0, "شكرًا لكل من كان في طريقي،", "Thank you to everyone on my path,"], [[9, 6, 0, 0, 5, 4], 0, "استندتُ عليه أو مرّ عابرًا،", "whether I leaned on you or you simply passed by."], [[9, 6, 0, 0, 5, 5], 0, "شكرًا لكل من علّمني كلمةً أو مهارة.", "Thank you to everyone who taught me a word or a skill."], [[9, 6, 0, 1, 0], 0, "ومن قلبي أيضًا…", "And from my heart, too…"], [[9, 6, 0, 1, 3], 0, "سوزان 🤍", "Suzan 🤍"], [[9, 7, 0], 0, "إليكما الفضل كلّه", "To Mom & Dad"], [[9, 7, 1], 0, "To Mom & Dad", "إليكما الفضل كلّه"], [[9, 9, 0], 0, "سوزان الصغيرة", "Little Suzan"], [[9, 9, 1], 0, "Little Suzan", "سوزان الصغيرة"], [[9, 9, 2, 5, 0], 0, "يليقُ بكِ يا سوزان", "It suits you, Suzan,"], [[9, 9, 2, 5, 1], 0, "أن تبقي نورًا لا يخفت،", "to stay a light that never dims,"], [[9, 9, 2, 5, 2], 0, "ووردةً لا تذبل،", "a rose that never wilts,"], [[9, 9, 2, 5, 3], 0, "وفرحةً لا يقربُها", "a joy that sadness"], [[9, 9, 2, 5, 4], 0, "الحزنُ يومًا ♡", "never reaches ♡"], [[9, 10, 0], 0, "موعدنا", "Save the Date"], [[9, 10, 1], 0, "Save the Date", "موعدنا"], [[9, 10, 2, 3, 0, 1], 0, "يوم", "days"], [[9, 10, 2, 3, 1, 1], 0, "ساعة", "hours"], [[9, 10, 2, 3, 2, 1], 0, "دقيقة", "minutes"], [[9, 10, 2, 3, 3, 1], 0, "ثانية", "seconds"], [[9, 10, 3, 0], 0, "عنوان الرسالة · Thesis", "Thesis"], [[9, 10, 3, 2], 0, "المشرف · Supervisor", "Supervisor"], [[9, 10, 4], 0, "سيتم الإعلان عن الموعد قريباً ✨", "Date to be announced soon ✨"], [[9, 11, 0], 0, "من قلب الإمارات", "From the heart of the UAE"], [[9, 11, 1], 0, "From the heart of the UAE", "من قلب الإمارات"], [[9, 11, 2, 0, 1, 1], 0, "أبوظبي", "Abu Dhabi"], [[9, 11, 2, 0, 2, 1], 0, "دبي", "Dubai"], [[9, 11, 2, 1, 1], 0, "العين", "Al Ain"], [[9, 11, 3, 1], 0, "AL AIN · THE GARDEN CITY", "خرّيجة العين دار الزين · THE GARDEN CITY"], [[9, 12, 0], 0, "بانتظاركم", "Join Us"], [[9, 12, 1], 0, "Join Us", "بانتظاركم"], [[9, 12, 2], 0, "افتح الظرف… فيه شوية ذكريات 💌", "Open the envelope… a few memories inside 💌"], [[9, 12, 4, 0, 1], 0, "سوزان الصغيرة", "Little Suzan"], [[9, 12, 4, 0, 1, 0], 0, "الحلم بدأ بدري", "The dream started early"], [[9, 12, 4, 1, 1], 0, "التخرّج الأول", "First graduation"], [[9, 12, 4, 1, 1, 0], 0, "جامعة المنصورة", "Mansoura University"], [[9, 12, 4, 2, 1], 0, "وفي العين… الماجستير", "And in Al Ain… the Master's"], [[9, 12, 4, 2, 1, 0], 0, "جامعة الإمارات العربية المتحدة", "United Arab Emirates University"], [[9, 12, 5], 0, "اضغط على الصورة لتشوف اللي بعدها ↺", "Tap the photo to see the next one ↺"], [[9, 12, 7, 0], 0, "الموقع على الخريطة", "Open in Maps"], [[9, 12, 7, 1], 0, "أضف للتقويم", "Add to calendar"], [[9, 12, 7, 2], 0, "تأكيد الحضور", "RSVP"], [[9, 13, 0], 0, "الطريق للقاعة", "Find the Hall"], [[9, 13, 1], 0, "Find Hall 134 / 106", "Hall 134 / 106"], [[9, 13, 2, 0], 0, "اسحب لتلف المبنى ↔", "Drag to rotate the building ↔"], [[9, 13, 3], 0, "▶ ابدأ الجولة", "▶ Start the tour"], [[9, 13, 4, 0, 2], 0, "ادخل من مدخل مبنى الواحة (F3)", "Enter Al Waha Building (F3)"], [[9, 13, 4, 0, 3], 0, "المدخل اللي من جوّا الكامبس — مش اللي من برّا", "Use the entrance facing inside the campus, not the outer one"], [[9, 13, 4, 1, 2], 0, "ادخل من الباب الزجاج", "Go through the glass doors"], [[9, 13, 4, 1, 3], 0, "ده الباب من جوّا المبنى", "This is the door seen from inside"], [[9, 13, 4, 2, 2], 0, "امشِ على طول في نفس الممر", "Walk straight down the same corridor"], [[9, 13, 4, 2, 3], 0, "الأسانسير قدامك على مرمى البصر", "The elevator is right ahead of you"], [[9, 13, 4, 3, 2], 0, "اطلع الدور الأول", "Go up to the first floor"], [[9, 13, 4, 3, 3], 0, "بالأسانسير أو السلم اللي جنبه", "By elevator or the stairs beside it"], [[9, 13, 4, 4, 2], 0, "كمّل في نفس الممر للناحية التانية", "Continue along the corridor to the other side"], [[9, 13, 4, 4, 3], 0, "القاعة على نفس مرمى البصر", "The hall is straight ahead"], [[9, 13, 4, 5, 2], 0, "وصلت! قاعة 134 / 106 🎓", "You're here! Hall 134 / 106 🎓"], [[9, 13, 4, 5, 3], 0, "الباب الخشب مكتوب عليه 134", "The wooden door marked 134"], [[9, 14, 1], 0, "سجل التهاني", "Guestbook"], [[9, 14, 2], 0, "Guestbook", "سجل التهاني"], [[9, 14, 3, 2], 0, "✨ إرسال التهنئة · Send Wishes", "✨ Send Wishes"], [[9, 14, 5], 0, "لا توجد تهاني بعد. كن أول من يهنّئ! 🤍", "No wishes yet. Be the first! 🤍"], [[9, 15, 1], 0, "حضوركم يزيد فرحتي فرحاً 🤍 · #دفعة_", "Your presence doubles my joy 🤍 · #ClassOf"]], "a": [[[0, 0, 5], "aria-label", "فتح الدعوة", "Open the invitation"], [[9, 0, 0], "alt", "جامعة الإمارات العربية المتحدة", "United Arab Emirates University"], [[9, 2, 2, 0], "alt", "اليوبيل الذهبي لجامعة الإمارات 1976–2026", "UAEU Golden Jubilee 1976–2026"], [[9, 5, 0, 0], "alt", "جريدة أخبار الخريجين — سوزان", "The Graduates' Gazette — Suzan"], [[9, 7, 2, 0, 0], "alt", "لولا أمي ما أكملت الطريق", "Without my mother, I would not have finished the road"], [[9, 7, 2, 1, 0], "alt", "أتممت الوعد يا أبي", "I kept my promise, Father"], [[9, 8, 0, 1, 1, 0], "alt", "الخريجة غزالة", "The graduate gazelle"], [[9, 9, 2, 6], "alt", "سوزان وهي صغيرة", "Suzan as a little girl"], [[9, 11, 2, 0], "aria-label", "خريطة الإمارات العربية المتحدة ومدينة العين", "Map of the UAE and Al Ain"], [[9, 11, 2, 1, 0], "alt", "مرحباً بكم في مدينة العين", "Welcome to Al Ain City"], [[9, 12, 3, 3], "aria-label", "افتح الصور", "Open the photos"], [[9, 14, 3, 0], "placeholder", "اسمك", "Your name"], [[9, 14, 3, 1], "placeholder", "اكتب تهنئتك لسوزان…", "Write your wishes for Suzan…"], [[12], "title", "احتفال", "Celebrate"], [[13], "aria-label", "تشغيل/إيقاف الأغنية", "Play/pause music"], [[13], "title", "الأغنية", "Music"]], "b": [[[0, 0, 2, 7], "<text x=\"560\" y=\"206\">وما نيلُ المطالبِ<\/text><text x=\"560\" y=\"236\">بالتمنّي… ولكن<\/text><text x=\"560\" y=\"266\">تُؤخذُ الدنيا<\/text><text x=\"560\" y=\"296\">غِلابا<\/text>", "<text x=\"560\" y=\"206\">Dreams aren't won<\/text><text x=\"560\" y=\"236\">by wishing… they're<\/text><text x=\"560\" y=\"266\">earned by striving<\/text><text x=\"560\" y=\"296\">— Ahmed Shawqi<\/text>", "e3-ar", "e3-en sm"], [[0, 0, 4, 0, 2, 1], "Suzan", "سوزان", "e3-en big", "e3-name sm"], [[0, 0, 4, 0, 2, 2], "سُوزان", "Suzan", "e3-name", "e3-en huge"], [[9, 0, 4], "Suzan", "سوزان", "name-en script", "name-en ruqaa"], [[9, 0, 9], "دفعة <span class=\"yr\"><\/span> · Class of <span class=\"yr\"><\/span>", "Class of <span class=\"yr\"><\/span>", "class-badge", "class-badge"], [[9, 2, 3], "تخرّجي في عامٍ استثنائي…<br/>جامعة الإمارات العربية المتحدة تحتفل بـ<b>خمسين عامًا<\/b> على تأسيسها<br/><b>1976 – 2026<\/b>", "I graduate in an extraordinary year…<br/>United Arab Emirates University celebrates<br/><b>fifty years<\/b> since its founding<br/><b>1976 – 2026<\/b>", "jub-txt", "jub-txt"], [[9, 6, 0, 0, 2], "﴿ فَرِحِينَ بِمَا آتَاهُمُ اللَّهُ مِن فَضْلِهِ ﴾", "“Rejoicing in what God has given them of His bounty” <small>(Āl ʿImrān 3:170)<\/small>", "ayah", "ayah"], [[9, 6, 0, 0, 3], "<span class=\"sw\">هذه اللحظة لا تُورَث ولا تُشترى، <\/span><span class=\"sw\">لقد دفعتُ ثمنها عمري وشبابي، <\/span><span class=\"sw\">سهري، <\/span><span class=\"sw\">خوفي، <\/span><span class=\"sw\">ودموعي، <\/span><span class=\"sw\">هي لهفة الوصول، <\/span><span class=\"sw\">ودمعة الحزن، <\/span><span class=\"sw\">وفرحة العمر. <\/span><span class=\"sw\">هذه هي النهاية السعيدة لبداياتٍ أعظم، <\/span><span class=\"sw\">وأصبح حلمي حقيقة. <\/span>", "<span class=\"sw\">This moment can neither be inherited nor bought; <\/span><span class=\"sw\">I paid for it with my years and my youth, <\/span><span class=\"sw\">my sleepless nights, <\/span><span class=\"sw\">my fears and my tears. <\/span><span class=\"sw\">It is the longing of arrival, <\/span><span class=\"sw\">a tear of sorrow, <\/span><span class=\"sw\">and the joy of a lifetime. <\/span><span class=\"sw\">This is the happy ending to greater beginnings, <\/span><span class=\"sw\">and my dream has become reality. <\/span>", "t", "t"], [[9, 6, 0, 1, 1], "<span class=\"sw\">هذه اللحظة لا تُشترى ولا تُورَث؛ <\/span><span class=\"sw\">دفعتُ ثمنها سنواتٍ من السهر والقلق والدعاء، <\/span><span class=\"sw\">حتى صارت الدموع التي ذرفتها تعبًا دموعَ فرحٍ بالوصول. <\/span><span class=\"sw\">هي نهايةٌ سعيدة لرحلة طويلة، <\/span><span class=\"sw\">وبدايةٌ لحلمٍ أصبح حقيقة. <\/span>", "<span class=\"sw\">This moment cannot be bought or inherited; <\/span><span class=\"sw\">I paid for it with years of late nights, <\/span><span class=\"sw\">worry and prayer, <\/span><span class=\"sw\">until the tears of exhaustion became tears of joy at arriving. <\/span><span class=\"sw\">It is the happy ending of a long journey, <\/span><span class=\"sw\">and the beginning of a dream come true. <\/span>", "t", "t"], [[9, 6, 0, 1, 2], "<span class=\"sw\">أهدي تخرّجي إلى من كانوا سندي الثابت في كل أيامي، <\/span><span class=\"sw\">إلى من بذلوا سنين عمرهم من أجلي: <\/span><span class=\"sw\">أبي وأمي. <\/span><span class=\"sw\">وإلى إخوتي الذين وقفوا بجانبي في السرّاء والضرّاء، <\/span><span class=\"sw\">وإلى كل روحٍ أحاطتني بالحب والدعوات. <\/span><span class=\"sw\">شكرًا لكل من علّمني حرفًا، <\/span><span class=\"sw\">أو مدّ لي يدًا، <\/span><span class=\"sw\">أو مرّ في طريقي ولو عابرًا. <\/span>", "<span class=\"sw\">I dedicate my graduation to those who were my steady support every single day, <\/span><span class=\"sw\">who gave the years of their lives for me: <\/span><span class=\"sw\">my father and my mother. <\/span><span class=\"sw\">And to my siblings, <\/span><span class=\"sw\">who stood by me in good times and hard times, <\/span><span class=\"sw\">and to every soul that surrounded me with love and prayers. <\/span><span class=\"sw\">Thank you to everyone who taught me a letter, <\/span><span class=\"sw\">lent me a hand, <\/span><span class=\"sw\">or crossed my path, <\/span><span class=\"sw\">even briefly. <\/span>", "t", "t"], [[9, 11, 3, 0], "خرّيجة <em>العين<\/em> دار الزين", "Al Ain’s <em>Graduate<\/em>", "big", "big"]]};
+  const node=p=>{let el=document.body;for(const i of p){el=el&&el.children[i];}return el||null;};
+  const tnodes=el=>[...el.childNodes].filter(n=>n.nodeType===3&&n.nodeValue.trim());
+  const T=D.t.map(([p,i,ar,en])=>{const el=node(p);if(!el)return null;const tn=tnodes(el)[i];if(!tn||tn.nodeValue.trim()!==ar)return null;return {tn,ar,en,raw:tn.nodeValue};}).filter(Boolean);
+  const A=D.a.map(([p,at,ar,en])=>{const el=node(p);return el&&el.getAttribute(at)===ar?{el,at,ar,en}:null;}).filter(Boolean);
+  const B=D.b.map(([p,ar,en,ca,ce])=>{const el=node(p);return el?{el,ar,en,ca,ce}:null;}).filter(Boolean);
+  window.__i18nStats=[T.length+'/'+D.t.length,A.length+'/'+D.a.length,B.length+'/'+D.b.length];
+  function apply(l){const en=l==='en';
+    document.documentElement.lang=l;document.documentElement.dir=en?'ltr':'rtl';
+    T.forEach(o=>{o.tn.nodeValue=o.raw.replace(o.ar,en?o.en:o.ar);});
+    A.forEach(o=>o.el.setAttribute(o.at,en?o.en:o.ar));
+    B.forEach(o=>{o.el.innerHTML=en?o.en:o.ar;o.el.setAttribute('class',en?o.ce:o.ca);});
+    document.querySelectorAll('.yr').forEach(e=>e.textContent='2026');
+    const sw=document.getElementById('langSw');if(sw)sw.textContent=en?'العربية':'English';
+    document.title=en?"Suzan's Thesis Defense 🎓":'مناقشة سوزان 🎓';}
+  window.setLang=function(l){if(l===LANG)return;LANG=l;try{localStorage.setItem('suzanLang',l)}catch(e){}
+    apply(l);try{const u=new URL(location);u.searchParams.set('lang',l);history.replaceState(null,'',u);}catch(e){}
+    ['renderDate','renderVenue','loadWishes'].forEach(f=>{try{window[f]&&window[f]()}catch(e){}});
+    const nm=document.querySelector('.name-ar');if(nm)nm.textContent=l==='en'?'Suzan':'سوزان';
+    const wt=document.getElementById('wTour');if(wt)wt.textContent=l==='en'?'▶ Start the tour':'▶ ابدأ الجولة';
+    dispatchEvent(new Event('langchange'));};
+  if(LANG==='en')apply('en');
+  document.getElementById('langSw').onclick=()=>setLang(LANG==='en'?'ar':'en');
+})();
+
+</script>
 <script>
 /* ==========================================================
    ✏️  عدّلي البيانات هنا فقط
@@ -841,7 +894,9 @@ const CONFIG = {
   // التاريخ والوقت بتوقيت الإمارات — مثال: "2026-12-20T18:00"  (اتركيه "" لو الموعد لم يُحدد)
   date: "2026-12-09T15:00",
   timeText: "الساعة ٣:٠٠ – ٥:٠٠ مساءً",          // اكتبي الساعة هنا لما تتحدد — مثال: "الساعة السادسة مساءً"
-  venue: "جامعة الإمارات العربية المتحدة — مبنى الواحة (F3)، قاعة المحاضرات 106، العين",             // مثال: "قاعة الاحتفالات - جامعة الإمارات، العين"
+  venue: "جامعة الإمارات العربية المتحدة — مبنى الواحة (F3)، قاعة المحاضرات 106، العين",
+  timeTextEn: "3:00 – 5:00 PM",
+  venueEn: "United Arab Emirates University — Al Waha Building (F3), Lecture Hall 106, Al Ain",             // مثال: "قاعة الاحتفالات - جامعة الإمارات، العين"
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=UAEU+Al+Waha+Building+F3+Al+Ain",           // رابط Google Maps للمكان
   whatsapp: "",          // رقم الواتساب لتأكيد الحضور بصيغة دولية بدون + مثال: "9715XXXXXXXX"
   song: "",              // الأغنية مدمجة داخل الملف. لاستخدام ملف خارجي اكتبي اسمه هنا مثل "song.mp3"
@@ -855,11 +910,13 @@ document.querySelectorAll('.yr').forEach(e=>e.textContent=CONFIG.classYear);
 (function(){
   if(!CONFIG.date){document.getElementById('dateBlock').hidden=true;document.getElementById('soon').hidden=false;document.getElementById('calBtn').hidden=true;return;}
   const t=new Date(CONFIG.date+":00+04:00");
-  const days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-  const months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   const local=new Date(t.getTime()+4*3600e3);
-  dWeek.textContent=days[local.getUTCDay()];dDay.textContent=local.getUTCDate();dYear.textContent=local.getUTCFullYear();
-  dMonth.textContent=months[local.getUTCMonth()];dTime.textContent=CONFIG.timeText;
+  window.renderDate=function(){const en=LANG==='en';
+    const days=en?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+    const months=en?['January','February','March','April','May','June','July','August','September','October','November','December']:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    dWeek.textContent=days[local.getUTCDay()];dDay.textContent=local.getUTCDate();dYear.textContent=local.getUTCFullYear();
+    dMonth.textContent=months[local.getUTCMonth()];dTime.textContent=en?CONFIG.timeTextEn:CONFIG.timeText;};
+  renderDate();
   function tick(){let s=Math.max(0,(t-Date.now())/1000);
     cdD.textContent=Math.floor(s/86400);cdH.textContent=Math.floor(s%86400/3600);cdM.textContent=Math.floor(s%3600/60);cdS.textContent=Math.floor(s%60);}
   tick();setInterval(tick,1000);
@@ -867,13 +924,14 @@ document.querySelectorAll('.yr').forEach(e=>e.textContent=CONFIG.classYear);
     const f=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
     const end=new Date(t.getTime()+2*3600e3);
     const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Suzan//Graduation//AR','BEGIN:VEVENT','UID:suzan-grad-'+t.getTime(),
-      'DTSTAMP:'+f(new Date()),'DTSTART:'+f(t),'DTEND:'+f(end),'SUMMARY:مناقشة رسالة الماجستير — سوزان 🎓','LOCATION:'+(CONFIG.venue||'العين'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+      'DTSTAMP:'+f(new Date()),'DTSTART:'+f(t),'DTEND:'+f(end),'SUMMARY:'+tr('مناقشة رسالة الماجستير — سوزان 🎓','Suzan — Master’s Thesis Defense 🎓'),'LOCATION:'+tr(CONFIG.venue,CONFIG.venueEn),'END:VEVENT','END:VCALENDAR'].join('\r\n');
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='suzan-graduation.ics';a.click();
   };
 })();
-if(CONFIG.venue) venue.textContent=CONFIG.venue; else venue.textContent='العين — دار الزين';
+window.renderVenue=function(){venue.textContent=tr(CONFIG.venue||'العين — دار الزين',CONFIG.venueEn||'Al Ain, UAE');
+  if(CONFIG.whatsapp){waBtn.href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(tr('مبروك يا سوزان 🎓 أؤكد حضوري لحفل تخرجك إن شاء الله 🤍','Congratulations Suzan 🎓 I confirm I will attend 🤍'));waBtn.hidden=false;}};
+renderVenue();
 if(CONFIG.mapsUrl){mapsBtn.href=CONFIG.mapsUrl;mapsBtn.hidden=false;}
-if(CONFIG.whatsapp){waBtn.href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent('مبروك يا سوزان 🎓 أؤكد حضوري لحفل تخرجك إن شاء الله 🤍');waBtn.hidden=false;}
 
 
 // ---------- 2026 عمودي ----------
@@ -898,7 +956,7 @@ function startSong(){ensureSrc();if(!song.getAttribute('src'))return;if(window.i
 const wList=document.getElementById('wishes'),wEmpty=document.getElementById('wEmpty');
 function addWish(w,top){const d=document.createElement('div');d.className='wish';
   const b=document.createElement('b');b.textContent=w.name;const p=document.createElement('p');p.textContent=w.msg;
-  const s=document.createElement('small');s.textContent=w.t?new Date(w.t).toLocaleDateString('ar-EG',{day:'numeric',month:'long'}):'';
+  const s=document.createElement('small');s.textContent=w.t?new Date(w.t).toLocaleDateString(LANG==='en'?'en-GB':'ar-EG',{day:'numeric',month:'long'}):'';
   d.append(b,p,s);top?wList.prepend(d):wList.append(d);wEmpty.hidden=true;}
 function localWishes(){try{return JSON.parse(localStorage.getItem('suzan_wishes')||'[]')}catch(e){return[]}}
 async function loadWishes(){
@@ -910,8 +968,8 @@ loadWishes();if(CONFIG.wishesApi)setInterval(loadWishes,60000);
 wishForm.onsubmit=async ev=>{ev.preventDefault();
   const w={name:wName.value.trim(),msg:wMsg.value.trim(),t:new Date().toISOString()};if(!w.name||!w.msg)return;
   addWish(w,true);burst(90);wishForm.reset();
-  if(CONFIG.wishesApi){const bt=wishForm.querySelector('button');bt.disabled=true;const old=bt.innerHTML;bt.textContent='جاري الحفظ…';
-    fetch(CONFIG.wishesApi,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(w)}).then(()=>{bt.textContent='اتحفظت تهنئتك 🤍';}).catch(()=>{bt.textContent='حصلت مشكلة، جرّب تاني';}).finally(()=>setTimeout(()=>{bt.innerHTML=old;bt.disabled=false;},2500));}
+  if(CONFIG.wishesApi){const bt=wishForm.querySelector('button');bt.disabled=true;const old=bt.innerHTML;bt.textContent=tr('جاري الحفظ…','Saving…');
+    fetch(CONFIG.wishesApi,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(w)}).then(()=>{bt.textContent=tr('اتحفظت تهنئتك 🤍','Your wishes were saved 🤍');}).catch(()=>{bt.textContent=tr('حصلت مشكلة، جرّب تاني','Something went wrong, try again');}).finally(()=>setTimeout(()=>{bt.innerHTML=old;bt.disabled=false;},2500));}
   else{try{const l=localWishes();l.unshift(w);localStorage.setItem('suzan_wishes',JSON.stringify(l));}catch(e){}}
 };
 
@@ -1046,7 +1104,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
   // اسم سوزان بيتمدّ مع التمرير
   const nm=document.querySelector('.name-ar');
-  if(nm)ScrollTrigger.create({trigger:nm,start:'top 60%',end:'bottom top',scrub:true,onUpdate:s=>{const v='سـ'+T(s.progress*3.4)+'وزان';if(nm.textContent!==v)nm.textContent=v;}});
+  if(nm)ScrollTrigger.create({trigger:nm,start:'top 15%',end:'bottom top',scrub:true,onUpdate:s=>{const v=LANG==='en'?'Su'+'u'.repeat(Math.floor(s.progress*3.4))+'zan':'سـ'+T(s.progress*3.4)+'وزان';if(nm.textContent!==v)nm.textContent=v;}});
 
   // العناوين بتطلع من تحت
   gsap.utils.toArray('main h2').forEach(h=>gsap.from(h,{yPercent:50,opacity:0,duration:.6,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 90%'}}));
@@ -1054,7 +1112,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   // الكلمات الكبيرة
   const k1=document.getElementById('k1'),k2=document.querySelector('#k2 span'),k3=document.getElementById('k3');
   if(k1){gsap.timeline({scrollTrigger:{trigger:'#kinetic',start:'top bottom',end:'bottom top',scrub:true,
-      onUpdate:s=>{const a='مبـ'+T(s.progress*12)+'روك',b='يا خـ'+T(Math.max(0,s.progress-.2)*10)+'رّيجة';if(k1.textContent!==a)k1.textContent=a;if(k3.textContent!==b)k3.textContent=b;}}})
+      onUpdate:s=>{const en=LANG==='en',a=en?'Congr'+'a'.repeat(1+Math.round(s.progress*6))+'ts':'مبـ'+T(s.progress*12)+'روك',b=en?'Gradu'+'a'.repeat(1+Math.round(Math.max(0,s.progress-.2)*5))+'te!':'يا خـ'+T(Math.max(0,s.progress-.2)*10)+'رّيجة';if(k1.textContent!==a)k1.textContent=a;if(k3.textContent!==b)k3.textContent=b;}}})
     .fromTo(k1,{xPercent:25},{xPercent:-12},0).fromTo(k2,{xPercent:-40},{xPercent:10},0).fromTo(k3,{xPercent:-20},{xPercent:15},0);}
 
   // مشهد الخطاب المثبّت
@@ -1067,7 +1125,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
       document.documentElement.classList.remove('js-motion');stack.style.display='block';sp2.style.marginTop='22px';return;}
     gsap.set(sp2,{yPercent:115,rotate:7,autoAlpha:1});
     const tl=gsap.timeline({scrollTrigger:{trigger:scene,start:()=>`top ${Math.max(10,(innerHeight-stack.offsetHeight)/2)}px`,end:'+=140%',pin:true,anticipatePin:1,scrub:.4,
-      onUpdate:s=>{const p=s.progress;light(s1,Math.min(1,p/.42));light(s2,Math.max(0,(p-.62)/.36));}}});
+      onUpdate:s=>{const p=s.progress;light([...scene.querySelectorAll('.sp1 .sw')],Math.min(1,p/.42));light([...scene.querySelectorAll('.sp2 .sw')],Math.max(0,(p-.62)/.36));}}});
     tl.to({}, {duration:.5}).to(sp2,{yPercent:0,rotate:-1.5,duration:.15,ease:'power2.out'}).to(scene.querySelector('.sp1'),{scale:.94,filter:'brightness(.93)',duration:.15},'<').to({}, {duration:.35});
   }
   if(scene)setupSpeech();
@@ -1075,6 +1133,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   // بارالاكس خفيف
   gsap.utils.toArray('.stickers,.deer-wrap').forEach(el=>gsap.fromTo(el,{y:40},{y:-40,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:true}}));
   addEventListener('load',()=>ScrollTrigger.refresh());
+  addEventListener('langchange',()=>{ScrollTrigger.refresh();ScrollTrigger.getAll().forEach(s=>{if(s.vars.onUpdate)s.vars.onUpdate(s);});});
 })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1183,12 +1242,15 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   const sun=new THREE.DirectionalLight(0xffffff,.65);sun.position.set(18,30,20);S.add(sun);
   const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:.05},o));
   const add=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);S.add(o);return o;};
-  function label(txt,x,y,z,col='#4a1519',bg='rgba(255,250,240,.92)',s=1){
-    const c=document.createElement('canvas'),k=c.getContext('2d');c.width=512;c.height=128;
+  const LBL=[];function drawLbl(o){const c=o.c,k=c.getContext('2d');k.clearRect(0,0,512,128);const txt=LANG==='en'?o.en:o.ar,col=o.col,bg=o.bg;
     k.font='700 54px Cairo, sans-serif';const w=Math.min(500,k.measureText(txt).width+60);
     k.fillStyle=bg;k.beginPath();k.roundRect?k.roundRect((512-w)/2,14,w,100,50):k.rect((512-w)/2,14,w,100);k.fill();
-    k.strokeStyle='#c9a24a';k.lineWidth=4;k.stroke();k.fillStyle=col;k.textAlign='center';k.textBaseline='middle';k.direction='rtl';k.fillText(txt,256,66);
-    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));
+    k.strokeStyle='#c9a24a';k.lineWidth=4;k.stroke();k.fillStyle=col;k.textAlign='center';k.textBaseline='middle';k.direction=LANG==='en'?'ltr':'rtl';k.fillText(txt,256,66);o.tex.needsUpdate=true;}
+  addEventListener('langchange',()=>LBL.forEach(drawLbl));
+  function label(txt,x,y,z,col='#4a1519',bg='rgba(255,250,240,.92)',s=1){const [ar,en]=txt.split('|');
+    const c=document.createElement('canvas'),k=c.getContext('2d');c.width=512;c.height=128;const o={c,ar,en:en||ar,col,bg};
+    o.tex=new THREE.CanvasTexture(c);LBL.push(o);drawLbl(o);
+    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:o.tex,depthTest:false,transparent:true}));
     sp.scale.set(8*s,2*s,1);sp.position.set(x,y,z);sp.renderOrder=10;S.add(sp);return sp;}
   // أرض الكامبس + الممر
   add(new THREE.CircleGeometry(46,64),M(0xe9dcc4),0,-.05,0).rotation.x=-Math.PI/2;
@@ -1221,11 +1283,11 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   const glow=new THREE.Mesh(new THREE.RingGeometry(1.2,1.6,40),new THREE.MeshBasicMaterial({color:0xed5552,transparent:true,opacity:.8,side:THREE.DoubleSide}));
   glow.rotation.x=-Math.PI/2;glow.position.set(-1,5.2,-7.6);S.add(glow);
   // اللافتات
-  label('مبنى الواحة F3',0,13.2,10,'#4a1519','rgba(255,250,240,.95)',1.1);
-  label('المدخل من جوّا الكامبس',0,3.6,19);
-  label('الأسانسير',-6.3,11.2,3.2);
-  label('الدور الأول',9,6.6,-2,'#8a6420');
-  const hl=label('قاعة 134 / 106',-1,10.4,-10,'#fff','rgba(125,22,38,.96)',1.2);
+  label('مبنى الواحة F3|Al Waha Building F3',0,13.2,10,'#4a1519','rgba(255,250,240,.95)',1.1);
+  label('المدخل من جوّا الكامبس|Campus-side entrance',0,3.6,19);
+  label('الأسانسير|Elevator',-6.3,11.2,3.2);
+  label('الدور الأول|First floor',9,6.6,-2,'#8a6420');
+  const hl=label('قاعة 134 / 106|Hall 134 / 106',-1,10.4,-10,'#fff','rgba(125,22,38,.96)',1.2);
   // المسار
   const P=[[0,.25,34],[0,.25,15.5],[0,.25,11.5],[-1,.25,7],[-4.6,.25,3.6],[-4.6,5.45,3.6],[-8,5.45,0],[-8,5.45,-5.5],[-4.5,5.45,-7.6],[-1,5.45,-7.8]].map(p=>new THREE.Vector3(...p));
   const curve=new THREE.CatmullRomCurve3(P,false,'catmullrom',.1);
@@ -1264,8 +1326,8 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     if(scroll){const c=cards[i],sr=strip.getBoundingClientRect(),cr=c.getBoundingClientRect();strip.scrollBy({left:(cr.left+cr.width/2)-(sr.left+sr.width/2),behavior:'smooth'});}}
   cards.forEach((c,i)=>c.onclick=()=>{stopTour();setStep(i);});
   const btn=document.getElementById('wTour');
-  function stopTour(){clearInterval(tour);tour=null;btn.textContent='▶ ابدأ الجولة';}
-  btn.onclick=()=>{if(tour){stopTour();return;}btn.textContent='⏸ إيقاف';let i=active>=cards.length-1?0:active+1;setStep(i);
+  function stopTour(){clearInterval(tour);tour=null;btn.textContent=tr('▶ ابدأ الجولة','▶ Start the tour');}
+  btn.onclick=()=>{if(tour){stopTour();return;}btn.textContent=tr('⏸ إيقاف','⏸ Pause');let i=active>=cards.length-1?0:active+1;setStep(i);
     tour=setInterval(()=>{i++;if(i>=cards.length){stopTour();return;}setStep(i);},3600);};
 })();
 

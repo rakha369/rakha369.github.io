@@ -31,6 +31,7 @@ def page(slug, title, body, desc="Ammar Rakha — engineer, researcher and produ
 <meta name="description" content="{e(desc)}">
 <title>{e(title)}</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f0bc42'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%23171411'%3EAR%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css?v={VER}">{extra_head}
 </head>
 <body>
@@ -51,7 +52,9 @@ def page(slug, title, body, desc="Ammar Rakha — engineer, researcher and produ
 </main>
 {site_footer("en", foot, slug == "")}
 </div>
-<script src="/assets/site.js?v={VER}"></script>
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/assets/site.js?v={VER}" defer></script>
 </body>
 </html>
 """
@@ -66,12 +69,17 @@ def head(kicker, h1, lede="", crumbs=None):
     if crumbs:
         c = '<p class="crumbs">' + " / ".join(f'<a href="{h}">{e(t)}</a>' for t, h in crumbs) + "</p>"
     l = f'<p class="lede">{lede}</p>' if lede else ""
-    return f'<section class="page-head">{c}<p class="eyebrow">{e(kicker)}</p><h1>{h1}</h1>{l}</section>'
+    return f'<section class="page-head">{c}<h1>{h1}</h1>{l}</section>'
 
 def bullets(items):
     return "<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
 
+SHOW_SLOTS = False  # set True to show empty "Photo slot" placeholders again
+FEATURED = {"dg-collar", "raktech-sports"}  # projects shown larger in the grid
+
 def slot(title, note, cls=""):
+    if not SHOW_SLOTS:
+        return ""
     return f'<div class="media-slot {cls}"><strong>{e(title)}</strong><p>{e(note)}</p></div>'
 
 CHIP_SVG = """<svg viewBox="0 0 400 500" role="img" aria-label="Illustration of a circuit board with a chip labelled AR">
@@ -151,7 +159,7 @@ def coffee_section(lang, page_title=True):
         extra = f'<p class="contact-note"><a class="text-link" href="{pre}/contact/">{t["more"]}</a></p>'
     return f"""<section class="contact-section{'' if page_title else ' is-home'}">
   <div>
-    <p class="contact-label">{t['label']}</p>
+    
     <{tag} class="coffee-title">{t['title']}</{tag}>
     <p class="coffee-sub">{t['sub']}</p>
     <a class="coffee-cta" href="{BOOKING}" target="_blank" rel="noopener">{t['cta']}</a>
@@ -327,7 +335,7 @@ def home_sections():
     chips = "".join(f"<span>{e(x)}</span>" for x in HOME_STACK)
     return f"""
 <section id="about" class="section intro-section">
-  <div><p class="section-kicker">About</p><h2>Production by day.<br>Side projects after.</h2></div>
+  <div><h2>Production by day.<br>Side projects after.</h2></div>
   <div class="intro-grid body-copy">
     <p>I graduated from Mansoura University’s Faculty of Engineering in Electronics and Communications Engineering, class of 2024, then went into the MSc program in Computer and Control Engineering.</p>
     <p>Beside that, I build side products, teach, and make videos. The vibe is simple: serious about the craft, unserious about pretending software is more glamorous than a well-named variable and a passing build.</p>
@@ -335,13 +343,12 @@ def home_sections():
 </section>
 
 <section id="work" class="section">
-  <div class="section-heading"><p class="section-kicker">Experience</p><h2>What I do for a living.</h2></div>
+  <div class="section-heading"><h2>What I do for a living.</h2></div>
   <div class="timeline">{tl}</div>
 </section>
 <section class="section" style="padding-top:0">
   <div class="feature-grid">
     <div class="feature-copy">
-      <p class="section-kicker">United Arab Emirates</p>
       <h2>My hardware internship was in Abu Dhabi.</h2>
       <p class="body-copy">July to August 2022 at Life Medical Equipment, learning how real medical systems are run and maintained, not the brochure version.</p>
       <p class="body-copy">I studied the operation and maintenance of DVT-2600, DTS-3000 and radiofrequency ablation systems, and worked with colleagues and clients from the UAE, India and the Philippines.</p>
@@ -364,19 +371,19 @@ def home_sections():
 </section>
 
 <section id="projects" class="section">
-  <div class="section-heading"><p class="section-kicker">Projects</p><h2>Personal projects, research, and the startups they turned into.</h2></div>
+  <div class="section-heading"><h2>Personal projects, research, and the startups they turned into.</h2></div>
   <div class="project-grid">{cards}</div>
 </section>
 
 <section id="stack" class="wrap">
   <div class="card stack-section">
-    <div><p class="section-kicker">Stack</p><h2 class="stack-title">Tools I use when the problem refuses to solve itself.</h2></div>
+    <div><h2 class="stack-title">Tools I use when the problem refuses to solve itself.</h2></div>
     <div class="stack-list">{chips}</div>
   </div>
 </section>
 
 <section id="campus" class="section">
-  <div class="section-heading"><p class="section-kicker">Campus life</p><h2>The part university didn’t grade.</h2></div>
+  <div class="section-heading"><h2>The part university didn’t grade.</h2></div>
   <p class="campus-lede body-copy">At Mansoura University I played for the faculty basketball team, competed in the Ibdaa entrepreneurship track, and earned the Hult Prize Campus Director Award.</p>
   <div class="campus-photos">{slot("Photo slot", "Faculty basketball team")}{slot("Photo slot", "Ibdaa, Mansoura University")}{slot("Photo slot", "Hult Prize 2022")}</div>
   <div class="campus-stats">
@@ -387,7 +394,7 @@ def home_sections():
 </section>
 
 <section id="life" class="section">
-  <div class="section-heading"><p class="section-kicker">Off the clock</p><h2>Videos, teaching, and a basketball court.</h2></div>
+  <div class="section-heading"><h2>Videos, teaching, and a basketball court.</h2></div>
   <div class="life-grid">
     <article class="card life-card"><span class="label-sm">Making videos</span><h3>I make videos.</h3>{slot("Photo slot", "Send a still from one of your videos")}</article>
     <article class="card life-card"><span class="label-sm">Teaching</span><h3>100+ students and counting.</h3><p>Scratch, App Inventor, Arduino, Python and data analysis.</p>{slot("Photo slot", "A teaching session")}</article>
@@ -399,7 +406,6 @@ def home_sections():
   <div class="card character-section">
     {slot("Photo slot", "Send a photo and it goes here.")}
     <div>
-      <p class="section-kicker">Character</p>
       <h2 class="stack-title">How I actually operate.</h2>
       <div class="principles">
         <p>Curiosity first, problem-solving right after.</p>
@@ -428,11 +434,11 @@ def home():
         ("education", "Education", "Two Mansoura degrees, one thesis on LLMs and PCBs, and my research interests."),
         ("contact", "Contact", "Email, phone and LinkedIn. Dubai-based, valid UAE visa."),
     ]
-    tabcards = "".join(f'<a class="card tab-card" href="/{s}/"><span class="label-sm">Tab</span><h3>{n}</h3><p>{d}</p><span class="cta">Open {n.lower()} →</span></a>' for s, n, d in tabs)
+    tabcards = "".join(f'<a class="card tab-card" href="/{s}/"><h3>{n}</h3><p>{d}</p><span class="cta">Open {n.lower()} →</span></a>' for s, n, d in tabs)
     feat = "".join(project_card(p) for p in PROJECTS[:4])
     body = f"""<section class="hero-section">
   <div class="hero-copy">
-    <p class="eyebrow">Software Engineer &amp; Entrepreneur Based in the UAE.</p>
+    <p class="hero-role">Software Engineer &amp; Entrepreneur Based in the UAE.</p>
     <h1>I build solutions by asking “How?” and “Why?”</h1>
     <p class="hero-lede">Sometimes they become side businesses or lessons that shape my personality. But it always ends up with things I never imagined I would create. Through it all, I keep asking Allah for one thing: barakah in my life and for my family, so I would be grateful if you would make dua for my parents.</p>
     <p class="dua-verse" lang="ar" dir="rtl">﴿رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾</p>
@@ -451,7 +457,7 @@ def about():
     body = head("About", "Hardware by training. AI by thesis. Business by habit.",
                 "Electronics and Communications Engineer (BEng) and MSc researcher in Computer Engineering, connecting engineering and applied R&D with real-world business needs.") + f"""
 <section class="section intro-section">
-  <div><p class="section-kicker">The short version</p><h2>Circuits first. Then the model. Then the business case.</h2></div>
+  <div><h2>Circuits first. Then the model. Then the business case.</h2></div>
   <div class="intro-grid body-copy">
     <p>I have 3+ years of hands-on project experience in product development. My projects span IoT, AI, machine learning, FPGA-based digital hardware design and data analysis with SQL and Power BI, including NASA Space Apps projects.</p>
     <p>Building products across AgriTech, SportsTech and EdTech taught me to understand unfamiliar industries quickly, find the practical challenges, and turn engineering concepts into functional, cost-effective solutions.</p>
@@ -465,13 +471,12 @@ def about():
 </section>
 <section class="wrap">
   <div class="card stack-section">
-    <div><p class="section-kicker">Stack</p><h2 style="font-size:clamp(2rem,3.6vw,3.2rem);line-height:1;font-weight:400">Tools I use when the problem refuses to solve itself.</h2></div>
+    <div><h2 style="font-size:clamp(2rem,3.6vw,3.2rem);line-height:1;font-weight:400">Tools I use when the problem refuses to solve itself.</h2></div>
     <div class="stack-groups">{stack}</div>
   </div>
   <div class="card character-section">
     {slot("Photo slot", "Send a portrait and it goes here.")}
     <div>
-      <p class="section-kicker">Character</p>
       <h2 style="font-size:clamp(2rem,3.6vw,3.2rem);line-height:1;font-weight:400">How I actually operate.</h2>
       <div class="principles">
         <p>Curiosity first, problem-solving right after.</p>
@@ -498,7 +503,6 @@ def experience():
 <section class="section">
   <div class="feature-grid">
     <div class="feature-copy">
-      <p class="section-kicker">United Arab Emirates</p>
       <h2>My hardware internship was in Abu Dhabi.</h2>
       <p class="body-copy">July to August 2022 at Life Medical Equipment, learning how real medical systems are run and maintained, not the brochure version.</p>
       <p class="body-copy">I studied the operation and maintenance of DVT-2600, DTS-3000 and radiofrequency ablation systems, and worked with colleagues and clients from the UAE, India and the Philippines.</p>
@@ -519,13 +523,13 @@ def experience():
   </div>
 </section>
 <section class="section">
-  <div class="section-heading"><p class="section-kicker">Internships & training</p><h2>Six trainee badges, one very full 2023.</h2></div>
+  <div class="section-heading"><h2>Six trainee badges, one very full 2023.</h2></div>
   <div class="train-grid">{tr}</div>
 </section>"""
     write("experience", page("experience", "Experience | Ammar Rakha", body))
 
 def project_card(p):
-    return f'<a class="card project-card" href="/projects/{p["slug"]}/"><span class="project-mark">{e(p["mark"])}</span><span class="kind">{e(p["kind"])}</span><h3>{e(p["name"])}</h3><p>{e(p["lede"])}</p><span class="cta">Open dossier →</span></a>'
+    return f'<a class="card project-card{" is-featured" if p["slug"] in FEATURED else ""}" href="/projects/{p["slug"]}/"><span class="project-mark">{e(p["mark"])}</span><span class="kind">{e(p["kind"])}</span><h3>{e(p["name"])}</h3><p>{e(p["lede"])}</p><span class="cta">Open dossier →</span></a>'
 
 def projects():
     cards = "".join(project_card(p) for p in PROJECTS)
@@ -546,7 +550,6 @@ def projects():
   <p class="crumbs"><a href="/projects/">Projects</a> / {e(p['name'])}</p>
   <header class="dossier-masthead">
     <div class="dossier-masthead-copy">
-      <p class="section-kicker">Project dossier</p>
       <p class="dossier-index">File {i+1:02d} / {n:02d}</p>
       <h1>{e(p['name'])}</h1>
       <p class="dossier-lede">{e(p['lede'])}</p>
@@ -608,7 +611,7 @@ def education():
   </div>
 </section>
 <section class="section">
-  <div class="section-heading"><p class="section-kicker">Research interests</p><h2>Where my head goes when nobody assigns a task.</h2></div>
+  <div class="section-heading"><h2>Where my head goes when nobody assigns a task.</h2></div>
   <div class="campus-stats">{rs}</div>
 </section>"""
     write("education", page("education", "Education | Ammar Rakha", body))

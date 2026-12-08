@@ -45,4 +45,28 @@
       contact.style.setProperty('--mx', 0); contact.style.setProperty('--my', 0);
     });
   }
+
+  // The one moment: the dallah pours as the coffee section scrolls into view.
+  const gahwa = document.querySelector('.gahwa');
+  if (gahwa && window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      document.documentElement.classList.add('gs');
+      const q = s => gahwa.querySelectorAll(s);
+      const tl = gsap.timeline({
+        defaults: { ease: 'power2.inOut' },
+        scrollTrigger: { trigger: gahwa, start: 'top 88%', end: 'bottom 55%', scrub: 0.8 }
+      });
+      tl.to(q('.dallah-move'), { y: -34, rotation: 2, svgOrigin: '300 390', duration: 0.12 })
+        .to(q('.dallah-shadow'), { scale: 0.78, opacity: 0.16, transformOrigin: '50% 50%', duration: 0.12 }, '<')
+        .to(q('.dallah-move'), { y: -30, rotation: -26, svgOrigin: '300 390', duration: 0.16 })
+        .fromTo(q('.stream'), { scaleY: 0, opacity: 1, transformOrigin: '50% 0%' }, { scaleY: 1, opacity: 1, duration: 0.08, ease: 'none' })
+        .fromTo(q('.coffee'), { scale: 0.15, opacity: 0, transformOrigin: '50% 50%' }, { scale: 1, opacity: 1, duration: 0.3, ease: 'power1.out' })
+        .to(q('.stream'), { scaleY: 0, opacity: 0, transformOrigin: '50% 100%', duration: 0.06, ease: 'power1.in' })
+        .to(q('.dallah-move'), { y: 0, rotation: 0, svgOrigin: '300 390', duration: 0.18, ease: 'expo.out' })
+        .to(q('.dallah-shadow'), { scale: 1, opacity: 0.3, duration: 0.18 }, '<');
+      return () => document.documentElement.classList.remove('gs');
+    });
+  }
 })();

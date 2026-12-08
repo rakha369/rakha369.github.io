@@ -174,4 +174,30 @@
       return () => { flap.kill(); tl.scrollTrigger && tl.scrollTrigger.kill(); tl.kill(); document.documentElement.classList.remove('gs'); };
     });
   }
+  // Page transitions fallback: browsers with cross-page view transitions use the CSS above.
+  if (!('PageRevealEvent' in window) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const wipe = document.createElement('div');
+    wipe.className = 'page-wipe';
+    document.body.appendChild(wipe);
+    let came = false;
+    try { came = sessionStorage.getItem('wipe') === '1'; sessionStorage.removeItem('wipe'); } catch (e) {}
+    if (came) {
+      wipe.classList.add('is-cover');
+      requestAnimationFrame(() => requestAnimationFrame(() => { wipe.classList.remove('is-cover'); wipe.classList.add('is-out'); }));
+    }
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (a.target === '_blank' || a.hasAttribute('download')) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || /\.(pdf|jpg|png|zip)$/i.test(url.pathname)) return;
+      if (url.pathname === location.pathname && url.hash) return;
+      e.preventDefault();
+      try { sessionStorage.setItem('wipe', '1'); } catch (err) {}
+      wipe.classList.remove('is-out');
+      wipe.classList.add('is-in');
+      setTimeout(() => { location.href = url.href; }, 380);
+    });
+    window.addEventListener('pageshow', ev => { if (ev.persisted) { wipe.className = 'page-wipe'; } });
+  }
 })();

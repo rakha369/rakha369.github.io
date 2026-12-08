@@ -132,19 +132,46 @@
       return () => { st.kill(); ls.classList.remove('lantern-on'); ls.removeEventListener('pointermove', move); ls.removeEventListener('pointerleave', leave); };
     });
   }
-  // Zayed on sincere work: words rise into place with the scroll, the falcon crosses the sky.
+  // Zayed on sincere work: words rise into place with the scroll, and the falcon circles the words.
   const ds = document.querySelector('.dune-sec');
   if (ds && window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      document.documentElement.classList.add('gs');
       const rtl = document.documentElement.dir === 'rtl';
       const words = ds.querySelectorAll('.dq-text .w');
-      const tl = gsap.timeline({ scrollTrigger: { trigger: ds, start: 'top 80%', end: 'center 40%', scrub: 0.6 } });
-      tl.fromTo(words, { opacity: 0.1, y: '0.45em' }, { opacity: 1, y: 0, stagger: 0.08, ease: 'power2.out', duration: 0.5 }, 0)
-        .fromTo(ds.querySelector('.dune-falcon'), { x: rtl ? () => ds.clientWidth : -120, y: 40, opacity: 1, rotation: rtl ? -8 : 8 },
-                { x: rtl ? -120 : () => ds.clientWidth, y: -10, opacity: 1, rotation: 0, ease: 'none', duration: words.length * 0.08 + 0.5 }, 0)
-        .fromTo(ds.querySelector('.falcon-card'), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' }, 0);
-      return () => tl.scrollTrigger && tl.scrollTrigger.kill();
+      const quote = ds.querySelector('.dq');
+      const bird = ds.querySelector('.dune-falcon');
+      const near = bird.querySelector('.f-wing-near'), far = bird.querySelector('.f-wing-far');
+      // wing beats: three flaps, then a glide, on a loop
+      const flap = gsap.timeline({ repeat: -1, repeatDelay: 1.1 });
+      for (let i = 0; i < 3; i++) {
+        flap.to(near, { scaleY: -0.55, svgOrigin: '114 60', duration: 0.17, ease: 'sine.in' })
+            .to(far, { scaleY: -0.45, svgOrigin: '108 62', duration: 0.17, ease: 'sine.in' }, '<0.03')
+            .to(near, { scaleY: 1, svgOrigin: '114 60', duration: 0.21, ease: 'sine.out' })
+            .to(far, { scaleY: 1, svgOrigin: '108 62', duration: 0.21, ease: 'sine.out' }, '<0.03');
+      }
+      // flight path: an ellipse around the quote, one and a quarter laps over the scroll
+      const state = { p: 0 };
+      let prevX = null;
+      const fly = () => {
+        const s = ds.getBoundingClientRect(), r = quote.getBoundingClientRect();
+        const cx = r.left - s.left + r.width / 2, cy = r.top - s.top + r.height / 2;
+        const rx = Math.min(r.width / 2 + 70, s.width / 2 - 30), ry = Math.min(r.height / 2 + 55, cy - 35);
+        const dir = rtl ? -1 : 1;
+        const a = Math.PI + dir * state.p * Math.PI * 2.5;
+        const x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a);
+        const dx = -Math.sin(a) * dir, dy = Math.cos(a) * dir;           // direction of travel
+        const face = dx >= 0 ? 1 : -1;
+        const tilt = Math.max(-28, Math.min(28, Math.atan2(dy * ry, Math.abs(dx) * rx) * 57.3)) * face;
+        bird.style.transform = `translate(${x}px, ${y}px) scaleX(${face}) rotate(${tilt}deg)`;
+      };
+      const tl = gsap.timeline({ scrollTrigger: { trigger: ds, start: 'top 85%', end: 'bottom 30%', scrub: 0.8, onRefresh: fly } });
+      tl.fromTo(words, { opacity: 0.1, y: '0.45em' }, { opacity: 1, y: 0, stagger: 0.035, ease: 'power2.out', duration: 0.35 }, 0)
+        .fromTo(ds.querySelector('.falcon-card'), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out' }, 0)
+        .fromTo(state, { p: 0 }, { p: 1, ease: 'none', duration: Math.max(1.6, words.length * 0.06 + 0.6), onUpdate: fly }, 0);
+      fly();
+      return () => { flap.kill(); tl.scrollTrigger && tl.scrollTrigger.kill(); tl.kill(); document.documentElement.classList.remove('gs'); };
     });
   }
 })();

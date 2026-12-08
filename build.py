@@ -105,11 +105,11 @@ MAP_TXT = {
     "en": dict(ARIA="Illustrated map of the United Arab Emirates with a pin on Dubai", TITLE="UNITED ARAB EMIRATES",
                ABU="ABU DHABI", SHJ="SHARJAH", RAK="RAS AL KHAIMAH", FUJ="FUJAIRAH", AIN="AL AIN", TAG="Dubai · I’m here", TAGW="96", TAGX="48", DXB="Dubai", CABU="Abu Dhabi", CAIN="Al Ain",
                CAP="Dubai", ARQ="Argoub Al Sedirah, 1968",
-               ARQALT="Sheikh Zayed bin Sultan Al Nahyan and Sheikh Rashid bin Saeed Al Maktoum, 1968"),
+               ARQALT="The late Sheikh Zayed bin Sultan Al Nahyan and the late Sheikh Rashid bin Saeed Al Maktoum, may their souls rest in peace, 1968"),
     "ar": dict(ARIA="خريطة مرسومة للإمارات العربية المتحدة وعليها دبوس في دبي", TITLE="الإمارات العربية المتحدة",
                ABU="أبوظبي", SHJ="الشارقة", RAK="رأس الخيمة", FUJ="الفجيرة", AIN="العين", TAG="دبي · أنا هني", TAGW="84", TAGX="42", DXB="دبي", CABU="أبوظبي", CAIN="العين",
                CAP="دبي", ARQ="عرقوب السديرة، 1968",
-               ARQALT="الشيخ زايد بن سلطان آل نهيان والشيخ راشد بن سعيد آل مكتوم، 1968"),
+               ARQALT="المغفور لهما الشيخ زايد بن سلطان آل نهيان والشيخ راشد بن سعيد آل مكتوم، طيّب الله ثراهما، 1968"),
 }
 SAYING = {"en": "Dubai, home of the living.", "ar": "دبي دار الحي"}
 
@@ -159,21 +159,23 @@ COFFEE_TXT = {
                note="العربي (اللغة الأم) · الإنجليزي (B2)", li="لينكدإن", more="طرق ثانية للتواصل ←"),
 }
 
+# One wording for Sheikh Zayed everywhere on the site, with the dua
+ZAYED = {"en": "The late Sheikh Zayed bin Sultan Al Nahyan, may his soul rest in peace", "ar": "المغفور له الشيخ زايد بن سلطان آل نهيان، طيّب الله ثراه"}
+
 LANTERN_TXT = {
     "en": dict(q="Education is like a lantern which lights your way in a dark alley.",
-               who="Sheikh Zayed bin Sultan Al Nahyan", alt="Sheikh Zayed bin Sultan Al Nahyan"),
+               who=ZAYED["en"], alt=ZAYED["en"]),
     "ar": dict(q="التعليم مثل المصباح، ينير لك طريقك في الزقاق المظلم.",
-               who="الشيخ زايد بن سلطان آل نهيان، طيّب الله ثراه", alt="الشيخ زايد بن سلطان آل نهيان"),
+               who=ZAYED["ar"], alt=ZAYED["ar"]),
 }
 
 WORK_TXT = {
     "en": dict(q="If each of us is sincere in his work, that work will live on through the years, for the generations to come.",
-               who="Sheikh Zayed bin Sultan Al Nahyan", alt="Sheikh Zayed bin Sultan Al Nahyan with his falcon"),
+               who=ZAYED["en"], alt=ZAYED["en"] + ", with his falcon"),
     "ar": dict(q="إذا أخلص كل منّا في عمله فإن هذا العمل سوف يبقى مخلداً على مر السنين وللأجيال القادمة.",
-               who="الشيخ زايد بن سلطان آل نهيان، طيّب الله ثراه", alt="الشيخ زايد بن سلطان آل نهيان ومعه صقره"),
+               who=ZAYED["ar"], alt=ZAYED["ar"] + "، ومعه صقره"),
 }
 
-FALCON_SVG = """<svg class="dune-falcon" viewBox="0 0 120 50" aria-hidden="true"><path d="M60 26C50 14 34 6 4 8C26 12 40 20 48 30C52 32 56 32 58 30L60 36L62 30C64 32 68 32 72 30C80 20 94 12 116 8C86 6 70 14 60 26Z" fill="#171411"/><path d="M57 22C58 18 62 18 63 22" fill="#171411"/></svg>"""
 
 DUNES_SVG = """<svg class="dunes" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C160 70 300 70 470 110S820 160 1000 100 1200 90 1200 90V220H0Z" fill="#f4dcc1"/><path d="M0 160C200 120 360 130 560 160S900 190 1200 140V220H0Z" fill="#f0bc42" opacity=".55"/><path d="M0 190C260 170 520 178 760 196S1060 206 1200 186V220H0Z" fill="#e7b15a"/><path d="M0 120C160 70 300 70 470 110S820 160 1000 100 1200 90 1200 90" fill="none" stroke="#171411" stroke-width="3"/></svg>"""
 
@@ -181,7 +183,7 @@ def work_quote(lang):
     t = WORK_TXT[lang]
     words = "".join(f'<span class="w">{e(x)}</span> ' for x in t["q"].split())
     return f"""<section class="dune-sec" aria-label="{e(t['who'])}">
-  {FALCON_SVG}
+  {(ROOT / "partials/falcon.svg").read_text()}
   <div class="dune-inner">
     <figure class="zayed-card falcon-card"><img src="/assets/zayed/zayed-falcon.jpg" alt="{e(t['alt'])}" width="788" height="1178" loading="lazy"></figure>
     <blockquote class="dq">

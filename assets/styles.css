@@ -579,5 +579,7 @@ html[dir=rtl] .dq-text{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight
 .falcon-card{transform:rotate(-3deg)}
 html[dir=rtl] .falcon-card{transform:rotate(3deg)}
 .falcon-card img{aspect-ratio:788/1000;object-position:50% 0}
-.dune-falcon{position:absolute;top:2.2rem;left:0;width:5.5rem;opacity:0;pointer-events:none}
+.dune-falcon{position:absolute;top:0;left:0;width:10.5rem;height:auto;margin:-3.4rem 0 0 -5.25rem;opacity:0;pointer-events:none;z-index:3;filter:drop-shadow(0 10px 6px rgba(23,20,17,.18))}
+.gs .dune-falcon{opacity:1}
+@media(max-width:760px){.dune-falcon{width:5.2rem;margin:-1.7rem 0 0 -2.6rem}}
 @media(max-width:760px){.dune-inner{grid-template-columns:1fr;gap:2rem;padding:3.5rem 0 6.5rem}.falcon-card{width:9.5rem}}

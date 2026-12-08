@@ -1,0 +1,40 @@
+<svg class="dune-falcon" viewBox="0 0 200 130" aria-hidden="true">
+<defs>
+ <linearGradient id="fBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e4a2e"/><stop offset="1" stop-color="#4a3020"/></linearGradient>
+ <linearGradient id="fBelly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1e2c6"/><stop offset="1" stop-color="#d6bb93"/></linearGradient>
+ <linearGradient id="fWing" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7d5636"/><stop offset=".55" stop-color="#5c3e27"/><stop offset="1" stop-color="#2f1f13"/></linearGradient>
+ <linearGradient id="fWingFar" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4d3421"/><stop offset="1" stop-color="#22160d"/></linearGradient>
+ <linearGradient id="fTail" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#6b4a30"/><stop offset="1" stop-color="#3a2717"/></linearGradient>
+</defs>
+<!-- far wing, behind the body -->
+<g class="f-wing-far">
+ <path d="M108 60C96 42 82 28 52 12C62 22 70 30 74 36C64 32 54 30 46 31C58 36 70 42 78 48C70 48 62 50 56 54C74 58 92 62 108 64Z" fill="url(#fWingFar)"/>
+</g>
+<!-- tail: a closed fan with dark bars -->
+<path d="M64 60C50 58 38 56 26 56C23 61 23 66 26 71C38 70 50 69 64 68Z" fill="url(#fTail)" stroke="#24170e" stroke-width=".8"/>
+<g stroke="#24170e" stroke-width="1.6" opacity=".75"><path d="M32 56.6V70.6"/><path d="M40 57.2V70.2"/><path d="M48 57.8V69.6"/><path d="M56 58.6V68.9"/></g>
+<path d="M26 56C24 61 24 66 26 71" stroke="#efe3cc" stroke-width="1.6" fill="none"/>
+<!-- body -->
+<path d="M58 63C70 50 108 45 140 49C152 51 157 57 155 63C151 71 130 76 104 76C84 76 66 71 58 63Z" fill="url(#fBack)"/>
+<path d="M66 66C84 74 122 76 148 65C142 74 120 79 100 79C82 79 71 74 66 66Z" fill="url(#fBelly)"/>
+<g fill="#6b4a30" opacity=".8"><path d="M96 72l3 4-4-.5z"/><path d="M108 73l3 4-4-.5z"/><path d="M120 72l3 4-4-.5z"/><path d="M132 70l3 3.5-4-.5z"/><path d="M84 70l3 3.5-4-.5z"/></g>
+<!-- tucked feet -->
+<path d="M112 78c2 4 7 5 10 3" fill="none" stroke="#e0a930" stroke-width="3" stroke-linecap="round"/>
+<!-- head -->
+<g transform="translate(152 54) scale(.84) translate(-152 -54)">
+<path d="M139 48C144 39 159 37 166 45C171 51 168 60 159 63C150 64 141 58 139 48Z" fill="#4c3322"/>
+<path d="M149 53C153 58 160 60 165 55C164 61 156 64 150 60Z" fill="#efe3cc"/>
+<path d="M153 50C152 55 153 60 156 62" stroke="#24170e" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<path d="M164 45C168 44 171 46 171 49L166 50Z" fill="#e8b84a"/>
+<path d="M168 46C175 46 178 51 175 56C174 53 171 51.5 167 51.5Z" fill="#3b4048"/>
+<path d="M175 56C176 54 176 52 175 51" stroke="#1d2024" stroke-width="1" fill="none"/>
+<circle cx="158.5" cy="46.5" r="2.7" fill="#1a1410" stroke="#d9a43a" stroke-width="1.1"/>
+<circle cx="159.3" cy="45.7" r=".7" fill="#fff"/>
+</g>
+<!-- near wing, in front of the body -->
+<g class="f-wing-near">
+ <path d="M114 56C100 36 82 20 42 6C56 17 66 25 72 33C60 28 48 26 39 28C55 33 69 40 79 47C69 47 60 49 53 53C75 57 96 60 116 62Z" fill="url(#fWing)" stroke="#24170e" stroke-width=".8" stroke-linejoin="round"/>
+ <g stroke="#24170e" stroke-width=".9" fill="none" opacity=".55"><path d="M60 18C70 26 78 34 84 42"/><path d="M50 28C64 34 76 42 86 48"/><path d="M58 48C74 52 90 56 104 58"/></g>
+ <g stroke="#a98a68" stroke-width="1.1" fill="none" opacity=".55"><path d="M92 40c3 1 6 3 8 5"/><path d="M84 34c3 1 6 3 8 5"/><path d="M98 48c3 1 6 2 8 4"/></g>
+</g>
+</svg>

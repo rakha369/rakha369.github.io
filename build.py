@@ -74,7 +74,7 @@ def head(kicker, h1, lede="", crumbs=None):
 def bullets(items):
     return "<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
 
-SHOW_SLOTS = False  # set True to show empty "Photo slot" placeholders again
+SHOW_SLOTS = True  # photo frames stay visible (set False to hide empty ones)
 FEATURED = {"dg-collar", "raktech-sports"}  # projects shown larger in the grid
 
 def slot(title, note, cls=""):

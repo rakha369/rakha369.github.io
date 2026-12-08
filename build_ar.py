@@ -1,5 +1,5 @@
 """Arabic (Emirati dialect) version of the site, built under /ar/. Run via: python3 build.py"""
-from build import e, bullets, slot, FEATURED, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RESUME, site_footer, coffee_section
+from build import e, bullets, slot, FEATURED, HOME_STACK, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RESUME, site_footer, coffee_section
 
 NAV = [("about", "نبذة عنّي"), ("experience", "خبراتي"), ("projects", "مشاريعي"),
        ("awards", "جوايزي"), ("education", "دراستي"), ("contact", "تواصل")]
@@ -212,6 +212,100 @@ def project_card(p):
     return (f'<a class="card project-card{" is-featured" if p["slug"] in FEATURED else ""}" href="/ar/projects/{p["slug"]}/"><span class="project-mark">{e(p["mark"])}</span>'
             f'<span class="kind">{e(p["kind"])}</span><h3>{e(p["name"])}</h3><p>{e(p["lede"])}</p><span class="cta">افتح الملف ←</span></a>')
 
+def home_sections():
+    tl = "".join(f"""<article class="card timeline-item">
+  <div><p class="when">{e(j['w'])}</p><h3>{e(j['t'])}</h3><span class="org">{e(j['o'])}</span></div>
+  <p class="desc">{e(" ".join(j["b"]))}</p>
+  {slot("مكان صورة", j['ph'], "timeline-photo")}
+</article>""" for j in JOBS)
+    cards = "".join(project_card(p) for p in PROJECTS)
+    chips = "".join(f"<span>{e(x)}</span>" for x in HOME_STACK)
+    return f"""
+<section id="about" class="section intro-section">
+  <div><h2>شغل بالنهار.<br>ومشاريعي الخاصة بعده.</h2></div>
+  <div class="intro-grid body-copy">
+    <p>تخرّجت من كلية الهندسة في جامعة المنصورة، قسم هندسة الإلكترونيات والاتصالات، دفعة 2024، وبعدها دخلت برنامج الماجستير في هندسة الحاسبات والتحكم الآلي.</p>
+    <p>غير جذي، أسوّي منتجات جانبية، وأدرّس، وأصوّر فيديوهات. الفكرة بسيطة: جدّي في الشغل، ومب جدّي أبد في إني أسوّي البرمجة أفخم من متغيّر اسمه واضح وكود يشتغل.</p>
+  </div>
+</section>
+
+<section id="work" class="section">
+  <div class="section-heading"><h2>شغلي اللي أعيش منه.</h2></div>
+  <div class="timeline">{tl}</div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="feature-grid">
+    <div class="feature-copy">
+      <h2>تدريبي في الهاردوير كان في أبوظبي.</h2>
+      <p class="body-copy">من يوليو لين أغسطس 2022 في Life Medical Equipment. تعلّمت كيف الأجهزة الطبية الحقيقية تشتغل وتنصان، مب نسخة البروشور.</p>
+      <p class="body-copy">درست تشغيل وصيانة أجهزة DVT-2600 وDTS-3000 وأنظمة الكيّ بالترددات الراديوية، واشتغلت ويّا زملاء وعملاء من الإمارات والهند والفلبين.</p>
+    </div>
+    <div class="feature-photos">{slot("مكان صورة", "أبوظبي، 2022")}{slot("مكان صورة", "ويّا الأجهزة")}</div>
+  </div>
+  <div class="quote-card">
+    <span class="quote-flag">اقرا هذا أول</span>
+    <button class="quote-toggle" type="button" aria-expanded="false">
+      <h3>المركز الأول عالمياً في Startup Grind 2025.</h3>
+      <span class="quote-meta">Dignotix · مطوّر أعمال</span>
+      <span class="quote-cta" data-open="افتحها واقرا ←" data-close="سكّرها ↑">افتحها واقرا ←</span>
+    </button>
+    <div class="quote-panel"><div><div class="inner">
+      <p>Dignotix تقنية صحية تعتمد على الذكاء الاصطناعي: جهاز تحاليل طبية رخيص يجمع الذكاء الاصطناعي وتقنية النانو، وموجّه للمستشفيات اللي مواردها محدودة.</p>
+      <p>طوّرت نموذج العمل وخطة التسويق التجاري، وشاركت في خطة العمل اللي خذت المركز الأول عالمياً في مؤتمر Startup Grind Global 2025، بعد تسع جولات تصفية فيها أكثر من 2,200 فريق.</p>
+    </div></div></div>
+  </div>
+  <div class="hero-actions"><a class="secondary-action" href="/ar/experience/">كل خبراتي وتدريباتي ←</a></div>
+</section>
+
+<section id="projects" class="section">
+  <div class="section-heading"><h2>مشاريعي الخاصة، وأبحاثي، والشركات الناشئة اللي طلعت منها.</h2></div>
+  <div class="project-grid">{cards}</div>
+</section>
+
+<section id="stack" class="wrap">
+  <div class="card stack-section">
+    <div><h2 class="stack-title">الأدوات اللي أستخدمها يوم المشكلة ترفض تنحل.</h2></div>
+    <div class="stack-list" dir="ltr">{chips}</div>
+  </div>
+</section>
+
+<section id="campus" class="section">
+  <div class="section-heading"><h2>الجزء اللي الجامعة ما حطّت عليه درجات.</h2></div>
+  <p class="campus-lede body-copy">في جامعة المنصورة لعبت ويّا فريق كرة السلة حق الكلية، وشاركت في مسار ريادة الأعمال في إبداع، وخذت جايزة Campus Director من Hult Prize.</p>
+  <div class="campus-photos">{slot("مكان صورة", "فريق كرة السلة حق الكلية")}{slot("مكان صورة", "إبداع، جامعة المنصورة")}{slot("مكان صورة", "Hult Prize 2022")}</div>
+  <div class="campus-stats">
+    <div class="card campus-stat"><span>كرة السلة في الكلية</span><strong>بطل 3 مرات</strong><p>فريق الكلية في جامعة المنصورة: 2019 و2021 و2022.</p></div>
+    <div class="card campus-stat"><span>إبداع، جامعة المنصورة</span><strong>المركز الأول</strong><p>مسار ريادة الأعمال.</p></div>
+    <div class="card campus-stat"><span>Hult Prize 2022</span><strong>من أفضل 5 عالمياً</strong><p>وفوقها جايزة Campus Director.</p></div>
+  </div>
+</section>
+
+<section id="life" class="section">
+  <div class="section-heading"><h2>فيديوهات، وتدريس، وملعب كرة سلة.</h2></div>
+  <div class="life-grid">
+    <article class="card life-card"><span class="label-sm">صناعة فيديوهات</span><h3>أسوّي فيديوهات.</h3>{slot("مكان صورة", "ارسل لقطة من واحد من فيديوهاتك")}</article>
+    <article class="card life-card"><span class="label-sm">التدريس</span><h3>+100 طالب والعدد يزيد.</h3><p>Scratch وApp Inventor وArduino وPython وتحليل البيانات.</p>{slot("مكان صورة", "حصة تدريس")}</article>
+    <article class="card life-card"><span class="label-sm">كرة السلة</span><h3>ثلاث بطولات ويّا الكلية.</h3><p>ويّا فريق الكلية في جامعة المنصورة.</p>{slot("مكان صورة", "في الملعب")}</article>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="card character-section">
+    {slot("مكان صورة", "ارسل صورة وبتنحط هني.")}
+    <div>
+      <h2 class="stack-title">كيف أشتغل صدق.</h2>
+      <div class="principles">
+        <p>الفضول أول، وحل المشاكل وراه على طول.</p>
+        <p>أشوف أبعد من المهمة اللي قدامي عسب أفهم كيف يشتغل النظام كامل.</p>
+        <p>مجال جديد؟ أتعلّمه بسرعة وأدوّر على التحدي العملي فيه.</p>
+        <p>إذا مب شغّال وتكلفته مب معقولة، يعني بعده ما خلص.</p>
+        <p>الشغل التقني لازم يطلع بنتيجة لها معنى وقيمة حقيقية للبزنس.</p>
+      </div>
+    </div>
+  </div>
+</section>
+"""
+
 def home():
     tabs = [
         ("about", "نبذة عنّي", "منو أنا، وكيف أشتغل، والأدوات اللي أعتمد عليها."),
@@ -230,14 +324,14 @@ def home():
     <p class="hero-lede">أنا عمّار ياسر رخا، مهندس ورائد أعمال مصري مقيم في الإمارات. خلّصت بكالوريوس هندسة الإلكترونيات والاتصالات، والحين باحث ماجستير في هندسة الحاسبات، وعندي خبرة عملية في تطوير المنتجات في SportsTech وEdTech.</p>
     <p class="hero-lede">وفي كل هذا، أسأل الله شي واحد: البركة في حياتي، وشغلي، ومسيرتي، وفي كل شي أخلّفه ورايي.</p>
     <p class="hero-lede dua">وبكون ممنون لو تدعي لوالديّ.</p>
-    <div class="hero-actions"><a class="primary-action" href="/ar/projects/">شوف شغلي</a><a class="secondary-action" href="{RESUME}" target="_blank" rel="noopener">السيرة الذاتية</a></div>
+    <div class="hero-actions"><a class="primary-action" href="#work">شوف شغلي</a><a class="secondary-action" href="{RESUME}" target="_blank" rel="noopener">السيرة الذاتية</a></div>
   </div>
   <div class="hero-card">
     <img class="hero-photo" src="/assets/ammar.jpg" alt="صورة عمّار رخا" width="900" height="1350">
     <div class="status-note"><span>الحالة الحين</span><strong>مهندس برمجيات. أدوّر أترك بصمات استثنائية في العالم اللي حولي.</strong></div>
   </div>
 </section>
-""" + coffee_section("ar", False)
+""" + home_sections() + coffee_section("ar", False)
     w("", "عمّار رخا | مهندس", body)
 
 def about():
@@ -282,7 +376,7 @@ def about():
 def experience():
     tl = "".join(f"""<article class="card timeline-item">
   <div><p class="when">{e(j['w'])}</p><h3>{e(j['t'])}</h3><span class="org">{e(j['o'])}</span></div>
-  {bullets([e(x) for x in j['b']])}
+  <p class="desc">{e(" ".join(j["b"]))}</p>
   {slot("مكان صورة", j['ph'], "timeline-photo")}
 </article>""" for j in JOBS)
     tr = "".join(f'<div class="card train-card"><span class="when">{e(a)}</span><h3>{e(t)}</h3><span class="label-sm">{e(o)}</span><p>{e(d)}</p></div>' for a, t, o, d in TRAIN)

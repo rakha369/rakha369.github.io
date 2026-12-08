@@ -136,6 +136,7 @@ def site_footer(lang, nav_html, with_map=False):
     return f"""<footer class="site-footer{' has-map' if with_map else ''}">
   <div class="foot-copy">
     <p class="section-kicker">{e(a)}</p>
+    <p class="foot-saying" lang="ar" dir="rtl">دبي دار الحي<br>تروح شايب ترجع صبي</p>
     <p class="foot-line">{e(b)}</p>
     <nav aria-label="Footer">{nav_html}</nav>
     <p class="foot-copyright">{e(c)}</p>

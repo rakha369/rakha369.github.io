@@ -560,3 +560,7 @@ html[dir=rtl] .zayed-card{transform:rotate(-3deg)}
 .lantern-flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker 1.6s ease-in-out infinite}
 @keyframes flicker{0%,100%{transform:scale(1)}40%{transform:scale(.92,1.06)}70%{transform:scale(1.05,.95)}}
 @media(max-width:760px){.lantern-sec{min-height:0}.lantern-inner{grid-template-columns:1fr;gap:2.2rem;padding:4rem 0 4.5rem}.zayed-card{width:9.5rem;order:-1}.lantern-glow{width:18rem;height:18rem;margin:-9rem 0 0 -9rem}}
+
+/* Dubai saying in the footer */
+.foot-saying{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.45;color:var(--ink);margin:.2rem 0 .4rem;justify-self:start;position:relative;padding-inline-start:.9rem;border-inline-start:6px solid var(--yellow)}
+html[dir=rtl] .foot-saying{justify-self:start}

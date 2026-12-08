@@ -358,14 +358,14 @@ html[dir=rtl] .dossier-masthead h1{line-height:1.1}
 
 /* footer with UAE map */
 .site-footer{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center;padding:2.5rem 0 3rem}
-.site-footer.has-map{grid-template-columns:minmax(0,1fr) minmax(0,25rem)}
+.site-footer.has-map{grid-template-columns:minmax(0,1fr) minmax(0,34rem)}
 .foot-copy{display:grid;gap:.6rem;align-content:center}
 .foot-copy .section-kicker{margin:0}
 .foot-line{color:#312923;font-weight:700;font-size:1.05rem}
 .foot-copy nav{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:.4rem}
 .foot-copyright{margin-top:.6rem}
-.footer-map{background:#fbf6ea;border:3px solid var(--line);box-shadow:var(--shadow);padding:.8rem .8rem .4rem;transform:rotate(1.2deg)}
-html[dir=rtl] .footer-map{transform:rotate(-1.2deg)}
+.footer-map{padding:1.5rem .5rem 0}
+
 .uae-map{display:block;width:100%;height:auto;aspect-ratio:392/316}
 .uae-map .map-title{font-family:Georgia,"Times New Roman",serif;font-size:19px;letter-spacing:.12em;fill:#26365f}
 .uae-map .map-label text{font-family:"Helvetica Neue",Arial,sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.08em;fill:#26365f}
@@ -377,7 +377,7 @@ html[dir=rtl] .uae-map .map-label text{font-size:10px;font-weight:500}
 @keyframes pulse{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.6);opacity:0}}
 .uae-map .map-pin path{animation:pinbob 1.8s ease-in-out infinite}
 @keyframes pinbob{50%{transform:translateY(-3px)}}
-@media(max-width:860px){.site-footer,.site-footer.has-map{grid-template-columns:1fr}.footer-map{max-width:26rem}}
+@media(max-width:860px){.site-footer,.site-footer.has-map{grid-template-columns:1fr}.footer-map{max-width:32rem;padding-top:2.5rem}}
 
 .hero-lede+.hero-lede{margin-top:.9rem}
 .hero-lede.dua{font-size:1rem;color:var(--muted);font-style:italic}
@@ -504,3 +504,25 @@ html[dir=rtl] .timeline-item:not(:has(.timeline-photo)){padding-left:1.25rem}
 @media (prefers-reduced-motion:reduce){.gahwa .stream,.gahwa .splash{display:none}}
 
 .stack-section .stack-title{font-size:clamp(1.9rem,3.2vw,3rem)}
+
+/* Dubai map: the outline draws itself, the pin drops on Dubai, a postcard gets pinned beside it */
+.dxb{position:relative}
+.dxb-map{display:block;width:100%;height:auto;overflow:visible}
+.dxb-shadow{fill:var(--line)}
+.dxb-land{fill:var(--butter)}
+.dxb-outline{fill:none;stroke:var(--line);stroke-width:3;stroke-linejoin:round}
+.dxb-cities circle{fill:var(--paper-strong);stroke:var(--line);stroke-width:2.5}
+.dxb-cities text{font-family:var(--text);font-size:17px;font-weight:600;fill:#3d342d}
+.dxb-name{font-family:var(--display);font-size:26px;font-weight:800;fill:var(--ink);letter-spacing:-.02em}
+html[dir=rtl] .dxb-cities text,html[dir=rtl] .dxb-name{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0}
+html[dir=rtl] .dxb-name{font-weight:700}
+.dxb-ring{fill:none;stroke:var(--red);stroke-width:3;transform-box:fill-box;transform-origin:center;opacity:0;animation:dxbRing 2.4s ease-out infinite}
+.dxb-ring.r2{animation-delay:1.2s}
+.gs .dxb:not(.dxb-live) .dxb-ring{animation:none}
+@keyframes dxbRing{0%{transform:scale(.4);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+.dxb-photo{position:absolute;left:2%;top:-5%;width:43%;margin:0;background:var(--paper-strong);border:2px solid var(--line);box-shadow:5px 5px 0 var(--line);padding:6px 6px 0;transform:rotate(-6deg);transform-origin:80% 0}
+.dxb-photo::before{content:"";position:absolute;top:-9px;left:33%;width:36%;height:16px;background:rgba(240,188,66,.85);border:1.5px solid rgba(23,20,17,.35);transform:rotate(4deg)}
+.dxb-card{display:block;width:100%;height:auto;border:1.5px solid var(--line)}
+.dxb-photo figcaption{font-family:var(--display);font-weight:700;font-size:clamp(.8rem,1.6vw,1rem);text-align:center;padding:.35rem 0 .45rem;color:var(--ink);white-space:nowrap}
+html[dir=rtl] .dxb-photo figcaption{font-family:"IBM Plex Sans Arabic",sans-serif}
+@media(max-width:860px){.dxb-photo figcaption{font-size:.8rem}}

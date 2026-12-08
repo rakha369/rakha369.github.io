@@ -103,9 +103,11 @@ CHIP_SVG = """<svg viewBox="0 0 400 500" role="img" aria-label="Illustration of 
 # ---------------------------------------------------------------- shared partials
 MAP_TXT = {
     "en": dict(ARIA="Illustrated map of the United Arab Emirates with a pin on Dubai", TITLE="UNITED ARAB EMIRATES",
-               ABU="ABU DHABI", SHJ="SHARJAH", RAK="RAS AL KHAIMAH", FUJ="FUJAIRAH", AIN="AL AIN", TAG="Dubai · I’m here", TAGW="96", TAGX="48"),
+               ABU="ABU DHABI", SHJ="SHARJAH", RAK="RAS AL KHAIMAH", FUJ="FUJAIRAH", AIN="AL AIN", TAG="Dubai · I’m here", TAGW="96", TAGX="48", DXB="Dubai", CABU="Abu Dhabi", CAIN="Al Ain",
+               CAP="Dubai · I’m here"),
     "ar": dict(ARIA="خريطة مرسومة للإمارات العربية المتحدة وعليها دبوس في دبي", TITLE="الإمارات العربية المتحدة",
-               ABU="أبوظبي", SHJ="الشارقة", RAK="رأس الخيمة", FUJ="الفجيرة", AIN="العين", TAG="دبي · أنا هني", TAGW="84", TAGX="42"),
+               ABU="أبوظبي", SHJ="الشارقة", RAK="رأس الخيمة", FUJ="الفجيرة", AIN="العين", TAG="دبي · أنا هني", TAGW="84", TAGX="42", DXB="دبي", CABU="أبوظبي", CAIN="العين",
+               CAP="دبي · أنا هني"),
 }
 FOOT_TXT = {
     "en": ("Based in Dubai, UAE", "Valid UAE visa · open to work across the Emirates.", "© Ammar Yasser Rakha"),
@@ -118,6 +120,14 @@ def uae_map(lang):
         svg = svg.replace("{" + k + "}", e(v))
     return svg
 
+def dubai_map(lang):
+    t = MAP_TXT[lang]
+    svg = (ROOT / "partials/dubai_map.svg").read_text()
+    for k, v in t.items():
+        svg = svg.replace("{" + k + "}", e(v))
+    card = (ROOT / "partials/dubai_postcard.svg").read_text()
+    return f"""<div class="dxb">{svg}<figure class="dxb-photo">{card}<figcaption>{e(t["CAP"])}</figcaption></figure></div>"""
+
 def site_footer(lang, nav_html, with_map=False):
     a, b, c = FOOT_TXT[lang]
     return f"""<footer class="site-footer{' has-map' if with_map else ''}">
@@ -127,7 +137,7 @@ def site_footer(lang, nav_html, with_map=False):
     <nav aria-label="Footer">{nav_html}</nav>
     <p class="foot-copyright">{e(c)}</p>
   </div>
-  {f'<div class="footer-map">{uae_map(lang)}</div>' if with_map else ''}
+  {f'<div class="footer-map">{dubai_map(lang)}</div>' if with_map else ''}
 </footer>"""
 
 COFFEE_TXT = {

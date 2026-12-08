@@ -566,3 +566,18 @@ html[dir=rtl] .zayed-card{transform:rotate(-3deg)}
 .foot-saying{justify-self:start;font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.05;letter-spacing:-.03em;color:var(--ink);margin:.1rem 0 .5rem;padding:.35rem .9rem .45rem;background:var(--yellow);border:2px solid var(--line);box-shadow:5px 5px 0 var(--line);transform:rotate(-2deg)}
 html[dir=rtl] .foot-saying{font-family:"Aref Ruqaa",serif;font-weight:700;letter-spacing:0;line-height:1.3;font-size:clamp(2.2rem,4.2vw,3.2rem);padding:.1rem 1rem .35rem;transform:rotate(2deg)}
 html[dir=rtl] .hero-copy h1{font-family:"IBM Plex Sans Arabic",sans-serif;line-height:1.3;letter-spacing:0}
+
+/* Zayed on sincere work: a desert at dusk, the words rise one by one, a falcon glides over */
+.dune-sec{position:relative;isolation:isolate;overflow:hidden;margin-top:3rem;border-block:3px solid var(--line);background:linear-gradient(#fff1b8,#ffe0cf 70%,#f8ead1)}
+.dune-sec .dunes{position:absolute;left:0;right:0;bottom:0;width:100%;height:9rem;z-index:-1}
+.dune-inner{width:min(1120px,100% - 2rem);margin:0 auto;display:grid;grid-template-columns:13rem minmax(0,1fr);gap:3rem;align-items:center;padding:4.5rem 0 7.5rem}
+.dq{margin:0}
+.dq-text{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,4.2vw,3.7rem);line-height:1.08;letter-spacing:-.03em;color:var(--ink);margin:0;max-width:22ch}
+html[dir=rtl] .dq-text{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;letter-spacing:0;line-height:1.45;max-width:20ch}
+.dq-text .w{display:inline-block}
+.dq-who{color:#3d342d}
+.falcon-card{transform:rotate(-3deg)}
+html[dir=rtl] .falcon-card{transform:rotate(3deg)}
+.falcon-card img{aspect-ratio:788/1000;object-position:50% 0}
+.dune-falcon{position:absolute;top:2.2rem;left:0;width:5.5rem;opacity:0;pointer-events:none}
+@media(max-width:760px){.dune-inner{grid-template-columns:1fr;gap:2rem;padding:3.5rem 0 6.5rem}.falcon-card{width:9.5rem}}

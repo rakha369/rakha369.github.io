@@ -132,4 +132,19 @@
       return () => { st.kill(); ls.classList.remove('lantern-on'); ls.removeEventListener('pointermove', move); ls.removeEventListener('pointerleave', leave); };
     });
   }
+  // Zayed on sincere work: words rise into place with the scroll, the falcon crosses the sky.
+  const ds = document.querySelector('.dune-sec');
+  if (ds && window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      const rtl = document.documentElement.dir === 'rtl';
+      const words = ds.querySelectorAll('.dq-text .w');
+      const tl = gsap.timeline({ scrollTrigger: { trigger: ds, start: 'top 80%', end: 'center 40%', scrub: 0.6 } });
+      tl.fromTo(words, { opacity: 0.1, y: '0.45em' }, { opacity: 1, y: 0, stagger: 0.08, ease: 'power2.out', duration: 0.5 }, 0)
+        .fromTo(ds.querySelector('.dune-falcon'), { x: rtl ? () => ds.clientWidth : -120, y: 40, opacity: 1, rotation: rtl ? -8 : 8 },
+                { x: rtl ? -120 : () => ds.clientWidth, y: -10, opacity: 1, rotation: 0, ease: 'none', duration: words.length * 0.08 + 0.5 }, 0)
+        .fromTo(ds.querySelector('.falcon-card'), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' }, 0);
+      return () => tl.scrollTrigger && tl.scrollTrigger.kill();
+    });
+  }
 })();

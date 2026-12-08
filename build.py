@@ -166,6 +166,32 @@ LANTERN_TXT = {
                who="الشيخ زايد بن سلطان آل نهيان، طيّب الله ثراه", alt="الشيخ زايد بن سلطان آل نهيان"),
 }
 
+WORK_TXT = {
+    "en": dict(q="If each of us is sincere in his work, that work will live on through the years, for the generations to come.",
+               who="Sheikh Zayed bin Sultan Al Nahyan", alt="Sheikh Zayed bin Sultan Al Nahyan with his falcon"),
+    "ar": dict(q="إذا أخلص كل منّا في عمله فإن هذا العمل سوف يبقى مخلداً على مر السنين وللأجيال القادمة.",
+               who="الشيخ زايد بن سلطان آل نهيان، طيّب الله ثراه", alt="الشيخ زايد بن سلطان آل نهيان ومعه صقره"),
+}
+
+FALCON_SVG = """<svg class="dune-falcon" viewBox="0 0 120 50" aria-hidden="true"><path d="M60 26C50 14 34 6 4 8C26 12 40 20 48 30C52 32 56 32 58 30L60 36L62 30C64 32 68 32 72 30C80 20 94 12 116 8C86 6 70 14 60 26Z" fill="#171411"/><path d="M57 22C58 18 62 18 63 22" fill="#171411"/></svg>"""
+
+DUNES_SVG = """<svg class="dunes" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C160 70 300 70 470 110S820 160 1000 100 1200 90 1200 90V220H0Z" fill="#f4dcc1"/><path d="M0 160C200 120 360 130 560 160S900 190 1200 140V220H0Z" fill="#f0bc42" opacity=".55"/><path d="M0 190C260 170 520 178 760 196S1060 206 1200 186V220H0Z" fill="#e7b15a"/><path d="M0 120C160 70 300 70 470 110S820 160 1000 100 1200 90 1200 90" fill="none" stroke="#171411" stroke-width="3"/></svg>"""
+
+def work_quote(lang):
+    t = WORK_TXT[lang]
+    words = "".join(f'<span class="w">{e(x)}</span> ' for x in t["q"].split())
+    return f"""<section class="dune-sec" aria-label="{e(t['who'])}">
+  {FALCON_SVG}
+  <div class="dune-inner">
+    <figure class="zayed-card falcon-card"><img src="/assets/zayed/zayed-falcon.jpg" alt="{e(t['alt'])}" width="788" height="1178" loading="lazy"></figure>
+    <blockquote class="dq">
+      <p class="dq-text">{words}</p>
+      <footer class="lq-who dq-who">{e(t['who'])}</footer>
+    </blockquote>
+  </div>
+  {DUNES_SVG}
+</section>"""
+
 def lantern_quote(lang):
     t = LANTERN_TXT[lang]
     art = (ROOT / "partials/lantern.svg").read_text()
@@ -536,7 +562,7 @@ def experience():
 </article>""" for j in JOBS)
     tr = "".join(f'<div class="card train-card"><span class="when">{e(w)}</span><h3>{e(t)}</h3><span class="label-sm">{e(o)}</span><p>{e(d)}</p></div>' for w, t, o, d in TRAIN)
     body = head("Experience", "What I bring when the chips are down.",
-                "Judging, incubation, business development and teaching, plus six internships that made 2023 very busy.") + f"""
+                "Judging, incubation, business development and teaching, plus six internships that made 2023 very busy.") + work_quote("en") + f"""
 <section class="section" style="padding-top:2rem"><div class="timeline">{tl}</div></section>
 <section class="section">
   <div class="feature-grid">

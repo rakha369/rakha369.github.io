@@ -9,7 +9,7 @@ VER = hashlib.md5((ROOT/"assets/styles.css").read_bytes()+(ROOT/"assets/site.js"
 EMAIL = "ammmayasser@gmail.com"
 PHONE = "+971 56 310 1572"
 PHONE_TEL = "+971563101572"
-LINKEDIN = "https://www.linkedin.com/search/results/all/?keywords=Ammar%20Rakha"  # TODO: replace with profile URL
+LINKEDIN = "https://www.linkedin.com/in/ammar-rakha/"
 RESUME = "/assets/Ammar_Rakha_CV.pdf"
 BOOKING = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Z07f9KlRQvCGbkPbzP6X5hbBIoga4ektjltDZhV3RY22hpIMsdf7-obQiCbmGB7JIDT0TymBt"  # Google Calendar booking page: Coffee with Ammar
 

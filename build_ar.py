@@ -1,11 +1,10 @@
 """Arabic (Emirati dialect) version of the site, built under /ar/. Run via: python3 build.py"""
-from build import e, bullets, slot, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RESUME, site_footer, coffee_section
+from build import e, bullets, slot, FEATURED, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RESUME, site_footer, coffee_section
 
 NAV = [("about", "نبذة عنّي"), ("experience", "خبراتي"), ("projects", "مشاريعي"),
        ("awards", "جوايزي"), ("education", "دراستي"), ("contact", "تواصل")]
 SUFFIX = " | عمّار رخا"
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">')
+FONTS = '<link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>'
 
 def page(slug, title, body, desc="عمّار رخا: مهندس وباحث ويسوّي منتجات."):
     links = "".join(f'<a href="/ar/{s}/"{" aria-current=page" if slug.split("/")[0] == s else ""}>{n}</a>' for s, n in NAV)
@@ -43,14 +42,16 @@ def page(slug, title, body, desc="عمّار رخا: مهندس وباحث وي�
 </main>
 {site_footer("ar", foot, slug == "")}
 </div>
-<script src="/assets/site.js?v={VER}"></script>
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/assets/site.js?v={VER}" defer></script>
 </body>
 </html>
 """
 
 def head(kicker, h1, lede="", ):
     l = f'<p class="lede">{lede}</p>' if lede else ""
-    return f'<section class="page-head"><p class="eyebrow">{e(kicker)}</p><h1>{h1}</h1>{l}</section>'
+    return f'<section class="page-head"><h1>{h1}</h1>{l}</section>'
 
 def w(slug, title, body, desc=None):
     write("ar/" + slug if slug else "ar", page(slug, title, body, desc) if desc else page(slug, title, body))
@@ -208,7 +209,7 @@ RESEARCH = [("التوائم الرقمية", "اهتمام"), ("Agentic AI", "�
 
 # ---------------------------------------------------------------- pages
 def project_card(p):
-    return (f'<a class="card project-card" href="/ar/projects/{p["slug"]}/"><span class="project-mark">{e(p["mark"])}</span>'
+    return (f'<a class="card project-card{" is-featured" if p["slug"] in FEATURED else ""}" href="/ar/projects/{p["slug"]}/"><span class="project-mark">{e(p["mark"])}</span>'
             f'<span class="kind">{e(p["kind"])}</span><h3>{e(p["name"])}</h3><p>{e(p["lede"])}</p><span class="cta">افتح الملف ←</span></a>')
 
 def home():
@@ -220,11 +221,11 @@ def home():
         ("education", "دراستي", "شهادتين من جامعة المنصورة، ورسالة عن الـLLMs والـPCB، واهتماماتي البحثية."),
         ("contact", "تواصل", "إيميل، وتيليفون، ولينكدإن. ساكن في دبي وعندي فيزا إماراتية سارية."),
     ]
-    tabcards = "".join(f'<a class="card tab-card" href="/ar/{s}/"><span class="label-sm">تاب</span><h3>{n}</h3><p>{d}</p><span class="cta">افتح {n} ←</span></a>' for s, n, d in tabs)
+    tabcards = "".join(f'<a class="card tab-card" href="/ar/{s}/"><h3>{n}</h3><p>{d}</p><span class="cta">افتح {n} ←</span></a>' for s, n, d in tabs)
     feat = "".join(project_card(p) for p in PROJECTS[:4])
     body = f"""<section class="hero-section">
   <div class="hero-copy">
-    <p class="eyebrow">مهندس ورائد أعمال مصري. مقيم في الإمارات.</p>
+    <p class="hero-role">مهندس ورائد أعمال مصري. مقيم في الإمارات.</p>
     <h1 class="long">أبني الحلول وأنا أسأل «كيف؟» و«ليش؟». أحياناً هالحلول تصير شركات ناشئة، أو دروس تشكّل شخصيتي، أو حتى شي ما تخيّلت يوم إني بسوّيه.</h1>
     <p class="hero-lede">أنا عمّار ياسر رخا، مهندس ورائد أعمال مصري مقيم في الإمارات. خلّصت بكالوريوس هندسة الإلكترونيات والاتصالات، والحين باحث ماجستير في هندسة الحاسبات، وعندي خبرة عملية في تطوير المنتجات في SportsTech وEdTech.</p>
     <p class="hero-lede">وفي كل هذا، أسأل الله شي واحد: البركة في حياتي، وشغلي، ومسيرتي، وفي كل شي أخلّفه ورايي.</p>
@@ -245,7 +246,7 @@ def about():
     body = head("نبذة عنّي", "هاردوير بالدراسة، ذكاء اصطناعي بالرسالة، وبزنس بالعادة.",
                 "مهندس إلكترونيات واتصالات (بكالوريوس) وباحث ماجستير في هندسة الحاسبات، أربط الهندسة والبحث التطبيقي باحتياجات البزنس الحقيقية.") + f"""
 <section class="section intro-section">
-  <div><p class="section-kicker">باختصار</p><h2>الدوائر أول، بعدين الموديل، وبعدين دراسة الجدوى.</h2></div>
+  <div><h2>الدوائر أول، بعدين الموديل، وبعدين دراسة الجدوى.</h2></div>
   <div class="intro-grid body-copy">
     <p>عندي أكثر من 3 سنين خبرة عملية في مشاريع تطوير المنتجات. مشاريعي تغطي الـIoT، والذكاء الاصطناعي، وتعلّم الآلة، وتصميم الهاردوير الرقمي على الـFPGA، وتحليل البيانات بـSQL وPower BI، ومنها مشاريع في NASA Space Apps.</p>
     <p>يوم اشتغلت على منتجات في AgriTech وSportsTech وEdTech، تعلّمت أفهم أي مجال جديد بسرعة، وأحدد التحديات العملية فيه، وأحوّل الأفكار الهندسية لحلول تشتغل وتكلفتها معقولة.</p>
@@ -259,13 +260,12 @@ def about():
 </section>
 <section class="wrap">
   <div class="card stack-section">
-    <div><p class="section-kicker">الأدوات</p><h2 {h2s}>الأدوات اللي أستخدمها يوم المشكلة ترفض تنحل.</h2></div>
+    <div><h2 {h2s}>الأدوات اللي أستخدمها يوم المشكلة ترفض تنحل.</h2></div>
     <div class="stack-groups">{stack}</div>
   </div>
   <div class="card character-section">
     {slot("مكان صورة", "ارسل صورة وبتنحط هني.")}
     <div>
-      <p class="section-kicker">شخصيتي</p>
       <h2 {h2s}>كيف أشتغل صدق.</h2>
       <div class="principles">
         <p>الفضول أول، وحل المشاكل وراه على طول.</p>
@@ -292,7 +292,6 @@ def experience():
 <section class="section">
   <div class="feature-grid">
     <div class="feature-copy">
-      <p class="section-kicker">الإمارات العربية المتحدة</p>
       <h2>تدريبي في الهاردوير كان في أبوظبي.</h2>
       <p class="body-copy">من يوليو لين أغسطس 2022 في Life Medical Equipment. تعلّمت كيف الأجهزة الطبية الحقيقية تشتغل وتنصان، مب نسخة البروشور.</p>
       <p class="body-copy">درست تشغيل وصيانة أجهزة DVT-2600 وDTS-3000 وأنظمة الكيّ بالترددات الراديوية، واشتغلت ويّا زملاء وعملاء من الإمارات والهند والفلبين.</p>
@@ -313,7 +312,7 @@ def experience():
   </div>
 </section>
 <section class="section">
-  <div class="section-heading"><p class="section-kicker">تدريبات وكورسات</p><h2>ست شارات متدرّب… و2023 كانت مليانة.</h2></div>
+  <div class="section-heading"><h2>ست شارات متدرّب… و2023 كانت مليانة.</h2></div>
   <div class="train-grid">{tr}</div>
 </section>"""
     w("experience", "خبراتي" + SUFFIX, body)
@@ -337,7 +336,6 @@ def projects():
   <p class="crumbs"><a href="/ar/projects/">مشاريعي</a> / {e(p['name'])}</p>
   <header class="dossier-masthead">
     <div class="dossier-masthead-copy">
-      <p class="section-kicker">ملف مشروع</p>
       <p class="dossier-index">ملف {i+1:02d} / {n:02d}</p>
       <h1>{e(p['name'])}</h1>
       <p class="dossier-lede">{e(p['lede'])}</p>
@@ -398,7 +396,7 @@ def education():
   </div>
 </section>
 <section class="section">
-  <div class="section-heading"><p class="section-kicker">اهتماماتي البحثية</p><h2>وين يروح بالي يوم محد معطيني مهمة.</h2></div>
+  <div class="section-heading"><h2>وين يروح بالي يوم محد معطيني مهمة.</h2></div>
   <div class="campus-stats">{rs}</div>
 </section>"""
     w("education", "دراستي" + SUFFIX, body)

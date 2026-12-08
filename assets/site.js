@@ -200,4 +200,78 @@
     });
     window.addEventListener('pageshow', ev => { if (ev.persisted) { wipe.className = 'page-wipe'; } });
   }
+  // Motion pass: group entrances, counters, hero words, polaroids, card tilt, reading progress.
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      const easeOut = 'power3.out';
+
+      // 2. one staggered entrance per group, the first time it scrolls into view
+      const groups = ['.project-grid', '.campus-stats', '.stats-section', '.life-grid', '.train-grid', '.award-grid', '.tab-grid', '.principles', '.stack-list', '.degree-grid', '.contact-actions'];
+      groups.forEach(sel => document.querySelectorAll(sel).forEach(g => {
+        const items = [...g.children].filter(el => !el.hidden);
+        if (!items.length) return;
+        gsap.fromTo(items, { opacity: 0, y: 14, scale: 0.97 }, {
+          opacity: 1, y: 0, scale: 1, duration: 0.5, ease: easeOut, clearProps: 'transform,opacity',
+          stagger: i => i * 0.06 + (i % 2) * 0.015,
+          scrollTrigger: { trigger: g, start: 'top 88%', once: true }
+        });
+      }));
+
+      // 3. numbers count up once
+      document.querySelectorAll('.stat-card strong, .campus-stat strong').forEach(el => {
+        const m = el.textContent.match(/(\d+(?:[.,]\d+)?)/);
+        if (!m) return;
+        const target = parseFloat(m[1].replace(',', '.'));
+        if (target < 2) return;
+        const dec = (m[1].split(/[.,]/)[1] || '').length;
+        const before = el.textContent.slice(0, m.index), after = el.textContent.slice(m.index + m[1].length);
+        const label = el.textContent;
+        el.setAttribute('aria-label', label);
+        const o = { n: 0 };
+        gsap.to(o, { n: target, duration: 1.1, ease: 'power2.out',
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+          onUpdate: () => { el.textContent = before + o.n.toFixed(dec) + after; },
+          onComplete: () => { el.textContent = label; } });
+      });
+
+      // 4. hero headline: words rise one after another on load
+      const h1 = document.querySelector('.hero-copy h1');
+      if (h1 && !h1.dataset.split) {
+        h1.dataset.split = '1';
+        h1.setAttribute('aria-label', h1.textContent);
+        h1.innerHTML = h1.textContent.split(/\s+/).map(w => `<span class="hw" aria-hidden="true" style="display:inline-block">${w.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`).join(' ');
+        gsap.fromTo(h1.querySelectorAll('.hw'), { opacity: 0, y: '0.6em', rotate: 2 },
+          { opacity: 1, y: 0, rotate: 0, duration: 0.7, ease: easeOut, stagger: 0.05, delay: 0.1 });
+      }
+
+      // 6. photo frames drop in like polaroids
+      document.querySelectorAll('.timeline-photo, .feature-photos > *, .campus-photos > *, .zayed-card:not(.falcon-card), .character-section .media-slot').forEach((el, i) => {
+        const r = (i % 2 ? 1 : -1) * 9;
+        gsap.from(el, { y: -40, rotation: r, opacity: 0, duration: 0.8, ease: 'back.out(1.6)', clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+      });
+
+      // 7. project cards lean toward the pointer (mouse only)
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.project-card').forEach(card => {
+          card.addEventListener('pointermove', e => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--rx', (((e.clientX - r.left) / r.width - .5) * 7).toFixed(2) + 'deg');
+            card.style.setProperty('--ry', (-((e.clientY - r.top) / r.height - .5) * 7).toFixed(2) + 'deg');
+          });
+          card.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
+        });
+      }
+
+      // 8. reading progress on pages taller than three screens
+      let bar = null, st = null;
+      if (document.documentElement.scrollHeight > innerHeight * 3) {
+        bar = document.createElement('div'); bar.className = 'read-progress'; bar.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(bar);
+        st = ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => { bar.style.transform = `scaleX(${s.progress})`; } });
+      }
+      return () => { if (st) st.kill(); if (bar) bar.remove(); };
+    });
+  }
 })();

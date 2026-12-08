@@ -70,20 +70,27 @@
     });
   }
 
-  // Dubai map: draw the outline, drop the pin, pin the postcard. Plays once.
+  // Dubai map, same sequence as Suzan's: the outline draws, the land fills, the city shows,
+  // the pin drops with a bounce, the rings pulse, then the photo swings in. Replays on each visit.
   const dxb = document.querySelector('.dxb');
   if (dxb && window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       document.documentElement.classList.add('gs');
       const q = s => dxb.querySelectorAll(s);
-      const tl = gsap.timeline({ scrollTrigger: { trigger: dxb, start: 'top 85%', once: true } });
-      tl.fromTo(q('.dxb-outline'), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.5, ease: 'power2.inOut' })
-        .fromTo(q('.dxb-land, .dxb-shadow'), { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power1.out' }, '-=0.45')
-        .fromTo(q('.dxb-pin'), { y: -70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'bounce.out' }, '-=0.1')
-        .fromTo(q('.dxb-name'), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, '-=0.3')
-        .add(() => dxb.classList.add('dxb-live'))
-        .fromTo(q('.dxb-photo'), { rotation: 14, scale: 0.3, opacity: 0 }, { rotation: -4, scale: 1, opacity: 1, duration: 0.9, ease: 'back.out(1.8)' }, '-=0.2');
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(q('.dxb-outline'), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.5, ease: 'power1.inOut' })
+        .fromTo(q('.dxb-land, .dxb-shadow'), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'power1.out' }, 1.2)
+        .fromTo(q('.dxb-cities g'), { opacity: 0 }, { opacity: 1, duration: 0.8 }, 1.3)
+        .fromTo(q('.dxb-pin'), { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'back.out(3)' }, 1.5)
+        .add(() => dxb.classList.add('dxb-live'), 2)
+        .fromTo(q('.dxb-photo'), { rotation: 18, scale: 0.3, opacity: 0 }, { rotation: 5, scale: 1, opacity: 1, duration: 1, ease: 'back.out(2.2)' }, 1.9);
+      const st = ScrollTrigger.create({
+        trigger: dxb, start: 'top 85%',
+        onEnter: () => tl.restart(),
+        onLeaveBack: () => { tl.pause(0); dxb.classList.remove('dxb-live'); }
+      });
+      return () => { st.kill(); tl.kill(); };
     });
   }
 })();

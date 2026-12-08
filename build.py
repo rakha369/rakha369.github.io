@@ -104,10 +104,10 @@ CHIP_SVG = """<svg viewBox="0 0 400 500" role="img" aria-label="Illustration of 
 MAP_TXT = {
     "en": dict(ARIA="Illustrated map of the United Arab Emirates with a pin on Dubai", TITLE="UNITED ARAB EMIRATES",
                ABU="ABU DHABI", SHJ="SHARJAH", RAK="RAS AL KHAIMAH", FUJ="FUJAIRAH", AIN="AL AIN", TAG="Dubai · I’m here", TAGW="96", TAGX="48", DXB="Dubai", CABU="Abu Dhabi", CAIN="Al Ain",
-               CAP="Dubai · I’m here"),
+               CAP="Dubai"),
     "ar": dict(ARIA="خريطة مرسومة للإمارات العربية المتحدة وعليها دبوس في دبي", TITLE="الإمارات العربية المتحدة",
                ABU="أبوظبي", SHJ="الشارقة", RAK="رأس الخيمة", FUJ="الفجيرة", AIN="العين", TAG="دبي · أنا هني", TAGW="84", TAGX="42", DXB="دبي", CABU="أبوظبي", CAIN="العين",
-               CAP="دبي · أنا هني"),
+               CAP="دبي"),
 }
 FOOT_TXT = {
     "en": ("Based in Dubai, UAE", "Valid UAE visa · open to work across the Emirates.", "© Ammar Yasser Rakha"),

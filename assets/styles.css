@@ -511,7 +511,7 @@ html[dir=rtl] .timeline-item:not(:has(.timeline-photo)){padding-left:1.25rem}
 .dxb-shadow{fill:var(--line)}
 .dxb-land{fill:var(--butter)}
 .dxb-outline{fill:none;stroke:var(--line);stroke-width:3;stroke-linejoin:round}
-.dxb-cities circle{fill:var(--paper-strong);stroke:var(--line);stroke-width:2.5}
+.dxb-cities circle{fill:var(--ink);stroke:var(--paper-strong);stroke-width:2.5}
 .dxb-cities text{font-family:var(--text);font-size:17px;font-weight:600;fill:#3d342d}
 .dxb-name{font-family:var(--display);font-size:26px;font-weight:800;fill:var(--ink);letter-spacing:-.02em}
 html[dir=rtl] .dxb-cities text,html[dir=rtl] .dxb-name{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0}
@@ -520,9 +520,9 @@ html[dir=rtl] .dxb-name{font-weight:700}
 .dxb-ring.r2{animation-delay:1.2s}
 .gs .dxb:not(.dxb-live) .dxb-ring{animation:none}
 @keyframes dxbRing{0%{transform:scale(.4);opacity:.9}100%{transform:scale(3.4);opacity:0}}
-.dxb-photo{position:absolute;right:23%;top:31%;width:36%;margin:0;background:var(--paper-strong);border:2px solid var(--line);box-shadow:5px 5px 0 var(--line);padding:6px 6px 0;transform:rotate(-4deg);transform-origin:92% 0;z-index:2}
-.dxb-photo::before{content:"";position:absolute;top:-9px;right:4%;width:36%;height:16px;background:rgba(240,188,66,.85);border:1.5px solid rgba(23,20,17,.35);transform:rotate(4deg)}
+.dxb-photo{position:absolute;left:70.5%;top:31%;width:25%;margin:0;background:var(--paper-strong);border:2px solid var(--line);box-shadow:4px 4px 0 var(--line);padding:4px 4px 0;transform:rotate(5deg);transform-origin:12% 0;z-index:2}
+.dxb-photo::before{content:"";position:absolute;top:-8px;left:4%;width:42%;height:13px;background:rgba(240,188,66,.85);border:1.5px solid rgba(23,20,17,.35);transform:rotate(-6deg)}
 .dxb-card{display:block;width:100%;height:auto;border:1.5px solid var(--line)}
-.dxb-photo figcaption{font-family:var(--display);font-weight:700;font-size:clamp(.8rem,1.6vw,1rem);text-align:center;padding:.35rem 0 .45rem;color:var(--ink);white-space:nowrap}
+.dxb-photo figcaption{font-family:var(--display);font-weight:700;font-size:clamp(.72rem,1.3vw,.95rem);text-align:center;padding:.2rem 0 .3rem;color:var(--ink);white-space:nowrap}
 html[dir=rtl] .dxb-photo figcaption{font-family:"IBM Plex Sans Arabic",sans-serif}
-@media(max-width:860px){.dxb-photo figcaption{font-size:.8rem}}
+@media(max-width:860px){.dxb-photo figcaption{font-size:.7rem}}

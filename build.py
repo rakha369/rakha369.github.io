@@ -484,7 +484,7 @@ def home():
     <div class="status-note"><span>Current status</span><strong>Software Engineer, seeking to leave extraordinary fingerprints on the world.</strong></div>
   </div>
 </section>
-""" + home_sections() + lantern_quote("en") + coffee_section("en", False).replace('<section class="contact-section is-home">', '<section id="contact" class="contact-section is-home">')
+""" + home_sections() + coffee_section("en", False).replace('<section class="contact-section is-home">', '<section id="contact" class="contact-section is-home">')
     write("", page("", "Ammar Rakha | Engineer", body, extra_head='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">'))
 
 def about():
@@ -626,7 +626,7 @@ def awards():
 
 def education():
     rs = "".join(f'<div class="card campus-stat"><span>{e(s)}</span><strong>{e(t)}</strong></div>' for t, s in RESEARCH)
-    body = head("Education & research", "Two degrees from Mansoura. One thesis I can’t stop talking about.") + f"""
+    body = head("Education & research", "Two degrees from Mansoura. One thesis I can’t stop talking about.") + lantern_quote("en") + f"""
 <section class="section" style="padding-top:2rem">
   <div class="degree-grid">
     <article class="card degree">

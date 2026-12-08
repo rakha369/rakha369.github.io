@@ -331,7 +331,7 @@ def home():
     <div class="status-note"><span>الحالة الحين</span><strong>مهندس برمجيات. أدوّر أترك بصمات استثنائية في العالم اللي حولي.</strong></div>
   </div>
 </section>
-""" + home_sections() + lantern_quote("ar") + coffee_section("ar", False)
+""" + home_sections() + coffee_section("ar", False)
     w("", "عمّار بن ياسر | مهندس", body)
 
 def about():
@@ -470,7 +470,7 @@ def awards():
 
 def education():
     rs = "".join(f'<div class="card campus-stat"><span>{e(s)}</span><strong>{e(t)}</strong></div>' for t, s in RESEARCH)
-    body = head("الدراسة والبحث", "شهادتين من المنصورة، ورسالة ما أقدر أوقف سوالف عنها.") + f"""
+    body = head("الدراسة والبحث", "شهادتين من المنصورة، ورسالة ما أقدر أوقف سوالف عنها.") + lantern_quote("ar") + f"""
 <section class="section" style="padding-top:2rem">
   <div class="degree-grid">
     <article class="card degree">

@@ -84,13 +84,52 @@
         .fromTo(q('.dxb-cities g'), { opacity: 0 }, { opacity: 1, duration: 0.8 }, 1.3)
         .fromTo(q('.dxb-pin'), { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'back.out(3)' }, 1.5)
         .add(() => dxb.classList.add('dxb-live'), 2)
-        .fromTo(q('.dxb-photo'), { rotation: 18, scale: 0.3, opacity: 0 }, { rotation: 5, scale: 1, opacity: 1, duration: 1, ease: 'back.out(2.2)' }, 1.9);
+        .fromTo(q('.dxb-arq-mark'), { scale: 0, opacity: 0, transformOrigin: '50% 50%' }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(3)' }, 1.6)
+        .fromTo(q('.dxb-photo'), { rotation: 18, scale: 0.3, opacity: 0 }, { rotation: (i, el) => el.classList.contains('dxb-arq') ? -4 : 5, scale: 1, opacity: 1, duration: 1, stagger: 0.35, ease: 'back.out(2.2)' }, 1.9);
       const st = ScrollTrigger.create({
         trigger: dxb, start: 'top 85%',
         onEnter: () => tl.restart(),
         onLeaveBack: () => { tl.pause(0); dxb.classList.remove('dxb-live'); }
       });
       return () => { st.kill(); tl.kill(); };
+    });
+  }
+  // Lantern quote: the lantern walks along the words as you scroll and lights them;
+  // at the end its light opens up over the whole sentence. On desktop it also follows the pointer.
+  const ls = document.querySelector('.lantern-sec');
+  if (ls && window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      const text = ls.querySelector('.lq-text');
+      const lamp = ls.querySelector('.lantern');
+      const rtl = document.documentElement.dir === 'rtl';
+      let progress = 0, pointer = null;
+      ls.classList.add('lantern-on');
+      const place = () => {
+        const s = ls.getBoundingClientRect(), r = text.getBoundingClientRect();
+        let x, y, rad;
+        if (pointer) { x = pointer.x - s.left; y = pointer.y - s.top; rad = 150; }
+        else {
+          const p = Math.min(progress / 0.82, 1);
+          const t = rtl ? 1 - p : p;
+          x = r.left - s.left - 30 + (r.width + 60) * t;
+          y = r.top - s.top + r.height * (0.2 + 0.6 * p) + Math.sin(p * Math.PI * 3) * 14;
+          rad = progress < 0.82 ? 150 : 150 + (progress - 0.82) / 0.18 * 1400;
+        }
+        x = Math.max(44, Math.min(s.width - 44, x));
+        lamp.style.transform = `translate(${x}px, ${y}px) rotate(${Math.sin(progress * 12) * 4}deg)`;
+        text.style.setProperty('--lx', (x - (r.left - s.left)) + 'px');
+        text.style.setProperty('--ly', (y - (r.top - s.top) + 30) + 'px');
+        text.style.setProperty('--lr', rad + 'px');
+      };
+      const st = ScrollTrigger.create({ trigger: ls, start: 'top 75%', end: 'center 38%', scrub: true,
+        onUpdate: self => { progress = self.progress; place(); }, onRefresh: place });
+      const fine = matchMedia('(pointer: fine)').matches;
+      const move = e => { pointer = { x: e.clientX, y: e.clientY }; place(); };
+      const leave = () => { pointer = null; place(); };
+      if (fine) { ls.addEventListener('pointermove', move); ls.addEventListener('pointerleave', leave); }
+      place();
+      return () => { st.kill(); ls.classList.remove('lantern-on'); ls.removeEventListener('pointermove', move); ls.removeEventListener('pointerleave', leave); };
     });
   }
 })();

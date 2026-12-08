@@ -1,12 +1,12 @@
 """Arabic (Emirati dialect) version of the site, built under /ar/. Run via: python3 build.py"""
-from build import e, bullets, slot, FEATURED, HOME_STACK, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RESUME, site_footer, coffee_section
+from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RESUME, site_footer, coffee_section
 
 NAV = [("about", "نبذة عنّي"), ("experience", "خبراتي"), ("projects", "مشاريعي"),
        ("awards", "جوايزي"), ("education", "دراستي"), ("contact", "تواصل")]
-SUFFIX = " | عمّار رخا"
+SUFFIX = " | عمّار بن ياسر"
 FONTS = '<link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>'
 
-def page(slug, title, body, desc="عمّار رخا: مهندس وباحث ويسوّي منتجات."):
+def page(slug, title, body, desc="عمّار بن ياسر: مهندس وباحث ويسوّي منتجات."):
     links = "".join(f'<a href="/ar/{s}/"{" aria-current=page" if slug.split("/")[0] == s else ""}>{n}</a>' for s, n in NAV)
     foot = "".join(f'<a href="/ar/{s}/">{n}</a>' for s, n in NAV)
     en = "/" if slug in ("", "404") else f"/{slug}/"
@@ -321,18 +321,18 @@ def home():
   <div class="hero-copy">
     <p class="hero-role">مهندس ورائد أعمال مصري. مقيم في الإمارات.</p>
     <h1 class="long">أبني الحلول وأنا أسأل «كيف؟» و«ليش؟». أحياناً هالحلول تصير شركات ناشئة، أو دروس تشكّل شخصيتي، أو حتى شي ما تخيّلت يوم إني بسوّيه.</h1>
-    <p class="hero-lede">أنا عمّار ياسر رخا، مهندس ورائد أعمال مصري مقيم في الإمارات. خلّصت بكالوريوس هندسة الإلكترونيات والاتصالات، والحين باحث ماجستير في هندسة الحاسبات، وعندي خبرة عملية في تطوير المنتجات في SportsTech وEdTech.</p>
+    <p class="hero-lede">أنا عمّار بن ياسر، مهندس ورائد أعمال مصري مقيم في الإمارات. خلّصت بكالوريوس هندسة الإلكترونيات والاتصالات، والحين باحث ماجستير في هندسة الحاسبات، وعندي خبرة عملية في تطوير المنتجات في SportsTech وEdTech.</p>
     <p class="hero-lede">وفي كل هذا، أسأل الله شي واحد: البركة في حياتي، وشغلي، ومسيرتي، وفي كل شي أخلّفه ورايي.</p>
     <p class="hero-lede dua">وبكون ممنون لو تدعي لوالديّ.</p>
     <div class="hero-actions"><a class="primary-action" href="#work">شوف شغلي</a><a class="secondary-action" href="{RESUME}" target="_blank" rel="noopener">السيرة الذاتية</a></div>
   </div>
   <div class="hero-card">
-    <img class="hero-photo" src="/assets/ammar.jpg" alt="صورة عمّار رخا" width="900" height="1350">
+    <img class="hero-photo" src="/assets/ammar.jpg" alt="صورة عمّار بن ياسر" width="900" height="1350">
     <div class="status-note"><span>الحالة الحين</span><strong>مهندس برمجيات. أدوّر أترك بصمات استثنائية في العالم اللي حولي.</strong></div>
   </div>
 </section>
-""" + home_sections() + coffee_section("ar", False)
-    w("", "عمّار رخا | مهندس", body)
+""" + home_sections() + lantern_quote("ar") + coffee_section("ar", False)
+    w("", "عمّار بن ياسر | مهندس", body)
 
 def about():
     stack = "".join(f'<div><h3>{e(g)}</h3><div class="stack-list">{"".join(f"<span>{e(x)}</span>" for x in xs)}</div></div>' for g, xs in STACK)

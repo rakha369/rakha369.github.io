@@ -1,0 +1,13 @@
+<svg class="lantern-art" viewBox="0 0 80 150" width="80" height="150">
+<path d="M40 2v16" stroke="#0e0b09" stroke-width="3"/>
+<circle cx="40" cy="8" r="6" fill="none" stroke="#c9922e" stroke-width="3"/>
+<path d="M22 36C22 24 31 18 40 18S58 24 58 36Z" fill="#c9922e" stroke="#0e0b09" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M17 36H63L59 44H21Z" fill="#a8761f" stroke="#0e0b09" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M21 44H59L64 104H16Z" fill="#ffd36b" stroke="#0e0b09" stroke-width="2.5" stroke-linejoin="round"/>
+<path class="lantern-flame" d="M40 62C46 72 48 80 40 90C32 80 34 72 40 62Z" fill="#fff8e8"/>
+<path d="M40 70C43 76 43 82 40 86C37 82 37 76 40 70Z" fill="#f0bc42"/>
+<g stroke="#0e0b09" stroke-width="2.5"><path d="M30 44 27 104"/><path d="M50 44l3 60"/><path d="M19 74H61"/></g>
+<path d="M14 104H66L60 114H20Z" fill="#c9922e" stroke="#0e0b09" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M26 114H54L48 124H32Z" fill="#a8761f" stroke="#0e0b09" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="40" cy="130" r="4" fill="#c9922e" stroke="#0e0b09" stroke-width="2"/>
+</svg>

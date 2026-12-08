@@ -104,14 +104,16 @@ CHIP_SVG = """<svg viewBox="0 0 400 500" role="img" aria-label="Illustration of 
 MAP_TXT = {
     "en": dict(ARIA="Illustrated map of the United Arab Emirates with a pin on Dubai", TITLE="UNITED ARAB EMIRATES",
                ABU="ABU DHABI", SHJ="SHARJAH", RAK="RAS AL KHAIMAH", FUJ="FUJAIRAH", AIN="AL AIN", TAG="Dubai · I’m here", TAGW="96", TAGX="48", DXB="Dubai", CABU="Abu Dhabi", CAIN="Al Ain",
-               CAP="Dubai"),
+               CAP="Dubai", ARQ="Argoub Al Sedirah, 1968",
+               ARQALT="Sheikh Zayed bin Sultan Al Nahyan and Sheikh Rashid bin Saeed Al Maktoum, 1968"),
     "ar": dict(ARIA="خريطة مرسومة للإمارات العربية المتحدة وعليها دبوس في دبي", TITLE="الإمارات العربية المتحدة",
                ABU="أبوظبي", SHJ="الشارقة", RAK="رأس الخيمة", FUJ="الفجيرة", AIN="العين", TAG="دبي · أنا هني", TAGW="84", TAGX="42", DXB="دبي", CABU="أبوظبي", CAIN="العين",
-               CAP="دبي"),
+               CAP="دبي", ARQ="عرقوب السديرة، 1968",
+               ARQALT="الشيخ زايد بن سلطان آل نهيان والشيخ راشد بن سعيد آل مكتوم، 1968"),
 }
 FOOT_TXT = {
     "en": ("Based in Dubai, UAE", "Valid UAE visa · open to work across the Emirates.", "© Ammar Yasser Rakha"),
-    "ar": ("ساكن في دبي، الإمارات", "فيزا إماراتية سارية · جاهز أشتغل في أي إمارة.", "© عمّار ياسر رخا"),
+    "ar": ("ساكن في دبي، الإمارات", "فيزا إماراتية سارية · جاهز أشتغل في أي إمارة.", "© عمّار بن ياسر"),
 }
 
 def uae_map(lang):
@@ -126,7 +128,8 @@ def dubai_map(lang):
     for k, v in t.items():
         svg = svg.replace("{" + k + "}", e(v))
     card = (ROOT / "partials/dubai_postcard.svg").read_text()
-    return f"""<div class="dxb">{svg}<figure class="dxb-photo">{card}<figcaption>{e(t["CAP"])}</figcaption></figure></div>"""
+    arq = f'<figure class="dxb-photo dxb-arq"><img src="/assets/zayed/zayed-rashid-1968.jpg" alt="{e(t["ARQALT"])}" width="740" height="320" loading="lazy"><figcaption>{e(t["ARQ"])}</figcaption></figure>'
+    return f"""<div class="dxb">{svg}{arq}<figure class="dxb-photo dxb-dubai">{card}<figcaption>{e(t["CAP"])}</figcaption></figure></div>"""
 
 def site_footer(lang, nav_html, with_map=False):
     a, b, c = FOOT_TXT[lang]
@@ -152,6 +155,28 @@ COFFEE_TXT = {
                aria="رسمة دلّة قهوة عربية تصب في فنجان، ويمّها فنجان ثاني وطبق تمر",
                note="العربي (اللغة الأم) · الإنجليزي (B2)", li="لينكدإن", more="طرق ثانية للتواصل ←"),
 }
+
+LANTERN_TXT = {
+    "en": dict(q="Education is like a lantern which lights your way in a dark alley.",
+               who="Sheikh Zayed bin Sultan Al Nahyan", alt="Sheikh Zayed bin Sultan Al Nahyan"),
+    "ar": dict(q="التعليم مثل المصباح، ينير لك طريقك في الزقاق المظلم.",
+               who="الشيخ زايد بن سلطان آل نهيان، طيّب الله ثراه", alt="الشيخ زايد بن سلطان آل نهيان"),
+}
+
+def lantern_quote(lang):
+    t = LANTERN_TXT[lang]
+    art = (ROOT / "partials/lantern.svg").read_text()
+    return f"""<section class="lantern-sec" aria-label="{e(t['who'])}">
+  {(ROOT / "partials/alley.svg").read_text()}
+  <div class="lantern-inner">
+    <blockquote class="lq">
+      <p class="lq-text"><span class="lq-dim">{e(t['q'])}</span><span class="lq-lit" aria-hidden="true">{e(t['q'])}</span></p>
+      <footer class="lq-who">{e(t['who'])}</footer>
+    </blockquote>
+    <figure class="zayed-card"><img src="/assets/zayed/zayed-portrait.jpg" alt="{e(t['alt'])}" width="393" height="1098" loading="lazy"></figure>
+  </div>
+  <div class="lantern" aria-hidden="true"><div class="lantern-glow"></div>{art}</div>
+</section>"""
 
 def coffee_section(lang, page_title=True):
     t = COFFEE_TXT[lang]
@@ -459,7 +484,7 @@ def home():
     <div class="status-note"><span>Current status</span><strong>Software Engineer, seeking to leave extraordinary fingerprints on the world.</strong></div>
   </div>
 </section>
-""" + home_sections() + coffee_section("en", False).replace('<section class="contact-section is-home">', '<section id="contact" class="contact-section is-home">')
+""" + home_sections() + lantern_quote("en") + coffee_section("en", False).replace('<section class="contact-section is-home">', '<section id="contact" class="contact-section is-home">')
     write("", page("", "Ammar Rakha | Engineer", body, extra_head='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">'))
 
 def about():

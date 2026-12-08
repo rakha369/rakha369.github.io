@@ -526,3 +526,37 @@ html[dir=rtl] .dxb-name{font-weight:700}
 .dxb-photo figcaption{font-family:var(--display);font-weight:700;font-size:clamp(.72rem,1.3vw,.95rem);text-align:center;padding:.2rem 0 .3rem;color:var(--ink);white-space:nowrap}
 html[dir=rtl] .dxb-photo figcaption{font-family:"IBM Plex Sans Arabic",sans-serif}
 @media(max-width:860px){.dxb-photo figcaption{font-size:.7rem}}
+
+/* Argoub Al Sedirah photo on the map: hangs over the Gulf, tied to its star */
+.dxb-arq{left:auto;right:37%;top:-4%;width:28%;transform:rotate(-4deg);transform-origin:96% 100%}
+.dxb-arq figcaption{white-space:normal;line-height:1.15;font-size:clamp(.6rem,1.05vw,.8rem);padding:.25rem .1rem .3rem}
+.dxb-arq img{display:block;width:100%;height:auto;border:1.5px solid var(--line)}
+.dxb-arq::before{left:auto;right:6%;transform:rotate(5deg)}
+
+
+/* Lantern quote: a dark alley, the lantern lights the words as you scroll */
+.lantern-sec{position:relative;isolation:isolate;overflow:hidden;background:#171411;color:var(--paper);margin-top:4rem;border-block:3px solid var(--line);min-height:34rem;display:grid;align-items:center}
+.lantern-sec .alley{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.lantern-inner{width:min(1120px,100% - 2rem);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 13rem;gap:3rem;align-items:center;padding:5rem 0}
+.lq{margin:0}
+.lq-text{position:relative;font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,5.2vw,4.6rem);line-height:1.05;letter-spacing:-.035em;max-width:18ch;margin:0}
+html[dir=rtl] .lq-text{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;letter-spacing:0;line-height:1.35;max-width:16ch}
+.lq-dim{color:var(--yellow)}
+.lq-lit{display:none}
+.lantern-on .lq-dim{color:#3a3029}
+.lantern-on .lq-lit{display:block;position:absolute;inset:0;color:var(--yellow);text-shadow:0 0 28px rgba(240,188,66,.35);
+ -webkit-mask-image:radial-gradient(circle var(--lr,9rem) at var(--lx,50%) var(--ly,50%),#000 45%,transparent 100%);
+ mask-image:radial-gradient(circle var(--lr,9rem) at var(--lx,50%) var(--ly,50%),#000 45%,transparent 100%)}
+.lq-who{margin-top:1.6rem;font-weight:600;font-size:1.05rem;color:#d9cdb8}
+.lq-who::before{content:"";display:inline-block;width:2.2rem;height:2px;background:var(--yellow);vertical-align:middle;margin-inline-end:.7rem}
+.zayed-card{margin:0;background:var(--paper-strong);border:2px solid var(--line);box-shadow:6px 6px 0 #000;padding:7px 7px 30px;transform:rotate(3deg);position:relative}
+.zayed-card img{display:block;width:100%;height:auto;aspect-ratio:393/700;object-fit:cover;object-position:50% 0;border:1.5px solid var(--line)}
+.zayed-card::before{content:"";position:absolute;top:-10px;left:30%;width:40%;height:18px;background:rgba(240,188,66,.85);border:1.5px solid rgba(23,20,17,.35);transform:rotate(-4deg)}
+html[dir=rtl] .zayed-card{transform:rotate(-3deg)}
+.lantern{position:absolute;left:0;top:0;width:80px;height:150px;margin:-75px 0 0 -40px;pointer-events:none;display:none}
+.lantern-on .lantern{display:block}
+.lantern-art{position:relative;display:block;filter:drop-shadow(0 0 14px rgba(240,188,66,.55))}
+.lantern-glow{position:absolute;left:50%;top:55%;width:26rem;height:26rem;margin:-13rem 0 0 -13rem;border-radius:50%;background:radial-gradient(circle,rgba(240,188,66,.28),rgba(240,188,66,.08) 45%,transparent 70%)}
+.lantern-flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker 1.6s ease-in-out infinite}
+@keyframes flicker{0%,100%{transform:scale(1)}40%{transform:scale(.92,1.06)}70%{transform:scale(1.05,.95)}}
+@media(max-width:760px){.lantern-sec{min-height:0}.lantern-inner{grid-template-columns:1fr;gap:2.2rem;padding:4rem 0 4.5rem}.zayed-card{width:9.5rem;order:-1}.lantern-glow{width:18rem;height:18rem;margin:-9rem 0 0 -9rem}}

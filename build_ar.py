@@ -31,7 +31,7 @@ def page(slug, title, body, desc="عمّار بن ياسر: مهندس وباح�
     <a class="brand-mark" href="/ar/" aria-label="الرئيسية">AR</a>
     <nav aria-label="القائمة الرئيسية">{links}</nav>
     <div class="header-actions">
-      <a class="lang-switch" href="{en}" lang="en" hreflang="en">EN</a>
+      <a class="lang-switch" href="{en}" lang="en" hreflang="en">slang</a>
       <a class="resume-link" href="{RESUME}" target="_blank" rel="noopener">السيرة الذاتية</a>
       <button class="nav-toggle" aria-expanded="false" type="button" data-menu="القائمة" data-close="سكّر">القائمة</button>
     </div>
@@ -320,10 +320,9 @@ def home():
     body = f"""<section class="hero-section">
   <div class="hero-copy">
     <p class="hero-role">مهندس ورائد أعمال مصري. مقيم في الإمارات.</p>
-    <h1 class="long">أبني الحلول وأنا أسأل «كيف؟» و«ليش؟». أحياناً هالحلول تصير شركات ناشئة، أو دروس تشكّل شخصيتي، أو حتى شي ما تخيّلت يوم إني بسوّيه.</h1>
-    <p class="hero-lede">أنا عمّار بن ياسر، مهندس ورائد أعمال مصري مقيم في الإمارات. خلّصت بكالوريوس هندسة الإلكترونيات والاتصالات، والحين باحث ماجستير في هندسة الحاسبات، وعندي خبرة عملية في تطوير المنتجات في SportsTech وEdTech.</p>
-    <p class="hero-lede">وفي كل هذا، أسأل الله شي واحد: البركة في حياتي، وشغلي، ومسيرتي، وفي كل شي أخلّفه ورايي.</p>
-    <p class="hero-lede dua">وبكون ممنون لو تدعي لوالديّ.</p>
+    <h1>أبني الحلول وأنا أسأل «كيف؟» و«ليش؟»</h1>
+    <p class="hero-lede">أحياناً تصير مشاريع جانبية، أو دروس تشكّل شخصيتي. بس دايماً تنتهي بأشياء ما تخيّلت يوم إني بسوّيها. وفي كل هذا، أسأل الله شي واحد: البركة في حياتي وحق أهلي، فبكون ممنون لو تدعي لوالديّ.</p>
+    <p class="dua-verse">﴿رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾</p>
     <div class="hero-actions"><a class="primary-action" href="#work">شوف شغلي</a><a class="secondary-action" href="{RESUME}" target="_blank" rel="noopener">السيرة الذاتية</a></div>
   </div>
   <div class="hero-card">

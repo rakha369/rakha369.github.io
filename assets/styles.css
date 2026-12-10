@@ -762,3 +762,16 @@ html[dir=rtl] .mode-card h3{letter-spacing:0}
 .mode-photo img{height:11rem}
 .mode-card:nth-child(3) .mode-photo img{object-position:100% 50%}
 .mode-tag{position:static;display:block;background:none;border:0;box-shadow:none;padding:.5rem .2rem .6rem;font-size:.8rem;font-weight:800;line-height:1.35}
+
+/* modes: equal compact cards, faces visible */
+.modes-grid{align-items:stretch}
+.mode-card{height:100%}
+.mode-copy{flex:0 0 auto;min-height:11.5rem;padding:1.4rem 1.4rem 1rem}
+.mode-card p{font-size:1rem}
+.mode-photo{margin-top:auto}
+.mode-photo img{height:14rem}
+.mode-card:nth-child(1) .mode-photo img{object-position:60% 12%}
+.mode-card:nth-child(2) .mode-photo img{object-position:50% 30%}
+.mode-card:nth-child(3) .mode-photo img{object-position:70% 40%}
+.mode-copy{min-height:9.5rem}
+.mode-card:nth-child(3) .mode-photo img{object-position:100% 40%}

@@ -244,7 +244,7 @@ def coffee_section(lang, page_title=True):
 
 # ---------------------------------------------------------------- content
 JOBS = [
-    dict(w="Oct 2026 – Present", t="Private Online Math Tutor", o="Self-employed · Online",
+    dict(w="Oct 2026 – Present", t="Private Online Math Lecturer", o="Self-employed · Online",
          b=["For the past two months I’ve been teaching university students privately online: calculus (Math 1), with notes I write myself."],
          ph="Math 1 notes, Part 1", img="math1-cover"),
     dict(w="Nov 2024 – Present", t="Founder & Managing Partner", o="RakTech Sports · Nasr City, Cairo · Full-time",
@@ -449,7 +449,7 @@ MODES = [
      "I build databases and the pipelines that collect, clean and move data for data and AI projects",
      "أبني قواعد البيانات والـpipelines اللي تجمع الداتا وتنظّفها وتنقلها لمشاريع الداتا والذكاء الاصطناعي",
      "", ""),
-    ("mode-ta", "TA mode", "مود التدريس",
+    ("mode-ta", "Lecturer", "محاضر",
      "Taught students at the Faculty of Engineering, Mansoura University",
      "درّست طلاب كلية الهندسة في جامعة المنصورة",
      "", ""),

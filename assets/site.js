@@ -320,3 +320,18 @@
     });
   });
 })();
+
+/* pop-out viewer for mode photos */
+document.addEventListener('click',function(ev){
+  var ph=ev.target.closest&&ev.target.closest('.mode-photo');
+  var pop=document.querySelector('.photo-pop');
+  if(pop){pop.remove();return;}
+  if(!ph)return;
+  var img=ph.querySelector('img'),tag=ph.querySelector('.mode-tag');
+  var d=document.createElement('div');d.className='photo-pop';
+  d.innerHTML='<figure><img alt=""><figcaption></figcaption></figure>';
+  d.querySelector('img').src=img.src;d.querySelector('img').alt=img.alt;
+  d.querySelector('figcaption').textContent=tag?tag.textContent:img.alt;
+  document.body.appendChild(d);
+});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=document.querySelector('.photo-pop');if(p)p.remove();}});

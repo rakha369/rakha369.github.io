@@ -443,14 +443,16 @@ MODES = [
      "مؤسس وManaging Partner في RakTech Sports، والمركز الأول في حاضنة وزارة الشباب والرياضة من بين 90+ شركة ناشئة",
      "Honoured by the Minister of Youth and Sports, Dr. Ashraf Sobhy, in 2024 as the best sports startup",
      "تكريم من وزير الشباب والرياضة د. أشرف صبحي في 2024 كأفضل شركة ناشئة في مجال الرياضة"),
-    ("mode-product", "Product Manager", "مدير منتج",
-     "During the Orange training I was the one organising the product for the team. I got in with 60 people out of 3,000 applicants",
-     "خلال تدريب Orange كنت المسؤول في التيم عن تنظيم المنتج، وانقبلت أنا و60 شخص من بين 3,000 متقدّم",
-     "", ""),
+    ("mode-data", "Data Engineer", "مهندس بيانات",
+     "At Orange Digital Center (ODC) I was the one organising the product for the team, selected as 1 of 60 out of 3,000+ applicants",
+     "في Orange Digital Center (ODC) كنت المسؤول في التيم عن تنظيم المنتج، وانقبلت واحد من 60 من بين 3,000+ متقدّم",
+     "With the team at Orange Digital Center (ODC), Data Scientist track, 2022",
+     "ويّا التيم في Orange Digital Center (ODC)، مسار Data Scientist، 2022"),
     ("mode-ta", "TA", "مساعد تدريس",
      "Teaching students at the Faculty of Engineering, Mansoura University",
      "أدرّس طلاب كلية الهندسة في جامعة المنصورة",
-     "", ""),
+     "Explaining to engineering students at Mansoura University",
+     "أشرح لطلاب كلية الهندسة في جامعة المنصورة"),
 ]
 
 def modes_section(lang):
@@ -568,7 +570,7 @@ def home():
     feat = "".join(project_card(p) for p in PROJECTS[:4])
     body = f"""<section class="hero-section">
   <div class="hero-copy">
-    <p class="hero-role">Software Engineer &amp; Entrepreneur Based in the UAE.</p>
+    <p class="hero-role">Data Engineer &amp; Entrepreneur Based in the UAE.</p>
     <h1>I build solutions by asking “How?” and “Why?”</h1>
     <p class="hero-lede">Sometimes they become side businesses or lessons that shape my personality. But it always ends up with things I never imagined I would create. Through it all, I keep asking Allah for one thing: barakah in my life and for my family, so I would be grateful if you would make dua for my parents.</p>
     <p class="dua-verse" lang="ar" dir="rtl">﴿رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾</p>
@@ -576,7 +578,7 @@ def home():
   </div>
   <div class="hero-card">
     <img class="hero-photo" src="/assets/ammar.jpg" alt="Portrait of Ammar Rakha" width="900" height="1350">
-    <div class="status-note"><span>Current status</span><strong>Software Engineer, seeking to leave extraordinary fingerprints on the world.</strong></div>
+    <div class="status-note"><span>Current status</span><strong>Data Engineer, seeking to leave extraordinary fingerprints on the world.</strong></div>
   </div>
 </section>
 """ + home_sections() + coffee_section("en", False).replace('<section class="contact-section is-home">', '<section id="contact" class="contact-section is-home">')

@@ -6,6 +6,11 @@ import hashlib
 
 ROOT = Path(__file__).parent
 VER = hashlib.md5((ROOT/"assets/styles.css").read_bytes()+(ROOT/"assets/site.js").read_bytes()).hexdigest()[:8]
+
+def img_v(name):
+    # cache-bust: version each photo URL by its content hash so replaced images show immediately
+    p = ROOT/"assets/photos"/f"{name}.jpg"
+    return f"/assets/photos/{name}.jpg?v=" + (hashlib.md5(p.read_bytes()).hexdigest()[:8] if p.exists() else "0")
 EMAIL = "ammmayasser@gmail.com"
 PHONE = "+971 56 310 1572"
 PHONE_TEL = "+971563101572"
@@ -80,7 +85,7 @@ FEATURED = {"dg-collar", "raktech-sports"}  # projects shown larger in the grid
 
 def slot(title, note, cls="", img=None):
     if img:
-        return f'<figure class="media-slot has-photo {cls}"><img src="/assets/photos/{img}.jpg" alt="{e(note)}" loading="lazy"><figcaption>{e(note)}</figcaption></figure>'
+        return f'<figure class="media-slot has-photo {cls}"><img src="{img_v(img)}" alt="{e(note)}" loading="lazy"><figcaption>{e(note)}</figcaption></figure>'
     if not SHOW_SLOTS:
         return ""
     return f'<div class="media-slot {cls}"><strong>{e(title)}</strong><p>{e(note)}</p></div>'
@@ -284,7 +289,7 @@ COVERS = {"nafees-ai": "proj-nafees-ai", "raktech-sports": "proj-raktech-sports"
 COVER_CONTAIN = {"nafees-ai", "raktech-sports", "dg-collar", "sheblanga"}
 def mark_html(p):
     # YG-style project mark: small rounded square with the project's initials
-    return f'<span class="project-mark has-icon"><img src="/assets/photos/mark-{p["slug"]}.jpg" alt="{e(p["name"])} logo" loading="lazy"></span>'
+    return f'<span class="project-mark has-icon"><img src="{img_v("mark-"+p["slug"])}" alt="{e(p["name"])} logo" loading="lazy"></span>'
 
 PROJECTS = [
     dict(slug="dg-collar", name="DG Collar", mark="DG", kind="AgriTech · IoT + AI",

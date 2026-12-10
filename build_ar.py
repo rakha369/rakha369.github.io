@@ -1,5 +1,5 @@
 """Arabic (Emirati dialect) version of the site, built under /ar/. Run via: python3 build.py"""
-from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, gallery
+from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery
 
 NAV = [("about", "نبذة عنّي"), ("education", "دراستي"), ("experience", "خبراتي"),
        ("awards", "جوايزي"), ("contact", "تواصل")]
@@ -60,7 +60,7 @@ def w(slug, title, body, desc=None):
 JOBS = [
     dict(w="نوفمبر 2024 – لين الحين", t="مؤسس وشريك مدير", o="RakTech Sports · مدينة نصر، القاهرة · دوام كامل",
          b=["ريادي أعمال ماسك الشغل اليومي والتنظيم: الإدارة المالية، والتسويق، وتجهيز العقود ويّا وكلاء اللاعبين."],
-         ph="RakTech Sports", img="ammar-raktech"),
+         ph="RakTech Sports", img="ammar-raktech-founders"),
     dict(w="مارس 2022 – أكتوبر 2026", t="Product Owner II", o="NaFees AI · هجين",
          b=["كبرت ويّا NaFees AI من مطوّر أعمال (مارس 2022 – فبراير 2024) لين Product Owner (فبراير 2024 – يناير 2025) وبعدها Product Owner II (يناير 2025 – أكتوبر 2026).",
             "وفي الطريق: المركز الأول في Eduvation Catalyst، وتكريم من عميد كلية الهندسة، وحاضنة أعمال FEPS، والفوز في مسابقة Edafa VC، وبرنامج احتضان EdVentures 2024، وجايزة أفضل شركة ناشئة في التعليم (GESR وExxonMobil)، وهاكاثون Gen AI، وITI Smart Village."],
@@ -134,18 +134,6 @@ PROJECTS = [
              ("results", "النتيجة", "كيف خلصت.",
               '<p class="dossier-pull">المركز الأول، NASA Space Apps 2021، المنصورة.</p>'),
          ]),
-    dict(slug="eureka", name="Eureka", mark="EU", kind="بيانات فضائية · مناخ",
-         lede="بيانات حملات NASA الجوية استخدمناها عسب نقرا أنماط المناخ في المنطقة ونلقى مواقع مرشّحة لمحطات الطاقة المتجددة.",
-         meta=["مرحلة أفضل المتأهلين", "قائد الفريق", "NASA Space Apps القاهرة", "2022"],
-         stack=["بيانات NASA الجوية", "تحليل المناخ", "طاقة متجددة"],
-         chapters=[
-             ("brief", "الفكرة", "التحدي.",
-              "<p>التحدي: <b>Making the Most of NASA's Airborne Data</b>. الفريق حلّل بيانات حملات NASA الجوية عسب يستكشف أنماط المناخ في المنطقة ويحدد مواقع محتملة لمحطات الطاقة المتجددة.</p>"),
-             ("team", "الفريق", "خمسة أشخاص، وتسليم واحد.",
-              bullets(["قدت فريق من 5 أعضاء.", "نسّقت مقترح المشروع، ومساهمات الفريق، وتسليم الفيديو.", "نسّقت تحليل بيانات الحملات الجوية."])),
-             ("results", "النتيجة", "لين وين وصل.",
-              '<p class="dossier-pull">وصلنا لمرحلة أفضل المتأهلين في NASA Space Apps القاهرة 2022.</p>'),
-         ]),
     dict(slug="nafees-ai", name="NaFees AI", mark="NF", kind="EdTech · ذكاء اصطناعي توليدي",
          lede="شركة ناشئة في التعليم، اسمها قبل كان Anatomy Lab، ودايماً تطلع على منصات التتويج.",
          meta=["EdTech", "شركة ناشئة", "اسمها السابق Anatomy Lab"],
@@ -162,26 +150,6 @@ PROJECTS = [
          chapters=[
              ("results", "النتايج", "السجل.",
               bullets(["<b>المركز الأول</b>، حاضنة وزارة الشباب والرياضة، من بين أكثر من 90 شركة ناشئة."])),
-         ]),
-    dict(slug="alu-fpga", name="ALU على FPGA", mark="ALU", kind="تصميم رقمي · FPGA",
-         lede="وحدة الحساب والمنطق (ALU)، الجزء اللي يسوّي الحسابات والعمليات المنطقية في الكمبيوتر، صمّمناها كفريق على بوردة Digilent Basys 2 FPGA.",
-         meta=["مشروع جامعي", "فريق", "سبتمبر 2021"],
-         stack=["FPGA", "Digilent Basys 2", "منطق رقمي", "إلكترونيات رقمية"],
-         chapters=[
-             ("brief", "الفكرة", "من الفكرة للهاردوير.",
-              "<p>الـALU هي الوحدة في الكمبيوتر الرقمي اللي تنفّذ العمليات الحسابية والمنطقية. هالمشروع حوّل هالفكرة لتصميم هاردوير على منصة FPGA.</p>"),
-             ("built", "التنفيذ", "كيف.",
-              bullets(["صمّمناها كفريق على بوردة Digilent Basys 2 FPGA.", "طبّقنا مفاهيم الإلكترونيات الرقمية والمنطق الرقمي من مسار التدريب."])),
-         ]),
-    dict(slug="solar-distillation", name="تقطير المياه بالطاقة الشمسية", mark="H₂O", kind="طاقة متجددة · مياه",
-         lede="استخدام الطاقة الشمسية لتقطير المياه بجهاز محمول: طاقة متجددة، ومعالجة مياه، وهاردوير عملي في مشروع واحد.",
-         meta=["Intel ISEF", "2016 – 2018"],
-         stack=["طاقة شمسية", "معالجة المياه", "هاردوير"],
-         chapters=[
-             ("brief", "الفكرة", "من وين بدت.",
-              "<p>استكشفت استخدام الطاقة الشمسية في تقطير المياه بجهاز محمول، وربطت الطاقة المتجددة بمعالجة المياه والهندسة العملية للهاردوير.</p>"),
-             ("results", "النتيجة", "كيف كان أداه.",
-              '<p class="dossier-pull">المركز الأول، Intel ISEF، المسابقة الإقليمية لمحافظة الغربية.</p>'),
          ]),
 ]
 
@@ -246,7 +214,7 @@ def home_sections():
       <p class="body-copy">من يوليو لين أغسطس 2022 في Life Medical Equipment. تعلّمت كيف الأجهزة الطبية الحقيقية تشتغل وتنصان، مب نسخة البروشور.</p>
       <p class="body-copy">درست تشغيل وصيانة أجهزة DVT-2600 وDTS-3000 وأنظمة الكيّ بالترددات الراديوية، واشتغلت ويّا زملاء وعملاء من الإمارات والهند والفلبين.</p>
     </div>
-    <div class="feature-photos">{slot("مكان صورة", "أبوظبي، 2022")}{slot("مكان صورة", "ويّا الأجهزة")}</div>
+    <div class="feature-photos">{slot("مكان صورة", "Life Medical Equipment، أبوظبي", "", "ammar-lifemedical-device")}{slot("مكان صورة", "ويّا الأجهزة", "", "ammar-lifemedical-board")}</div>
   </div>
   <div class="hero-actions"><a class="secondary-action" href="/ar/experience/">كل خبراتي وتدريباتي ←</a></div>
 </section>
@@ -388,7 +356,7 @@ def experience():
       <p class="body-copy">من يوليو لين أغسطس 2022 في Life Medical Equipment. تعلّمت كيف الأجهزة الطبية الحقيقية تشتغل وتنصان، مب نسخة البروشور.</p>
       <p class="body-copy">درست تشغيل وصيانة أجهزة DVT-2600 وDTS-3000 وأنظمة الكيّ بالترددات الراديوية، واشتغلت ويّا زملاء وعملاء من الإمارات والهند والفلبين.</p>
     </div>
-    <div class="feature-photos">{slot("مكان صورة", "أبوظبي، 2022")}{slot("مكان صورة", "ويّا الأجهزة")}</div>
+    <div class="feature-photos">{slot("مكان صورة", "Life Medical Equipment، أبوظبي", "", "ammar-lifemedical-device")}{slot("مكان صورة", "ويّا الأجهزة", "", "ammar-lifemedical-board")}</div>
   </div>
 </section>
 <section class="section">
@@ -422,7 +390,7 @@ def projects():
       <div class="dossier-meta">{"".join(f"<span>{e(m)}</span>" for m in p['meta'])}</div>
       <div class="dossier-stack">{"".join(f"<span>{e(s)}</span>" for s in p['stack'])}</div>
     </div>
-    <div class="dossier-cover">{slot("مكان صورة الغلاف", p['name'], "", COVERS.get(p['slug']))}</div>
+    <div class="dossier-cover">{slot("مكان صورة الغلاف", p['name'], "cover-contain" if p['slug'] in COVER_CONTAIN else "", COVERS.get(p['slug']))}</div>
   </header>
   <div class="dossier-body">
     <nav class="dossier-rail" aria-label="فصول الملف">{rail}</nav>

@@ -241,7 +241,7 @@ def coffee_section(lang, page_title=True):
 JOBS = [
     dict(w="Nov 2024 – Present", t="Founder & Managing Partner", o="RakTech Sports · Nasr City, Cairo · Full-time",
          b=["Running the day-to-day as an entrepreneur: the finances, the marketing, keeping the operation organised, and drawing up contracts with players’ agents."],
-         ph="RakTech Sports", img="ammar-raktech"),
+         ph="RakTech Sports", img="ammar-raktech-founders"),
     dict(w="Mar 2022 – Oct 2026", t="Product Owner II", o="NaFees AI · Hybrid",
          b=["Grew with NaFees AI from Business Developer (Mar 2022 – Feb 2024) to Product Owner (Feb 2024 – Jan 2025) and Product Owner II (Jan 2025 – Oct 2026).",
             "Along the way: 1st place at Eduvation Catalyst, honoured by the Faculty of Engineering’s dean, the FEPS Business Incubator, winner of the Edafa VC Competition, the EdVentures Incubation Program 2024, EdTech Startup of the Year (GESR & ExxonMobil), a Gen AI hackathon and ITI Smart Village."],
@@ -280,7 +280,8 @@ TRAIN = [
      "Studied operation and maintenance of DVT-2600, DTS-3000 and radiofrequency ablation systems."),
 ]
 
-COVERS = {"nafees-ai": "ammar-nafees-eduvation", "raktech-sports": "ammar-raktech", "dg-collar": "ammar-dgcollar-orange-corners"}
+COVERS = {"nafees-ai": "proj-nafees-ai", "raktech-sports": "proj-raktech-sports", "dg-collar": "proj-dg-collar", "sheblanga": "proj-sheblanga"}
+COVER_CONTAIN = {"nafees-ai", "raktech-sports", "dg-collar", "sheblanga"}
 
 PROJECTS = [
     dict(slug="dg-collar", name="DG Collar", mark="DG", kind="AgriTech · IoT + AI",
@@ -317,18 +318,6 @@ PROJECTS = [
              ("results", "Result", "How it ended.",
               '<p class="dossier-pull">1st Place, NASA Space Apps 2021, Mansoura.</p>'),
          ]),
-    dict(slug="eureka", name="Eureka", mark="EU", kind="Space data · Climate",
-         lede="NASA airborne-campaign data used to read regional climate patterns and find candidate sites for renewable-energy stations.",
-         meta=["Top Finalist Stage", "Team Leader", "NASA Space Apps Cairo", "2022"],
-         stack=["NASA airborne data", "Climate analysis", "Renewable energy"],
-         chapters=[
-             ("brief", "Brief", "The challenge.",
-              "<p>Challenge: <b>Making the Most of NASA's Airborne Data</b>. The team analysed NASA airborne-campaign data to explore regional climate patterns and identify potential locations for renewable-energy stations.</p>"),
-             ("team", "Team", "Five people, one submission.",
-              bullets(["Led a 5-member team.", "Coordinated the project proposal, team contributions and video submission.", "Coordinated the analysis of the airborne-campaign data."])),
-             ("results", "Result", "How far it went.",
-              '<p class="dossier-pull">Reached the Top Finalist Stage at NASA Space Apps Cairo 2022.</p>'),
-         ]),
     dict(slug="nafees-ai", name="NaFees AI", mark="NF", kind="EdTech · Generative AI",
          lede="An EdTech startup, formerly Anatomy Lab, that keeps showing up on podiums.",
          meta=["EdTech", "Startup", "Formerly Anatomy Lab"],
@@ -345,26 +334,6 @@ PROJECTS = [
          chapters=[
              ("results", "Results", "The track record.",
               bullets(["<b>1st Place</b>, Ministry of Youth and Sports Incubator, among 90+ startups."])),
-         ]),
-    dict(slug="alu-fpga", name="ALU on FPGA", mark="ALU", kind="Digital design · FPGA",
-         lede="An Arithmetic Logic Unit, the part of a computer that does the arithmetic and the logic, designed as a team on a Digilent Basys 2 FPGA kit.",
-         meta=["Academic project", "Team", "Sep 2021"],
-         stack=["FPGA", "Digilent Basys 2", "Digital logic", "Digital electronics"],
-         chapters=[
-             ("brief", "Brief", "From concept to hardware.",
-              "<p>The ALU is the functional unit of a digital computer that carries out arithmetic and logic operations. This project turned that concept into a hardware design on an FPGA platform.</p>"),
-             ("built", "Built", "How.",
-              bullets(["Designed as a team on the Digilent Basys 2 FPGA kit.", "Applied digital electronics and digital logic concepts from the training track."])),
-         ]),
-    dict(slug="solar-distillation", name="Solar Water Distillation", mark="H₂O", kind="Renewables · Water",
-         lede="Using solar energy for portable water distillation: renewable energy, water treatment and practical hardware in one project.",
-         meta=["Intel ISEF", "2016 – 2018"],
-         stack=["Solar energy", "Water treatment", "Hardware"],
-         chapters=[
-             ("brief", "Brief", "Where it started.",
-              "<p>Explored the use of solar energy for portable water distillation, connecting renewable energy, water treatment and practical hardware engineering.</p>"),
-             ("results", "Result", "How it did.",
-              '<p class="dossier-pull">1st Place, Intel ISEF, Gharbia Governorate Regional Competition.</p>'),
          ]),
 ]
 
@@ -441,7 +410,7 @@ def home_sections():
       <p class="body-copy">July to August 2022 at Life Medical Equipment, learning how real medical systems are run and maintained, not the brochure version.</p>
       <p class="body-copy">I studied the operation and maintenance of DVT-2600, DTS-3000 and radiofrequency ablation systems, and worked with colleagues and clients from the UAE, India and the Philippines.</p>
     </div>
-    <div class="feature-photos">{slot("Photo slot", "Abu Dhabi, 2022")}{slot("Photo slot", "On the equipment")}</div>
+    <div class="feature-photos">{slot("Photo slot", "Life Medical Equipment, Abu Dhabi", "", "ammar-lifemedical-device")}{slot("Photo slot", "On the equipment", "", "ammar-lifemedical-board")}</div>
   </div>
   <div class="hero-actions"><a class="secondary-action" href="/experience/">The whole nine yards: full experience →</a></div>
 </section>
@@ -588,7 +557,7 @@ def experience():
       <p class="body-copy">July to August 2022 at Life Medical Equipment, learning how real medical systems are run and maintained, not the brochure version.</p>
       <p class="body-copy">I studied the operation and maintenance of DVT-2600, DTS-3000 and radiofrequency ablation systems, and worked with colleagues and clients from the UAE, India and the Philippines.</p>
     </div>
-    <div class="feature-photos">{slot("Photo slot", "Abu Dhabi, 2022")}{slot("Photo slot", "On the equipment")}</div>
+    <div class="feature-photos">{slot("Photo slot", "Life Medical Equipment, Abu Dhabi", "", "ammar-lifemedical-device")}{slot("Photo slot", "On the equipment", "", "ammar-lifemedical-board")}</div>
   </div>
 </section>
 <section class="section">
@@ -625,7 +594,7 @@ def projects():
       <div class="dossier-meta">{"".join(f"<span>{e(m)}</span>" for m in p['meta'])}</div>
       <div class="dossier-stack">{"".join(f"<span>{e(s)}</span>" for s in p['stack'])}</div>
     </div>
-    <div class="dossier-cover">{slot("Cover image slot", p['name'], "", COVERS.get(p['slug']))}</div>
+    <div class="dossier-cover">{slot("Cover image slot", p['name'], "cover-contain" if p['slug'] in COVER_CONTAIN else "", COVERS.get(p['slug']))}</div>
   </header>
   <div class="dossier-body">
     <nav class="dossier-rail" aria-label="Dossier chapters">{rail}</nav>

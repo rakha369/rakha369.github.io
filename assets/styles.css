@@ -692,3 +692,7 @@ html[dir=rtl] .media-slot.has-photo figcaption{left:auto;right:.5rem}
 .g-item img{display:block;width:100%;height:auto}
 .g-item figcaption{font-weight:700;font-size:.82rem;line-height:1.35;padding:.5rem .2rem .6rem;color:var(--ink)}
 html[dir=rtl] .g-item figcaption{font-family:"IBM Plex Sans Arabic",sans-serif}
+
+/* logo/poster covers on project dossiers: contain, not crop */
+.dossier-cover .media-slot.has-photo.cover-contain{background:var(--paper-strong);display:grid;place-items:center}
+.dossier-cover .cover-contain img{object-fit:contain!important;height:100%;width:100%;padding:8%}

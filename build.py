@@ -284,7 +284,7 @@ COVERS = {"nafees-ai": "proj-nafees-ai", "raktech-sports": "proj-raktech-sports"
 COVER_CONTAIN = {"nafees-ai", "raktech-sports", "dg-collar", "sheblanga"}
 def mark_html(p):
     # YG-style project mark: small rounded square with the project's initials
-    return f'<span class="project-mark" aria-hidden="true">{e(p["mark"])}</span>'
+    return f'<span class="project-mark has-icon"><img src="/assets/photos/mark-{p["slug"]}.jpg" alt="{e(p["name"])} logo" loading="lazy"></span>'
 
 PROJECTS = [
     dict(slug="dg-collar", name="DG Collar", mark="DG", kind="AgriTech · IoT + AI",

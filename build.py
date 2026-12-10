@@ -440,19 +440,23 @@ def gallery(lang):
 MODES = [
     ("mode-entrepreneur", "Entrepreneur", "ريادي أعمال",
      "Founder & Managing Partner of RakTech Sports, 1st place at the Ministry of Youth and Sports Incubator among 90+ startups",
-     "مؤسس وManaging Partner في RakTech Sports، والمركز الأول في حاضنة وزارة الشباب والرياضة من بين 90+ شركة ناشئة"),
+     "مؤسس وManaging Partner في RakTech Sports، والمركز الأول في حاضنة وزارة الشباب والرياضة من بين 90+ شركة ناشئة",
+     "Honoured by the Minister of Youth and Sports, Dr. Ashraf Sobhy, in 2024 as the best sports startup",
+     "تكريم من وزير الشباب والرياضة د. أشرف صبحي في 2024 كأفضل شركة ناشئة في مجال الرياضة"),
     ("mode-product", "Product Manager", "مدير منتج",
-     "Product Owner II at NaFees AI: grew from Business Developer to Product Owner to Product Owner II, 2022 – 2026",
-     "Product Owner II في NaFees AI: كبرت من Business Developer لـ Product Owner لين Product Owner II، من 2022 لين 2026"),
+     "During the Orange training I was the one organising the product for the team. I got in with 60 people out of 3,000 applicants",
+     "خلال تدريب Orange كنت المسؤول في التيم عن تنظيم المنتج، وانقبلت أنا و60 شخص من بين 3,000 متقدّم",
+     "", ""),
     ("mode-ta", "TA", "مساعد تدريس",
-     "Tutoring university students in calculus and pure mathematics, plus Scratch, Arduino and Python training for 100+ students with Intel ISEF",
-     "أدرّس طلاب الجامعة التفاضل والتكامل والرياضيات البحتة، وفوقها تدريب Scratch وArduino وPython لـ 100+ طالب ويّا Intel ISEF"),
+     "Teaching students at the Faculty of Engineering, Mansoura University",
+     "أدرّس طلاب كلية الهندسة في جامعة المنصورة",
+     "", ""),
 ]
 
 def modes_section(lang):
     h = "Ammar’s Modes." if lang == "en" else "مودات عمّار."
-    cards = "".join(f'''<article class="mode-card"><div class="mode-copy"><h3>{e(en if lang == "en" else ar)}</h3><p>{e(den if lang == "en" else dar)}</p></div><div class="mode-photo"><img src="{img_v(img)}" alt="{e(en)}" loading="lazy"></div></article>'''
-                    for img, en, ar, den, dar in MODES)
+    cards = "".join(f'''<article class="mode-card"><div class="mode-copy"><h3>{e(en if lang == "en" else ar)}</h3><p>{e(den if lang == "en" else dar)}</p></div><div class="mode-photo"><img src="{img_v(img)}" alt="{e(en)}" loading="lazy">{f'<span class="mode-tag">{e(cen if lang == "en" else car)}</span>' if cen else ""}</div></article>'''
+                    for img, en, ar, den, dar, cen, car in MODES)
     return f"""<section id="modes" class="section">
   <div class="section-heading"><h2>{h}</h2></div>
   <div class="modes-grid">{cards}</div>

@@ -706,3 +706,15 @@ html[dir=rtl] .g-item figcaption{font-family:"IBM Plex Sans Arabic",sans-serif}
 .project-mark.has-icon{width:8.5rem;height:8.5rem;padding:0;border:3px solid var(--line);border-radius:2rem;box-shadow:6px 6px 0 var(--line);overflow:hidden;background:#fff;margin-bottom:1.6rem}
 .project-mark.has-icon img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:600px){.project-mark.has-icon{width:6.5rem;height:6.5rem;border-radius:1.6rem}}
+
+/* YG-style project grid: four equal tall cards */
+.project-grid{grid-template-columns:repeat(4,1fr);align-items:stretch;gap:1.4rem}
+.project-card,.project-card.is-featured{grid-column:auto;min-height:30rem;padding:1.5rem 1.35rem}
+.project-card h3,.project-card.is-featured h3{font-size:1.85rem;font-weight:800;line-height:1.05;margin:.35rem 0 .7rem}
+.project-card p,.project-card.is-featured p{font-size:1rem;line-height:1.6;max-width:none}
+.project-card span.kind{text-transform:uppercase;letter-spacing:.04em;font-size:.76rem;margin-top:.2rem}
+.project-card .cta{text-transform:uppercase;letter-spacing:.04em;font-size:.76rem}
+.project-mark.has-icon{width:5.5rem;height:5.5rem;border-radius:1.4rem;box-shadow:5px 5px 0 var(--line);margin-bottom:1.1rem}
+html[dir=rtl] .project-card span.kind,html[dir=rtl] .project-card .cta{letter-spacing:0}
+@media(max-width:1100px){.project-grid{grid-template-columns:repeat(2,1fr)}.project-card,.project-card.is-featured{min-height:24rem}}
+@media(max-width:600px){.project-grid{grid-template-columns:1fr}.project-card,.project-card.is-featured{min-height:auto}}

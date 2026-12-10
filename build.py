@@ -81,7 +81,7 @@ def bullets(items):
     return "<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
 
 SHOW_SLOTS = True  # photo frames stay visible (set False to hide empty ones)
-FEATURED = {"dg-collar", "raktech-sports"}  # projects shown larger in the grid
+FEATURED = set()  # projects shown larger in the grid
 
 def slot(title, note, cls="", img=None):
     if img:
@@ -292,7 +292,7 @@ def mark_html(p):
     return f'<span class="project-mark has-icon"><img src="{img_v("mark-"+p["slug"])}" alt="{e(p["name"])} logo" loading="lazy"></span>'
 
 PROJECTS = [
-    dict(slug="dg-collar", name="DG Collar", mark="DG", kind="AgriTech · IoT + AI",
+    dict(slug="dg-collar", name="DG Collar", mark="DG", kind="Smart cattle collar",
          lede="A smart collar that tracks cattle health and activity to detect heat and pin down the right insemination timing.",
          meta=["AgriTech", "Team Leader", "Graduation project · 2024", "Incubated at Orange Corners"],
          stack=["IoT", "AI", "Embedded hardware", "Business model"],
@@ -312,8 +312,8 @@ PROJECTS = [
                        "<b>Best Graduation Project</b>, Egyptian Engineers Syndicate, among 600+ teams.",
                        "<b>Best Integrated Output</b>, IEEE and NTRA 2024, among 100+ teams."])),
          ]),
-    dict(slug="sheblanga", name="Sheblanga", mark="SH", kind="Space data · Solar",
-         lede="NASA solar-radiation data turned into a renewable-energy plan. It took 1st place at NASA Space Apps Mansoura 2021.",
+    dict(slug="sheblanga", name="Sheblanga", mark="SH", kind="Solar site planner",
+         lede="Uses NASA solar-radiation data to check how suitable a location is for solar energy, then sizes the panels, batteries and system cost.",
          meta=["1st Place", "Team Leader", "NASA Space Apps Mansoura", "Oct 2021"],
          stack=["NASA data", "Data analysis", "AI reporting", "IoT", "Solar energy"],
          chapters=[
@@ -326,8 +326,8 @@ PROJECTS = [
              ("results", "Result", "How it ended.",
               '<p class="dossier-pull">1st Place, NASA Space Apps 2021, Mansoura.</p>'),
          ]),
-    dict(slug="nafees-ai", name="NaFees AI", mark="NF", kind="EdTech · Generative AI",
-         lede="An EdTech startup, formerly Anatomy Lab, that keeps showing up on podiums.",
+    dict(slug="nafees-ai", name="NaFees AI", mark="NF", kind="AI for education",
+         lede="An EdTech startup, formerly Anatomy Lab, bringing generative AI into how students learn.",
          meta=["EdTech", "Startup", "Formerly Anatomy Lab"],
          stack=["Generative AI", "Education"],
          chapters=[
@@ -335,8 +335,8 @@ PROJECTS = [
               bullets(["<b>2nd Place</b>, Startup Track, EUI Generative AI for Education Hackathon 2026: one of 32 finalist teams out of 228 teams and 1,000 registrations.",
                        "<b>Best EdTech Startup of the Year 2024</b>."])),
          ]),
-    dict(slug="raktech-sports", name="RakTech Sports", mark="RT", kind="SportsTech",
-         lede="A sports-tech startup that took 1st place at the Ministry of Youth and Sports Incubator.",
+    dict(slug="raktech-sports", name="RakTech Sports", mark="RT", kind="Sports performance analysis",
+         lede="Performance and video analysis for clubs and players: match breakdowns, scouting reports and player highlight videos.",
          meta=["SportsTech", "Startup"],
          stack=["Sports performance"],
          chapters=[

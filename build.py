@@ -244,6 +244,9 @@ def coffee_section(lang, page_title=True):
 
 # ---------------------------------------------------------------- content
 JOBS = [
+    dict(w="Oct 2026 – Present", t="Private Online Math Tutor", o="Self-employed · Online",
+         b=["For the past two months I’ve been teaching university students privately online: calculus (Math 1), with notes I write myself."],
+         ph="Math 1 notes, Part 1", img="math1-cover"),
     dict(w="Nov 2024 – Present", t="Founder & Managing Partner", o="RakTech Sports · Nasr City, Cairo · Full-time",
          b=["Running the day-to-day as an entrepreneur: the finances, the marketing, keeping the operation organised, and drawing up contracts with players’ agents."],
          ph="RakTech Sports", img="ammar-raktech-founders"),

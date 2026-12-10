@@ -718,3 +718,13 @@ html[dir=rtl] .g-item figcaption{font-family:"IBM Plex Sans Arabic",sans-serif}
 html[dir=rtl] .project-card span.kind,html[dir=rtl] .project-card .cta{letter-spacing:0}
 @media(max-width:1100px){.project-grid{grid-template-columns:repeat(2,1fr)}.project-card,.project-card.is-featured{min-height:24rem}}
 @media(max-width:600px){.project-grid{grid-template-columns:1fr}.project-card,.project-card.is-featured{min-height:auto}}
+
+/* dossier figures */
+.dossier-figs{display:grid;gap:1rem;margin:1.1rem 0 .4rem}
+.dossier-figs.n2{grid-template-columns:repeat(2,1fr)}.dossier-figs.n3{grid-template-columns:repeat(3,1fr)}
+.dossier-figs figure{margin:0;background:#fff;border:2px solid var(--line);box-shadow:4px 4px 0 var(--line);padding:6px 6px 0}
+.dossier-figs img{display:block;width:100%;height:auto}
+.dossier-figs.n2 img,.dossier-figs.n3 img{height:13rem;object-fit:contain;background:#fff}
+.dossier-figs figcaption{font-size:.8rem;font-weight:700;padding:.45rem .15rem .55rem;color:var(--ink)}
+.dossier-figs:first-child{margin-top:0;margin-bottom:1.1rem}
+@media(max-width:700px){.dossier-figs.n2,.dossier-figs.n3{grid-template-columns:1fr}}

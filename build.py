@@ -335,6 +335,7 @@ PROJECTS = [
          stack=["Solar tracking", "Microcontroller + sensors", "Mobile app", "GPS + NASA POWER data", "IoT", "Wireless power"],
          chapters=[
              ("brief", "Brief", "She belongs to us.",
+              '<div class="dossier-figs n1"><figure><img src="/assets/photos/sheb-banner.jpg" alt="Sheblangaa: Our Sun… Our unity…" loading="lazy"><figcaption>Sheblangaa: Our Sun… Our unity…</figcaption></figure></div>'
               "<p>Sheblangaa means “She Belongs To Us”, and “she” is the sun. 369 is a nod to Nikola Tesla and his dream of sending power over long distances, chased here with IoT, AI and Industry 4.0.</p>"
               "<p>The project combines software algorithms and hardware: a secured solar tracking system connected to a microcontroller, sensors and a control unit, all monitored from a mobile app, built around the idea of wireless power transfer. The goal: help the world tackle its energy problem with renewable sources, especially in Africa, where so much industry relies on the sun.</p>"),
              ("who", "Who it’s for", "Four kinds of users.",
@@ -345,11 +346,13 @@ PROJECTS = [
              ("how", "How it works", "Start with your location.",
               "<p><b>No solar system yet?</b> The app locates you by GPS, then pulls the data through APIs and tells you:</p>"
               + bullets(["Whether solar power is worth it there.", "The radiation intensity.", "How many panels you need.", "The approximate setup cost.", "The battery capacity you need."])
-              + "<p><b>Already have one?</b> Monitor your consumption, the weather and the state of your system through charts and diagrams. Pick single- or dual-axis, passive or active tracking, and the app shapes itself around your use.</p>"),
+              + "<p><b>Already have one?</b> Monitor your consumption, the weather and the state of your system through charts and diagrams. Pick single- or dual-axis, passive or active tracking, and the app shapes itself around your use.</p>"
+              + '<div class="dossier-figs n2"><figure><img src="/assets/photos/sheb-dual-axis.jpg" alt="Single- and dual-axis tracking" loading="lazy"><figcaption>Single- and dual-axis tracking</figcaption></figure><figure><img src="/assets/photos/sheb-tracking.jpg" alt="The tracking mechanism" loading="lazy"><figcaption>The tracking mechanism</figcaption></figure></div>'),
              ("built", "Built", "A real handmade prototype.",
               "<p>Two modes: an <b>industrial</b> unit that powers a specific job (generation, pumping or distribution), and a <b>home</b> mode that runs a house on solar. Both share the same core:</p>"
               + bullets(["Controlling unit.", "Embedded systems with Wi-Fi modules, sensors and controller.", "Battery management system (BMS).", "Inverters.", "Connection wires."])
-              + "<p>It reports radiation intensity and the best spot for the panels, the surroundings, the consumption rate and distributed power, the unit’s state (mechanical parts, panel surface, control unit, hazards) and the battery charge level.</p>"),
+              + "<p>It reports radiation intensity and the best spot for the panels, the surroundings, the consumption rate and distributed power, the unit’s state (mechanical parts, panel surface, control unit, hazards) and the battery charge level.</p>"
+              + '<div class="dossier-figs n1"><figure><img src="/assets/photos/sheb-prototype.jpg" alt="The handmade prototype" loading="lazy"><figcaption>The handmade prototype</figcaption></figure></div>'),
              ("hurdles", "Hurdles", "What fought back.",
               bullets(["Using the APIs to detect locations and radiation was hard.",
                        "We couldn’t build a full tracking system, so we used the main parts to explain the idea.",
@@ -363,7 +366,8 @@ PROJECTS = [
              ("next", "Next", "Where it goes from here.",
               bullets(["Long-range wireless power transfer, the kind EMROD is developing.",
                        "IoT to connect many solar units and simplify monitoring and data collection.",
-                       "Machine learning and AI to improve the software algorithms."])),
+                       "Machine learning and AI to improve the software algorithms."])
+              + '<div class="dossier-figs n3"><figure><img src="/assets/photos/sheb-wireless-relay.jpg" alt="Transmitting antenna, relay, rectenna" loading="lazy"><figcaption>Transmitting antenna, relay, rectenna</figcaption></figure><figure><img src="/assets/photos/sheb-wireless-circuit.jpg" alt="Wireless power: transmitter and receiver" loading="lazy"><figcaption>Wireless power: transmitter and receiver</figcaption></figure><figure><img src="/assets/photos/sheb-iot.jpg" alt="IoT across solar units" loading="lazy"><figcaption>IoT across solar units</figcaption></figure></div>'),
          ]),
 ]
 

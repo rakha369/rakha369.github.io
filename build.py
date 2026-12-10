@@ -282,13 +282,9 @@ TRAIN = [
 
 COVERS = {"nafees-ai": "proj-nafees-ai", "raktech-sports": "proj-raktech-sports", "dg-collar": "proj-dg-collar", "sheblanga": "proj-sheblanga"}
 COVER_CONTAIN = {"nafees-ai", "raktech-sports", "dg-collar", "sheblanga"}
-MARK = {"dg-collar": ("proj-dg-collar", 1), "raktech-sports": ("proj-raktech-sports", 0), "nafees-ai": ("proj-nafees-ai", 0), "sheblanga": ("proj-sheblanga", 1)}
-
 def mark_html(p):
-    if p["slug"] in MARK:
-        img, dark = MARK[p["slug"]]
-        return f'<span class="project-mark has-logo{" dark" if dark else ""}"><img src="/assets/photos/{img}.jpg" alt="{e(p["name"])} logo" loading="lazy"></span>'
-    return f'{mark_html(p)}'
+    # YG-style project mark: small rounded square with the project's initials
+    return f'<span class="project-mark" aria-hidden="true">{e(p["mark"])}</span>'
 
 PROJECTS = [
     dict(slug="dg-collar", name="DG Collar", mark="DG", kind="AgriTech · IoT + AI",

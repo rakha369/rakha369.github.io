@@ -254,10 +254,6 @@ JOBS = [
          b=["Completed the Orange Corners Dakahlia Incubation Programme with DG Collar, the IoT and AI cattle-monitoring solution.",
             "Covered entrepreneurship training, mentorship, business-model development and market validation."],
          ph="Orange Corners Egypt", img="ammar-orange-corners"),
-    dict(w="Mar 2024 – May 2025", t="Business Developer", o="Dignotix · Remote, Egypt",
-         b=["Developed the business model and commercialization plan for a low-cost medical-analysis device combining AI and nanotechnology, built for resource-constrained hospitals.",
-            "Contributed to the business plan that placed 1st globally at Startup Grind Global Conference 2025, after nine elimination rounds and 2,200+ teams."],
-         ph="Dignotix at Startup Grind"),
     dict(w="Jun 2023 – Jun 2024", t="Regional Judge & Instructor", o="Intel ISEF · Mansoura, Egypt",
          b=["Judged student research projects at STEM School, Delta International Schools and El Salam Private Language Schools.",
             "Delivered hands-on Scratch, App Inventor, Arduino, Python and data-analysis training to 100+ students.",
@@ -373,7 +369,6 @@ PROJECTS = [
 ]
 
 AWARDS = [
-    ("1", "Startup Grind Global Conference 2025", "Global · Dignotix · contributed to the business plan through nine rounds and 2,200+ teams"),
     ("1", "NASA Space Apps 2021, Mansoura", "Local competition · Sheblanga project"),
     ("1", "Made in Egypt 2024", "Business Track and Best Business Model Canvas, among 400+ teams"),
     ("1", "Eduvation Catalyst 2024", "Among 40+ MENA startups"),
@@ -448,18 +443,6 @@ def home_sections():
     </div>
     <div class="feature-photos">{slot("Photo slot", "Abu Dhabi, 2022")}{slot("Photo slot", "On the equipment")}</div>
   </div>
-  <div class="quote-card">
-    <span class="quote-flag">Read this first</span>
-    <button class="quote-toggle" type="button" aria-expanded="false">
-      <h3>1st place globally at Startup Grind 2025.</h3>
-      <span class="quote-meta">Dignotix · Business Developer</span>
-      <span class="quote-cta" data-open="Get the full scoop →" data-close="Got it, close ↑">Get the full scoop →</span>
-    </button>
-    <div class="quote-panel"><div><div class="inner">
-      <p>Dignotix is an AI-driven healthcare technology: a low-cost medical-analysis device combining AI and nanotechnology, intended for resource-constrained hospitals.</p>
-      <p>I developed the business model and commercialization plan, and contributed to the business plan that placed 1st globally at Startup Grind Global Conference 2025, after nine elimination rounds involving 2,200+ teams.</p>
-    </div></div></div>
-  </div>
   <div class="hero-actions"><a class="secondary-action" href="/experience/">The whole nine yards: full experience →</a></div>
 </section>
 
@@ -518,7 +501,7 @@ def home_sections():
 def home():
     stats = f"""<section class="stats-section wrap">
   <a class="card stat-card" href="/experience/"><div class="stat-card-copy"><strong>3+ years</strong><span>of hands-on product development across AgriTech, SportsTech and EdTech</span></div><div class="stat-card-foot">Experience <span>→</span></div></a>
-  <a class="card stat-card" href="/awards/"><div class="stat-card-copy"><strong>10× 1st place</strong><span>from NASA Space Apps to Startup Grind Global, plus three basketball titles</span></div><div class="stat-card-foot">Awards <span>→</span></div></a>
+  <a class="card stat-card" href="/awards/"><div class="stat-card-copy"><strong>9× 1st place</strong><span>from NASA Space Apps to Intel ISEF, plus three basketball titles</span></div><div class="stat-card-foot">Awards <span>→</span></div></a>
   <a class="card stat-card" href="/education/"><div class="stat-card-copy"><strong>3.875 / 4.00</strong><span>MSc GPA in Computer Engineering, researching LLMs for PCB design</span></div><div class="stat-card-foot">Education <span>→</span></div></a>
 </section>"""
     tabs = [
@@ -604,18 +587,6 @@ def experience():
     </div>
     <div class="feature-photos">{slot("Photo slot", "Abu Dhabi, 2022")}{slot("Photo slot", "On the equipment")}</div>
   </div>
-  <div class="quote-card">
-    <span class="quote-flag">Read this first</span>
-    <button class="quote-toggle" type="button" aria-expanded="false">
-      <h3>1st place globally at Startup Grind 2025.</h3>
-      <span class="quote-meta">Dignotix · Business Developer</span>
-      <span class="quote-cta" data-open="Get the full scoop →" data-close="Got it, close ↑">Get the full scoop →</span>
-    </button>
-    <div class="quote-panel"><div><div class="inner">
-      <p>Dignotix is an AI-driven healthcare technology: a low-cost medical-analysis device combining AI and nanotechnology, intended for resource-constrained hospitals.</p>
-      <p>I developed the business model and commercialization plan, and contributed to the business plan that placed 1st globally at Startup Grind Global Conference 2025, after nine elimination rounds involving 2,200+ teams.</p>
-    </div></div></div>
-  </div>
 </section>
 <section class="section">
   <div class="section-heading"><h2>Six trainee badges: 2023 was a whirlwind.</h2></div>
@@ -670,7 +641,7 @@ def awards():
                 "Competitions, hackathons, incubators and a basketball court, sorted so you can filter.") + f"""
 <section class="section" style="padding-top:2rem">
   <div class="campus-stats">
-    <div class="card campus-stat"><span>First places</span><strong>{c1}</strong><p>From NASA Space Apps and Intel ISEF to Startup Grind Global.</p></div>
+    <div class="card campus-stat"><span>First places</span><strong>{c1}</strong><p>From NASA Space Apps to Intel ISEF.</p></div>
     <div class="card campus-stat"><span>Second places</span><strong>{c2}</strong><p>EUI Generative AI hackathon and Orange Digital Center.</p></div>
     <div class="card campus-stat"><span>Finalist & recognition</span><strong>{cr}</strong><p>Hult Prize global top five, best graduation project and more.</p></div>
   </div>

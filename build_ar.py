@@ -73,10 +73,6 @@ JOBS = [
          b=["خلّصت برنامج احتضان Orange Corners الدقهلية ويّا DG Collar، حل مراقبة الأبقار بالـIoT والذكاء الاصطناعي.",
             "البرنامج كان فيه تدريب ريادة أعمال، وإرشاد، وتطوير نموذج العمل، والتحقق من السوق."],
          ph="Orange Corners مصر", img="ammar-orange-corners"),
-    dict(w="مارس 2024 – مايو 2025", t="مطوّر أعمال", o="Dignotix · عن بُعد، مصر",
-         b=["طوّرت نموذج العمل وخطة التسويق التجاري لجهاز تحاليل طبية رخيص يجمع الذكاء الاصطناعي وتقنية النانو، ومصمَّم حق المستشفيات اللي مواردها محدودة.",
-            "شاركت في خطة العمل اللي خذت المركز الأول عالمياً في مؤتمر Startup Grind Global 2025، بعد تسع جولات تصفية وأكثر من 2,200 فريق."],
-         ph="Dignotix في Startup Grind"),
     dict(w="يونيو 2023 – يونيو 2024", t="محكّم إقليمي ومدرّب", o="Intel ISEF · المنصورة، مصر",
          b=["حكّمت مشاريع بحثية لطلاب في مدرسة STEM، ومدارس الدلتا الدولية، ومدارس السلام الخاصة للغات.",
             "درّبت أكثر من 100 طالب عملياً على Scratch وApp Inventor وArduino وPython وتحليل البيانات.",
@@ -190,7 +186,6 @@ PROJECTS = [
 ]
 
 AWARDS = [
-    ("1", "مؤتمر Startup Grind Global 2025", "عالمي · Dignotix · شاركت في خطة العمل خلال تسع جولات وأكثر من 2,200 فريق"),
     ("1", "NASA Space Apps 2021، المنصورة", "مسابقة محلية · مشروع Sheblanga"),
     ("1", "Made in Egypt 2024", "مسار البزنس وأفضل Business Model Canvas، من بين أكثر من 400 فريق"),
     ("1", "Eduvation Catalyst 2024", "من بين أكثر من 40 شركة ناشئة في الشرق الأوسط وشمال أفريقيا"),
@@ -252,18 +247,6 @@ def home_sections():
       <p class="body-copy">درست تشغيل وصيانة أجهزة DVT-2600 وDTS-3000 وأنظمة الكيّ بالترددات الراديوية، واشتغلت ويّا زملاء وعملاء من الإمارات والهند والفلبين.</p>
     </div>
     <div class="feature-photos">{slot("مكان صورة", "أبوظبي، 2022")}{slot("مكان صورة", "ويّا الأجهزة")}</div>
-  </div>
-  <div class="quote-card">
-    <span class="quote-flag">اقرا هذا أول</span>
-    <button class="quote-toggle" type="button" aria-expanded="false">
-      <h3>المركز الأول عالمياً في Startup Grind 2025.</h3>
-      <span class="quote-meta">Dignotix · مطوّر أعمال</span>
-      <span class="quote-cta" data-open="افتحها واقرا ←" data-close="سكّرها ↑">افتحها واقرا ←</span>
-    </button>
-    <div class="quote-panel"><div><div class="inner">
-      <p>Dignotix تقنية صحية تعتمد على الذكاء الاصطناعي: جهاز تحاليل طبية رخيص يجمع الذكاء الاصطناعي وتقنية النانو، وموجّه للمستشفيات اللي مواردها محدودة.</p>
-      <p>طوّرت نموذج العمل وخطة التسويق التجاري، وشاركت في خطة العمل اللي خذت المركز الأول عالمياً في مؤتمر Startup Grind Global 2025، بعد تسع جولات تصفية فيها أكثر من 2,200 فريق.</p>
-    </div></div></div>
   </div>
   <div class="hero-actions"><a class="secondary-action" href="/ar/experience/">كل خبراتي وتدريباتي ←</a></div>
 </section>
@@ -404,18 +387,6 @@ def experience():
     </div>
     <div class="feature-photos">{slot("مكان صورة", "أبوظبي، 2022")}{slot("مكان صورة", "ويّا الأجهزة")}</div>
   </div>
-  <div class="quote-card">
-    <span class="quote-flag">اقرا هذا أول</span>
-    <button class="quote-toggle" type="button" aria-expanded="false">
-      <h3>المركز الأول عالمياً في Startup Grind 2025.</h3>
-      <span class="quote-meta">Dignotix · مطوّر أعمال</span>
-      <span class="quote-cta" data-open="افتحها واقرا ←" data-close="سكّرها ↑">افتحها واقرا ←</span>
-    </button>
-    <div class="quote-panel"><div><div class="inner">
-      <p>Dignotix تقنية صحية تعتمد على الذكاء الاصطناعي: جهاز تحاليل طبية رخيص يجمع الذكاء الاصطناعي وتقنية النانو، وموجّه للمستشفيات اللي مواردها محدودة.</p>
-      <p>طوّرت نموذج العمل وخطة التسويق التجاري، وشاركت في خطة العمل اللي خذت المركز الأول عالمياً في مؤتمر Startup Grind Global 2025، بعد تسع جولات تصفية فيها أكثر من 2,200 فريق.</p>
-    </div></div></div>
-  </div>
 </section>
 <section class="section">
   <div class="section-heading"><h2>ست شارات متدرّب… و2023 كانت مليانة.</h2></div>
@@ -466,7 +437,7 @@ def awards():
                 "مسابقات، وهاكاثونات، وحاضنات، وملعب باسكت، ومرتّبة عسب تقدر تفلترها.") + f"""
 <section class="section" style="padding-top:2rem">
   <div class="campus-stats">
-    <div class="card campus-stat"><span>المراكز الأولى</span><strong>{c1}</strong><p>من NASA Space Apps وIntel ISEF لين Startup Grind Global.</p></div>
+    <div class="card campus-stat"><span>المراكز الأولى</span><strong>{c1}</strong><p>من NASA Space Apps لين Intel ISEF.</p></div>
     <div class="card campus-stat"><span>المراكز الثانية</span><strong>{c2}</strong><p>هاكاثون EUI للذكاء الاصطناعي التوليدي ومركز Orange الرقمي.</p></div>
     <div class="card campus-stat"><span>متأهل وتكريمات</span><strong>{cr}</strong><p>ضمن أفضل خمسة عالمياً في Hult Prize، وأفضل مشروع تخرج، وغيرها.</p></div>
   </div>

@@ -1,5 +1,5 @@
 """Arabic (Emirati dialect) version of the site, built under /ar/. Run via: python3 build.py"""
-from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RESUME, site_footer, coffee_section
+from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section
 
 NAV = [("about", "نبذة عنّي"), ("experience", "خبراتي"), ("projects", "مشاريعي"),
        ("awards", "جوايزي"), ("education", "دراستي"), ("contact", "تواصل")]
@@ -224,8 +224,8 @@ def home_sections():
 <section id="about" class="section intro-section">
   <div><h2>شغل بالنهار.<br>ومشاريعي الخاصة بعده.</h2></div>
   <div class="intro-grid body-copy">
-    <p>تخرّجت من كلية الهندسة في جامعة المنصورة، قسم هندسة الإلكترونيات والاتصالات، دفعة 2024، وبعدها دخلت برنامج الماجستير في هندسة الحاسبات والتحكم الآلي.</p>
-    <p>غير جذي، أسوّي منتجات جانبية، وأدرّس، وأصوّر فيديوهات. الفكرة بسيطة: جدّي في الشغل، ومب جدّي أبد في إني أسوّي البرمجة أفخم من متغيّر اسمه واضح وكود يشتغل.</p>
+    <p>تخرّجت من كلية الهندسة في جامعة المنصورة، قسم هندسة الإلكترونيات والاتصالات، دفعة 2024، وبعدها دخلت برنامج الماجستير في هندسة الحاسبات والتحكم الآلي. بالنهار أنا Managing Partner في <a class="co-link" href="{RAKTECH_LI}" target="_blank" rel="noopener">RakTech Sports</a>، وريادي أعمال ماسك الشغل اليومي والتنظيم: الإدارة المالية، والتسويق، وتجهيز العقود ويّا وكلاء اللاعبين.</p>
+    <p>وبالليل أدرّس طلاب الجامعة دروس خصوصية في التفاضل والتكامل والرياضيات البحتة. الفكرة بسيطة: جدّي في الشغل، ومب جدّي أبد في إني أسوّي البرمجة أفخم من متغيّر اسمه واضح وكود يشتغل.</p>
   </div>
 </section>
 

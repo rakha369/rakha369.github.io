@@ -660,3 +660,12 @@ html.morph-on body{background:#f7f1e6}
 @keyframes blobmorph{0%{border-radius:42% 58% 63% 37%/41% 44% 56% 59%;transform:rotate(0)}50%{border-radius:63% 37% 38% 62%/55% 62% 38% 45%;transform:rotate(40deg) scale(1.08)}100%{border-radius:35% 65% 55% 45%/62% 38% 62% 38%;transform:rotate(-25deg) scale(.95)}}
 main > section{transform-origin:50% 0;will-change:transform}
 @media (prefers-reduced-motion:reduce){.morph-bg .mb{animation:none}}
+
+/* UAE flag planted in the footer map, 1971 */
+.dxb-flag-cloth{transform-box:fill-box;transform-origin:0 50%;animation:flagwave 3.2s ease-in-out infinite}
+@keyframes flagwave{0%,100%{transform:skewY(0) scaleX(1)}50%{transform:skewY(-4deg) scaleX(.96)}}
+.dxb-flag-tag text{font-family:var(--display);font-weight:800;font-size:15px;fill:#10213b;letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){.dxb-flag-cloth{animation:none}}
+/* company name in the About copy, highlighted like YG */
+.co-link{font-weight:800;color:var(--ink);background:linear-gradient(#f2b544,#f2b544) 0 88%/100% .5em no-repeat;transition:background-size .2s var(--ease-out)}
+.co-link:hover{background-size:100% 100%}

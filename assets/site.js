@@ -82,6 +82,7 @@
       tl.fromTo(q('.dxb-outline'), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.5, ease: 'power1.inOut' })
         .fromTo(q('.dxb-land, .dxb-shadow'), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'power1.out' }, 1.2)
         .fromTo(q('.dxb-cities g'), { opacity: 0 }, { opacity: 1, duration: 0.8 }, 1.3)
+        .fromTo(q('.dxb-flag'), { y: -90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.in' }, 1.35)
         .fromTo(q('.dxb-pin'), { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'back.out(3)' }, 1.5)
         .add(() => dxb.classList.add('dxb-live'), 2)
         .fromTo(q('.dxb-arq-mark'), { scale: 0, opacity: 0, transformOrigin: '50% 50%' }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(3)' }, 1.6)

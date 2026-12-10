@@ -1,5 +1,6 @@
 """Arabic (Emirati dialect) version of the site, built under /ar/. Run via: python3 build.py"""
-from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery, mark_html, photo_wall, modes_section, EDU_VERSE, WORK_HADITH
+from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery, mark_html, photo_wall, modes_section, EDU_VERSE, WORK_HADITH, story_media
+import dg_story
 
 NAV = [("about", "نبذة عنّي"), ("education", "دراستي"), ("experience", "خبراتي"),
        ("awards", "جوايزي"), ("contact", "تواصل")]
@@ -424,11 +425,7 @@ def projects():
     </div>
     <div class="dossier-cover">{slot("مكان صورة الغلاف", p['name'], "cover-contain" if p['slug'] in COVER_CONTAIN else "", COVERS.get(p['slug']))}</div>
   </header>
-  <div class="dossier-body">
-    <nav class="dossier-rail" aria-label="فصول الملف">{rail}</nav>
-    <div class="dossier-chapters">{ch}</div>
-  </div>
-  {photo_wall(p["slug"], "ar")}
+  {dg_story.render("ar", story_media("ar"), e) if p["slug"] == "dg-collar" else f'<div class="dossier-body"><nav class="dossier-rail" aria-label="فصول الملف">{rail}</nav><div class="dossier-chapters">{ch}</div></div>{photo_wall(p["slug"], "ar")}'}
   <nav class="dossier-pager" aria-label="مشاريع ثانية">{pl}<a class="dossier-pager-home" href="/ar/experience/#projects">كل المشاريع</a>{nl}</nav>
 </article>"""
         w(f"projects/{p['slug']}", p["name"] + SUFFIX, body, p["lede"])

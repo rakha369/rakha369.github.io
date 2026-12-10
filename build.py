@@ -476,8 +476,8 @@ def home_sections():
 <section id="about" class="section intro-section">
   <div><h2>9 to 5 on the clock.<br>How I pay the bills.</h2></div>
   <div class="intro-grid body-copy">
-    <p>I graduated from Mansoura University’s Faculty of Engineering in Electronics and Communications Engineering, class of 2024, then went into the MSc program in Computer and Control Engineering. By day I’m Managing Partner at <a class="co-link" href="{RAKTECH_LI}" target="_blank" rel="noopener">RakTech Sports</a>, running the day-to-day as an entrepreneur: the finances, the marketing, keeping the operation organised, and drawing up contracts with players’ agents.</p>
-    <p>By night I tutor university students one-on-one in calculus and pure mathematics. The vibe’s simple: dead serious about the craft, not buying the hype that software is anything fancier than a well-named variable and a green build.</p>
+    <p>I graduated from Mansoura University’s Faculty of Engineering in Electronics and Communications Engineering, class of 2024, then went into the MSc program in Computer and Control Engineering. By day I teach university students calculus and pure mathematics.</p>
+    <p>By night I’m Managing Partner at <a class="co-link" href="{RAKTECH_LI}" target="_blank" rel="noopener">RakTech Sports</a>, running the day-to-day as an entrepreneur: the finances, the marketing, keeping the operation organised, and drawing up contracts with players’ agents. The vibe’s simple: dead serious about the craft, not buying the hype that software is anything fancier than a well-named variable and a green build.</p>
   </div>
 </section>
 {modes_section("en")}

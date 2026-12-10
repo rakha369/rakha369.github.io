@@ -61,11 +61,11 @@ JOBS = [
     dict(w="يونيو 2026", t="محكّم مشاريع تقنية وبزنس", o="مدارس WE للتكنولوجيا التطبيقية · طنطا، مصر",
          b=["قيّمت 100 مشروع لطلاب الصف العاشر والحادي عشر في تطوير البرمجيات والشبكات والـIoT، من ناحية التنفيذ التقني والوظائف والابتكار وقابلية التوسّع.",
             "قيّمت جدوى البزنس ونماذج الـBusiness Model Canvas ويّا جودة الهندسة، وعطيت الفرق ملاحظات تقنية وتجارية يقدرون يطبّقونها."],
-         ph="يوم التحكيم في مدارس WE"),
+         ph="يوم التحكيم في مدارس WE", img="ammar-we-judging-day"),
     dict(w="ديسمبر 2025 – مارس 2026", t="مشارك في حاضنة شركات ناشئة", o="Orange Corners مصر · الدقهلية · هجين",
          b=["خلّصت برنامج احتضان Orange Corners الدقهلية ويّا DG Collar، حل مراقبة الأبقار بالـIoT والذكاء الاصطناعي.",
             "البرنامج كان فيه تدريب ريادة أعمال، وإرشاد، وتطوير نموذج العمل، والتحقق من السوق."],
-         ph="دفعة Orange Corners"),
+         ph="Orange Corners مصر", img="ammar-orange-corners"),
     dict(w="مارس 2024 – مايو 2025", t="مطوّر أعمال", o="Dignotix · عن بُعد، مصر",
          b=["طوّرت نموذج العمل وخطة التسويق التجاري لجهاز تحاليل طبية رخيص يجمع الذكاء الاصطناعي وتقنية النانو، ومصمَّم حق المستشفيات اللي مواردها محدودة.",
             "شاركت في خطة العمل اللي خذت المركز الأول عالمياً في مؤتمر Startup Grind Global 2025، بعد تسع جولات تصفية وأكثر من 2,200 فريق."],
@@ -74,7 +74,7 @@ JOBS = [
          b=["حكّمت مشاريع بحثية لطلاب في مدرسة STEM، ومدارس الدلتا الدولية، ومدارس السلام الخاصة للغات.",
             "درّبت أكثر من 100 طالب عملياً على Scratch وApp Inventor وArduino وPython وتحليل البيانات.",
             "درّستهم أساسيات الإحصاء وتنظيف البيانات وعرضها بالرسوم، عسب يفهمون النتايج ويعرضونها زين."],
-         ph="حصة Arduino"),
+         ph="معرض STEM الدقهلية", img="ammar-isef-stem-fair"),
 ]
 
 TRAIN = [
@@ -216,7 +216,7 @@ def home_sections():
     tl = "".join(f"""<article class="card timeline-item">
   <div><p class="when">{e(j['w'])}</p><h3>{e(j['t'])}</h3><span class="org">{e(j['o'])}</span></div>
   <p class="desc">{e(" ".join(j["b"]))}</p>
-  {slot("مكان صورة", j['ph'], "timeline-photo")}
+  {slot("مكان صورة", j['ph'], "timeline-photo", j.get('img'))}
 </article>""" for j in JOBS)
     cards = "".join(project_card(p) for p in PROJECTS)
     chips = "".join(f"<span>{e(x)}</span>" for x in HOME_STACK)
@@ -272,7 +272,7 @@ def home_sections():
 <section id="campus" class="section">
   <div class="section-heading"><h2>الجزء اللي الجامعة ما حطّت عليه درجات.</h2></div>
   <p class="campus-lede body-copy">في جامعة المنصورة لعبت ويّا فريق كرة السلة حق الكلية، وشاركت في مسار ريادة الأعمال في إبداع، وخذت جايزة Campus Director من Hult Prize.</p>
-  <div class="campus-photos">{slot("مكان صورة", "فريق كرة السلة حق الكلية")}{slot("مكان صورة", "إبداع، جامعة المنصورة")}{slot("مكان صورة", "Hult Prize 2022")}</div>
+  <div class="campus-photos">{slot("مكان صورة", "فريق كرة السلة حق الكلية")}{slot("مكان صورة", "إبداع، جامعة المنصورة")}{slot("مكان صورة", "Hult Prize، جامعة المنصورة", "", "ammar-hult-innovation-day")}</div>
   <div class="campus-stats">
     <div class="card campus-stat"><span>كرة السلة في الكلية</span><strong>بطل 3 مرات</strong><p>فريق الكلية في جامعة المنصورة: 2019 و2021 و2022.</p></div>
     <div class="card campus-stat"><span>إبداع، جامعة المنصورة</span><strong>المركز الأول</strong><p>مسار ريادة الأعمال.</p></div>
@@ -376,7 +376,7 @@ def experience():
     tl = "".join(f"""<article class="card timeline-item">
   <div><p class="when">{e(j['w'])}</p><h3>{e(j['t'])}</h3><span class="org">{e(j['o'])}</span></div>
   <p class="desc">{e(" ".join(j["b"]))}</p>
-  {slot("مكان صورة", j['ph'], "timeline-photo")}
+  {slot("مكان صورة", j['ph'], "timeline-photo", j.get('img'))}
 </article>""" for j in JOBS)
     tr = "".join(f'<div class="card train-card"><span class="when">{e(a)}</span><h3>{e(t)}</h3><span class="label-sm">{e(o)}</span><p>{e(d)}</p></div>' for a, t, o, d in TRAIN)
     body = head("خبراتي", "شو أسوّي يوم حد معتمد عليّ.",

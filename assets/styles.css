@@ -671,3 +671,13 @@ main > section{transform-origin:50% 0;will-change:transform}
 .co-link:hover{background-size:100% 100%}
 .arena-sub{font-family:var(--display);font-weight:700!important;font-size:clamp(1.2rem,2vw,1.6rem)!important;color:#b5542b!important;letter-spacing:-.01em;margin-top:.6rem!important}
 html[dir=rtl] .arena-sub{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0}
+
+/* real photos in the old photo slots */
+.media-slot.has-photo{padding:0!important;margin:0;display:block;overflow:hidden;background:var(--paper-strong)}
+.media-slot.has-photo:not(.timeline-photo){position:relative}
+.media-slot.has-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;aspect-ratio:4/3}
+.timeline-photo.has-photo img{aspect-ratio:auto;height:100%}
+.campus-photos .has-photo img{aspect-ratio:auto;min-height:100%}
+.media-slot.has-photo figcaption{position:absolute;left:.5rem;bottom:.5rem;right:auto;max-width:calc(100% - 1rem);background:#f2b544;color:#10213b;border:2px solid #10213b;font-weight:800;font-size:.78rem;line-height:1.25;padding:.2rem .5rem}
+html[dir=rtl] .media-slot.has-photo figcaption{left:auto;right:.5rem}
+.media-slot.has-photo img[src*="we-judging"]{object-position:50% 82%}.media-slot.has-photo img[src*="orange-corners"]{object-position:50% 20%}

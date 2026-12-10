@@ -78,7 +78,9 @@ def bullets(items):
 SHOW_SLOTS = True  # photo frames stay visible (set False to hide empty ones)
 FEATURED = {"dg-collar", "raktech-sports"}  # projects shown larger in the grid
 
-def slot(title, note, cls=""):
+def slot(title, note, cls="", img=None):
+    if img:
+        return f'<figure class="media-slot has-photo {cls}"><img src="/assets/photos/{img}.jpg" alt="{e(note)}" loading="lazy"><figcaption>{e(note)}</figcaption></figure>'
     if not SHOW_SLOTS:
         return ""
     return f'<div class="media-slot {cls}"><strong>{e(title)}</strong><p>{e(note)}</p></div>'
@@ -240,11 +242,11 @@ JOBS = [
     dict(w="Jun 2026", t="Technical & Business Projects Judge", o="WE Applied Technology Schools · Tanta, Egypt",
          b=["Evaluated 100 Grade 10 and 11 projects across software development, networking and IoT, scoring technical implementation, functionality, innovation and scalability.",
             "Assessed business feasibility and Business Model Canvases alongside engineering quality, then gave student teams actionable technical and commercial feedback."],
-         ph="Judging day at WE Schools"),
+         ph="Judging day at WE Schools", img="ammar-we-judging-day"),
     dict(w="Dec 2025 – Mar 2026", t="Startup Incubator Participant", o="Orange Corners Egypt · Dakahlia · Hybrid",
          b=["Completed the Orange Corners Dakahlia Incubation Programme with DG Collar, the IoT and AI cattle-monitoring solution.",
             "Covered entrepreneurship training, mentorship, business-model development and market validation."],
-         ph="Orange Corners cohort"),
+         ph="Orange Corners Egypt", img="ammar-orange-corners"),
     dict(w="Mar 2024 – May 2025", t="Business Developer", o="Dignotix · Remote, Egypt",
          b=["Developed the business model and commercialization plan for a low-cost medical-analysis device combining AI and nanotechnology, built for resource-constrained hospitals.",
             "Contributed to the business plan that placed 1st globally at Startup Grind Global Conference 2025, after nine elimination rounds and 2,200+ teams."],
@@ -253,7 +255,7 @@ JOBS = [
          b=["Judged student research projects at STEM School, Delta International Schools and El Salam Private Language Schools.",
             "Delivered hands-on Scratch, App Inventor, Arduino, Python and data-analysis training to 100+ students.",
             "Taught foundational statistics, data cleaning and data visualization so students could interpret and communicate results."],
-         ph="Teaching an Arduino session"),
+         ph="STEM Dakahlia Fair", img="ammar-isef-stem-fair"),
 ]
 
 TRAIN = [
@@ -396,7 +398,7 @@ def home_sections():
     tl = "".join(f"""<article class="card timeline-item">
   <div><p class="when">{e(j['w'])}</p><h3>{e(j['t'])}</h3><span class="org">{e(j['o'])}</span></div>
   <p class="desc">{e(" ".join(j["b"]))}</p>
-  {slot("Photo slot", j['ph'], "timeline-photo")}
+  {slot("Photo slot", j['ph'], "timeline-photo", j.get('img'))}
 </article>""" for j in JOBS)
     cards = "".join(project_card(p) for p in PROJECTS)
     chips = "".join(f"<span>{e(x)}</span>" for x in HOME_STACK)
@@ -452,7 +454,7 @@ def home_sections():
 <section id="campus" class="section">
   <div class="section-heading"><h2>The part university didn’t grade.</h2></div>
   <p class="campus-lede body-copy">Outside the lecture hall at Mansoura University, I balled for the faculty basketball team, went all in on the Ibdaa entrepreneurship track, and walked away with the Hult Prize Campus Director Award.</p>
-  <div class="campus-photos">{slot("Photo slot", "Faculty basketball team")}{slot("Photo slot", "Ibdaa, Mansoura University")}{slot("Photo slot", "Hult Prize 2022")}</div>
+  <div class="campus-photos">{slot("Photo slot", "Faculty basketball team")}{slot("Photo slot", "Ibdaa, Mansoura University")}{slot("Photo slot", "Hult Prize, Mansoura University", "", "ammar-hult-innovation-day")}</div>
   <div class="campus-stats">
     <div class="card campus-stat"><span>Faculty basketball</span><strong>3× champions</strong><p>Mansoura University faculty team: 2019, 2021 and 2022.</p></div>
     <div class="card campus-stat"><span>Ibdaa, Mansoura University</span><strong>1st place</strong><p>Entrepreneurship track.</p></div>
@@ -561,7 +563,7 @@ def experience():
     tl = "".join(f"""<article class="card timeline-item">
   <div><p class="when">{e(j['w'])}</p><h3>{e(j['t'])}</h3><span class="org">{e(j['o'])}</span></div>
   <p class="desc">{e(" ".join(j["b"]))}</p>
-  {slot("Photo slot", j['ph'], "timeline-photo")}
+  {slot("Photo slot", j['ph'], "timeline-photo", j.get('img'))}
 </article>""" for j in JOBS)
     tr = "".join(f'<div class="card train-card"><span class="when">{e(w)}</span><h3>{e(t)}</h3><span class="label-sm">{e(o)}</span><p>{e(d)}</p></div>' for w, t, o, d in TRAIN)
     body = head("Experience", "What I bring when the chips are down.",

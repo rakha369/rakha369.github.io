@@ -20,7 +20,7 @@ def page(slug, title, body, desc="عمّار بن ياسر: مهندس وباح�
 <meta name="description" content="{e(desc)}">
 <title>{e(title)}</title>
 <link rel="alternate" hreflang="en" href="{en}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%8C%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%91%E2%80%8D%F0%9F%9A%80%3C/text%3E%3C/svg%3E">
 {FONTS}
 <link rel="stylesheet" href="/assets/styles.css?v={VER}">
 </head>

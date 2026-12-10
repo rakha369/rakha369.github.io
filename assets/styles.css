@@ -9,7 +9,7 @@
 @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
-:root{--ink:#171411;--paper:#fff8e8;--paper-strong:#fffdf4;--line:#201813;--muted:#6e6256;--green:#1f7a58;--blue:#2667c9;--red:#d8462f;--yellow:#f0bc42;--mint:#c8ead8;--sky:#dce8ff;--peach:#ffe0cf;--butter:#fff1b8;--sand:#f8ead1;--tan:#f4dcc1;--shadow:8px 8px 0 var(--line);--display:"Bricolage Grotesque","IBM Plex Sans Arabic",system-ui,sans-serif;--text:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;color-scheme:light}
+:root{--ink:#171411;--paper:#fff8e8;--paper-strong:#fffdf4;--line:#201813;--muted:#6e6256;--green:#1f7a58;--blue:#004cfe;--red:#004cfe;--yellow:#19b8ff;--mint:#c8ead8;--sky:#dce8ff;--peach:#d6f1ff;--butter:#fff1b8;--sand:#f8ead1;--tan:#f4dcc1;--shadow:8px 8px 0 var(--line);--display:"Bricolage Grotesque","IBM Plex Sans Arabic",system-ui,sans-serif;--text:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;color-scheme:light}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 ::selection{background:var(--yellow);color:var(--ink)}
@@ -270,7 +270,7 @@ a.stat-card{transition:transform .18s,box-shadow .18s}a.stat-card:hover{box-shad
 
 /* contact */
 .contact-section{--mx:0;--my:0;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;text-align:center;min-height:0;padding:3.5rem 1rem 4rem;width:100%}
-.contact-section::before{content:"";position:absolute;width:28rem;height:28rem;border-radius:50%;background:radial-gradient(circle,rgba(240,188,66,.55),transparent 68%);transform:translate(calc(var(--mx)*140px),calc(var(--my)*90px));transition:transform .22s linear;z-index:0;pointer-events:none}
+.contact-section::before{content:"";position:absolute;width:28rem;height:28rem;border-radius:50%;background:radial-gradient(circle,rgba(25,184,255,.55),transparent 68%);transform:translate(calc(var(--mx)*140px),calc(var(--my)*90px));transition:transform .22s linear;z-index:0;pointer-events:none}
 .contact-label{color:var(--red);font-size:.82rem;font-weight:700;letter-spacing:.08em;margin-bottom:.85rem;position:relative;z-index:1}
 .contact-section h1{font-size:clamp(2.6rem,7.4vw,6.2rem);line-height:.92;font-weight:400;position:relative;z-index:1}
 .contact-line{color:#312923;font-size:clamp(1.05rem,2vw,1.28rem);font-weight:700;line-height:1.5;margin:.9rem auto 0;max-width:34rem;position:relative;z-index:1}
@@ -521,7 +521,7 @@ html[dir=rtl] .dxb-name{font-weight:700}
 .gs .dxb:not(.dxb-live) .dxb-ring{animation:none}
 @keyframes dxbRing{0%{transform:scale(.4);opacity:.9}100%{transform:scale(3.4);opacity:0}}
 .dxb-photo{position:absolute;left:70.5%;top:31%;width:25%;margin:0;background:var(--paper-strong);border:2px solid var(--line);box-shadow:4px 4px 0 var(--line);padding:4px 4px 0;transform:rotate(5deg);transform-origin:12% 0;z-index:2}
-.dxb-photo::before{content:"";position:absolute;top:-8px;left:4%;width:42%;height:13px;background:rgba(240,188,66,.85);border:1.5px solid rgba(23,20,17,.35);transform:rotate(-6deg)}
+.dxb-photo::before{content:"";position:absolute;top:-8px;left:4%;width:42%;height:13px;background:rgba(25,184,255,.85);border:1.5px solid rgba(23,20,17,.35);transform:rotate(-6deg)}
 .dxb-card{display:block;width:100%;height:auto;border:1.5px solid var(--line)}
 .dxb-photo figcaption{font-family:var(--display);font-weight:700;font-size:clamp(.72rem,1.3vw,.95rem);text-align:center;padding:.2rem 0 .3rem;color:var(--ink);white-space:nowrap}
 html[dir=rtl] .dxb-photo figcaption{font-family:"IBM Plex Sans Arabic",sans-serif}
@@ -551,7 +551,7 @@ html[dir=rtl] .lq-text{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight
 .lq-who::before{content:"";display:inline-block;width:2.2rem;height:2px;background:var(--yellow);vertical-align:middle;margin-inline-end:.7rem}
 .zayed-card{margin:0;background:var(--paper-strong);border:2px solid var(--line);box-shadow:6px 6px 0 #000;padding:7px 7px 30px;transform:rotate(3deg);position:relative}
 .zayed-card img{display:block;width:100%;height:auto;aspect-ratio:393/700;object-fit:cover;object-position:50% 0;border:1.5px solid var(--line)}
-.zayed-card::before{content:"";position:absolute;top:-10px;left:30%;width:40%;height:18px;background:rgba(240,188,66,.85);border:1.5px solid rgba(23,20,17,.35);transform:rotate(-4deg)}
+.zayed-card::before{content:"";position:absolute;top:-10px;left:30%;width:40%;height:18px;background:rgba(25,184,255,.85);border:1.5px solid rgba(23,20,17,.35);transform:rotate(-4deg)}
 html[dir=rtl] .zayed-card{transform:rotate(-3deg)}
 .lantern{position:absolute;left:0;top:0;width:80px;height:150px;margin:-75px 0 0 -40px;pointer-events:none;display:none}
 .lantern-on .lantern{display:block}

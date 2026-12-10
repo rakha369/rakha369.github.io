@@ -26,7 +26,7 @@
   <path d="M402 378C404 404 424 418 454 418C484 418 504 404 506 378Z" fill="#201813" transform="translate(6 6)"/>
   <path d="M402 378C404 404 424 418 454 418C484 418 504 404 506 378Z" fill="#fffdf4" stroke="#201813" stroke-width="4" stroke-linejoin="round"/>
   <path d="M408 392C428 400 480 400 500 392" fill="none" stroke="#1f7a58" stroke-width="5"/>
-  <g fill="#d8462f"><circle cx="430" cy="404" r="2.6"/><circle cx="454" cy="408" r="2.6"/><circle cx="478" cy="404" r="2.6"/></g>
+  <g fill="#004cfe"><circle cx="430" cy="404" r="2.6"/><circle cx="454" cy="408" r="2.6"/><circle cx="478" cy="404" r="2.6"/></g>
   <ellipse cx="454" cy="378" rx="52" ry="10" fill="#f8ead1" stroke="#201813" stroke-width="4"/>
   <use href="#date" style="--df:url(#dateB)" x="-20" y="-11" width="40" height="22" transform="translate(428 372) rotate(-14) scale(1.05)"/>
   <use href="#date" style="--df:url(#dateA)" x="-20" y="-11" width="40" height="22" transform="translate(478 371) rotate(12) scale(1.05)"/>
@@ -42,8 +42,8 @@
   <path d="M70 352H130L123 392C120 402 80 402 77 392Z" fill="#201813" transform="translate(6 6)"/>
   <path d="M70 352H130L123 392C120 402 80 402 77 392Z" fill="#fffdf4" stroke="#201813" stroke-width="4" stroke-linejoin="round"/>
   <path d="M73 366H127" stroke="#201813" stroke-width="2"/><path d="M75 380H125" stroke="#201813" stroke-width="2"/>
-  <path d="M73.5 368H126.5L125 378H75Z" fill="#d8462f"/>
-  <g fill="#f0bc42" stroke="#201813" stroke-width="1.2"><path d="M84 373l4-4 4 4-4 4z"/><path d="M96 373l4-4 4 4-4 4z"/><path d="M108 373l4-4 4 4-4 4z"/></g>
+  <path d="M73.5 368H126.5L125 378H75Z" fill="#004cfe"/>
+  <g fill="#19b8ff" stroke="#201813" stroke-width="1.2"><path d="M84 373l4-4 4 4-4 4z"/><path d="M96 373l4-4 4 4-4 4z"/><path d="M108 373l4-4 4 4-4 4z"/></g>
   <g fill="#1f7a58"><circle cx="88" cy="389" r="2.2"/><circle cx="100" cy="391" r="2.2"/><circle cx="112" cy="389" r="2.2"/></g>
   <ellipse cx="100" cy="352" rx="30" ry="6" fill="#f8ead1" stroke="#201813" stroke-width="4"/>
   <ellipse cx="100" cy="353" rx="25" ry="4" fill="#c8902c"/>
@@ -56,8 +56,8 @@
   <path d="M70 352H130L123 392C120 402 80 402 77 392Z" fill="#fffdf4" stroke="#201813" stroke-width="4" stroke-linejoin="round"/>
   <path d="M73 366H127" stroke="#201813" stroke-width="2"/><path d="M75 380H125" stroke="#201813" stroke-width="2"/>
   <path d="M73.5 368H126.5L125 378H75Z" fill="#1f7a58"/>
-  <g fill="#f0bc42" stroke="#201813" stroke-width="1.2"><path d="M84 373l4-4 4 4-4 4z"/><path d="M96 373l4-4 4 4-4 4z"/><path d="M108 373l4-4 4 4-4 4z"/></g>
-  <g fill="#d8462f"><circle cx="88" cy="389" r="2.2"/><circle cx="100" cy="391" r="2.2"/><circle cx="112" cy="389" r="2.2"/></g>
+  <g fill="#19b8ff" stroke="#201813" stroke-width="1.2"><path d="M84 373l4-4 4 4-4 4z"/><path d="M96 373l4-4 4 4-4 4z"/><path d="M108 373l4-4 4 4-4 4z"/></g>
+  <g fill="#004cfe"><circle cx="88" cy="389" r="2.2"/><circle cx="100" cy="391" r="2.2"/><circle cx="112" cy="389" r="2.2"/></g>
   <ellipse cx="100" cy="352" rx="30" ry="6" fill="#f8ead1" stroke="#201813" stroke-width="4"/>
   <ellipse class="coffee" cx="100" cy="353" rx="25" ry="4" fill="#c8902c"/>
   <g class="steam" fill="none" stroke="#201813" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M90 338c-8-12 8-20 0-34"/><path d="M104 334c-8-12 8-20 0-34"/><path d="M116 340c-6-10 6-16 0-28"/></g>
@@ -67,7 +67,7 @@
 <g class="stream">
   <path d="M80 254C81 290 92 324 99 352" fill="none" stroke="#201813" stroke-width="10" stroke-linecap="round"/>
   <path d="M80 254C81 290 92 324 99 352" fill="none" stroke="#c8902c" stroke-width="6" stroke-linecap="round"/>
-  <path class="flow" d="M80 254C81 290 92 324 99 352" fill="none" stroke="#f6d488" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 14"/>
+  <path class="flow" d="M80 254C81 290 92 324 99 352" fill="none" stroke="#a8e4ff" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 14"/>
 </g>
 <g class="splash" fill="#c8902c" stroke="#201813" stroke-width="1.2"><circle cx="86" cy="346" r="3"/><circle cx="114" cy="344" r="2.5"/><circle cx="96" cy="340" r="2"/></g>
 

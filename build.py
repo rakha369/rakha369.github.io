@@ -30,7 +30,7 @@ def page(slug, title, body, desc="Ammar Rakha — engineer, researcher and produ
 <meta name="theme-color" content="#fff8e8">
 <meta name="description" content="{e(desc)}">
 <title>{e(title)}</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f0bc42'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%23171411'%3EAR%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2319b8ff'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%23171411'%3EAR%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css?v={VER}">{extra_head}
 </head>
@@ -84,7 +84,7 @@ def slot(title, note, cls=""):
 
 CHIP_SVG = """<svg viewBox="0 0 400 500" role="img" aria-label="Illustration of a circuit board with a chip labelled AR">
 <defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#171411" opacity=".16"/></pattern></defs>
-<rect width="400" height="500" fill="#f0bc42"/><rect width="400" height="500" fill="url(#dots)"/>
+<rect width="400" height="500" fill="#19b8ff"/><rect width="400" height="500" fill="url(#dots)"/>
 <g fill="none" stroke="#1f7a58" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
 <path d="M0 95h70l30 30h28"/><path d="M0 175h128"/><path d="M0 345h60l40-40h28"/><path d="M400 85h-60l-30 40h-38"/><path d="M400 215h-128"/><path d="M400 395h-70l-40-50h-18"/><path d="M165 0v105"/><path d="M240 0v50l-20 20v35"/><path d="M180 500v-100"/><path d="M250 500v-50l-20-20v-30"/></g>
 <g fill="#fff8e8" stroke="#171411" stroke-width="4"><circle cx="70" cy="95" r="9"/><circle cx="60" cy="345" r="9"/><circle cx="340" cy="85" r="9"/><circle cx="330" cy="395" r="9"/><circle cx="165" cy="22" r="9"/><circle cx="250" cy="455" r="9"/></g>
@@ -93,9 +93,9 @@ CHIP_SVG = """<svg viewBox="0 0 400 500" role="img" aria-label="Illustration of 
 <g fill="#d9d2c2" stroke="#171411" stroke-width="3">
 <rect x="110" y="130" width="18" height="11"/><rect x="110" y="170" width="18" height="11"/><rect x="110" y="210" width="18" height="11"/><rect x="110" y="250" width="18" height="11"/><rect x="110" y="290" width="18" height="11"/><rect x="110" y="330" width="18" height="11"/><rect x="110" y="370" width="18" height="11"/>
 <rect x="274" y="130" width="18" height="11"/><rect x="274" y="170" width="18" height="11"/><rect x="274" y="210" width="18" height="11"/><rect x="274" y="250" width="18" height="11"/><rect x="274" y="290" width="18" height="11"/><rect x="274" y="330" width="18" height="11"/><rect x="274" y="370" width="18" height="11"/></g>
-<circle class="led" cx="150" cy="128" r="7" fill="#f0bc42"/>
+<circle class="led" cx="150" cy="128" r="7" fill="#19b8ff"/>
 <text x="201" y="262" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="72" fill="#fff8e8">AR</text>
-<text x="201" y="298" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="14" fill="#f0bc42">RAKHA-01</text>
+<text x="201" y="298" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="14" fill="#19b8ff">RAKHA-01</text>
 <text x="201" y="320" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#bfb29c">IoT · AI · FPGA · BI</text>
 </svg>"""
 
@@ -177,7 +177,7 @@ WORK_TXT = {
 }
 
 
-DUNES_SVG = """<svg class="dunes" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C160 70 300 70 470 110S820 160 1000 100 1200 90 1200 90V220H0Z" fill="#f4dcc1"/><path d="M0 160C200 120 360 130 560 160S900 190 1200 140V220H0Z" fill="#f0bc42" opacity=".55"/><path d="M0 190C260 170 520 178 760 196S1060 206 1200 186V220H0Z" fill="#e7b15a"/><path d="M0 120C160 70 300 70 470 110S820 160 1000 100 1200 90 1200 90" fill="none" stroke="#171411" stroke-width="3"/></svg>"""
+DUNES_SVG = """<svg class="dunes" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C160 70 300 70 470 110S820 160 1000 100 1200 90 1200 90V220H0Z" fill="#f4dcc1"/><path d="M0 160C200 120 360 130 560 160S900 190 1200 140V220H0Z" fill="#19b8ff" opacity=".55"/><path d="M0 190C260 170 520 178 760 196S1060 206 1200 186V220H0Z" fill="#e7b15a"/><path d="M0 120C160 70 300 70 470 110S820 160 1000 100 1200 90 1200 90" fill="none" stroke="#171411" stroke-width="3"/></svg>"""
 
 def work_quote(lang):
     t = WORK_TXT[lang]

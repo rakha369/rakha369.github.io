@@ -796,3 +796,6 @@ html[dir=rtl] .mode-card h3{letter-spacing:0}
 @media(max-width:700px){.ev-frame{padding:2rem 1.2rem 1.6rem}.ev-c{width:1.4rem;height:1.4rem}}
 .edu-verse-wrap{margin:0 auto!important}
 .ev-frame::after{display:none}
+.ev-intro+.edu-verse+.ev-ref{margin-top:1.5rem}
+.ev-frame::before{display:none}
+.ev-intro{display:inline-block;padding-bottom:.55rem;background:linear-gradient(90deg,transparent,#b8862b,transparent) bottom/100% 2px no-repeat}

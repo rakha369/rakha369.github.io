@@ -1,5 +1,5 @@
 """Arabic (Emirati dialect) version of the site, built under /ar/. Run via: python3 build.py"""
-from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery, mark_html, photo_wall, modes_section, EDU_VERSE
+from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery, mark_html, photo_wall, modes_section, EDU_VERSE, WORK_HADITH
 
 NAV = [("about", "نبذة عنّي"), ("education", "دراستي"), ("experience", "خبراتي"),
        ("awards", "جوايزي"), ("contact", "تواصل")]
@@ -373,7 +373,7 @@ def experience():
   {slot("مكان صورة", j['ph'], "timeline-photo", j.get('img'))}
 </article>""" for j in JOBS)
     tr = "".join(f'<div class="card train-card"><span class="when">{e(a)}</span><h3>{e(t)}</h3><span class="label-sm">{e(o)}</span><p>{e(d)}</p></div>' for a, t, o, d in TRAIN)
-    body = work_quote("ar") + head("خبراتي", "شو أسوّي يوم حد معتمد عليّ.",
+    body = WORK_HADITH + work_quote("ar") + head("خبراتي", "شو أسوّي يوم حد معتمد عليّ.",
                 "تحكيم، واحتضان مشاريع، وتطوير أعمال، وتدريس، وفوقهم ست تدريبات خلّت 2023 سنة زحمة وايد.") + f"""
 <section class="section" style="padding-top:2rem"><div class="timeline">{tl}</div></section>
 {photo_wall("experience", "ar")}

@@ -634,3 +634,6 @@ html[dir=rtl] .read-progress{transform-origin:100% 50%}
 .status-note{background:var(--yellow)}
 .medal{background:var(--yellow)}.medal.silver{background:#dfe8f6}.medal.star{background:var(--peach)}
 .filters button[aria-pressed=true]{background:var(--blue);color:#fff}
+.lq-dim{color:#ffcf5a}
+.lantern-on .lq-dim{color:#25355a}
+.lantern-on .lq-lit{color:#ffcf5a}

@@ -1,5 +1,5 @@
 """Arabic (Emirati dialect) version of the site, built under /ar/. Run via: python3 build.py"""
-from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery, mark_html, photo_wall, modes_section
+from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery, mark_html, photo_wall, modes_section, EDU_VERSE
 
 NAV = [("about", "نبذة عنّي"), ("education", "دراستي"), ("experience", "خبراتي"),
        ("awards", "جوايزي"), ("contact", "تواصل")]
@@ -457,7 +457,7 @@ def awards():
 
 def education():
     rs = "".join(f'<div class="card campus-stat"><span>{e(s)}</span><strong>{e(t)}</strong></div>' for t, s in RESEARCH)
-    body = lantern_quote("ar") + head("الدراسة والبحث", "شهادتين من المنصورة، ورسالة ما أقدر أوقف سوالف عنها.") + f"""
+    body = EDU_VERSE + lantern_quote("ar") + head("الدراسة والبحث", "شهادتين من المنصورة، ورسالة ما أقدر أوقف سوالف عنها.") + f"""
 <section class="section" style="padding-top:2rem">
   <div class="degree-grid">
     <article class="card degree">

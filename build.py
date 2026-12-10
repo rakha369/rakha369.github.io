@@ -729,9 +729,14 @@ def awards():
 </section>"""
     write("awards", page("awards", "Awards | Ammar Rakha", body))
 
+
+EDU_VERSE = '''<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">
+<section class="wrap edu-verse-wrap"><p class="edu-verse" lang="ar" dir="rtl">﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنْكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾</p></section>
+'''
+
 def education():
     rs = "".join(f'<div class="card campus-stat"><span>{e(s)}</span><strong>{e(t)}</strong></div>' for t, s in RESEARCH)
-    body = lantern_quote("en") + head("Education & research", "Two degrees from Mansoura. One thesis I can’t stop talking about.") + f"""
+    body = EDU_VERSE + lantern_quote("en") + head("Education & research", "Two degrees from Mansoura. One thesis I can’t stop talking about.") + f"""
 <section class="section" style="padding-top:2rem">
   <div class="degree-grid">
     <article class="card degree">

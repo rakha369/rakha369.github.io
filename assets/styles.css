@@ -777,3 +777,7 @@ html[dir=rtl] .mode-card h3{letter-spacing:0}
 .mode-card:nth-child(3) .mode-photo img{object-position:100% 40%}
 
 .g-item video{display:block;width:100%;height:auto;background:#000}
+
+.edu-verse-wrap{padding:2.2rem 0 1.4rem;text-align:center}
+.edu-verse{font-family:Amiri,"Noto Naskh Arabic","Traditional Arabic",serif;font-weight:700;font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.9;color:var(--ink);margin:0 auto}
+.edu-verse-wrap{padding:2rem 0 2.2rem!important;margin:0!important;min-height:0!important}

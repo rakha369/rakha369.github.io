@@ -435,6 +435,9 @@ def photo_wall(key, lang):
         return ""
     h = {"en": ("Moments from the arenas.", "The stages, the teams and the trophies along the way."),
          "ar": ("لقطات من الميادين.", "المنصّات، والفرق، والجوايز اللي في الطريق.")}[lang]
+    if key == "dg-collar":
+        h = {"en": ("Moments that stabbed my heart with tears.", "This was the last time I saw our beloved team, whose souls I will never ever forget, no matter how old I get."),
+             "ar": ("لحظات طعنت قلبي بالدموع.", "هذي كانت آخر مرة أشوف فيها فريقنا الغالي، اللي عمري ما بنسى أرواحهم مهما كبرت.")}[lang]
     return f"""<section class="section gallery-sec photo-wall">
   <div class="section-heading"><h2>{e(h[0])}</h2><p class="sub">{e(h[1])}</p></div>
   <div class="gallery">{_figs(ids, lang)}</div>

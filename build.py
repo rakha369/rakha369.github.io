@@ -439,20 +439,17 @@ def gallery(lang):
 
 MODES = [
     ("mode-entrepreneur", "Entrepreneur", "ريادي أعمال",
-     "Founder & Managing Partner of RakTech Sports, 1st place at the Ministry of Youth and Sports Incubator among 90+ startups",
-     "مؤسس وManaging Partner في RakTech Sports، والمركز الأول في حاضنة وزارة الشباب والرياضة من بين 90+ شركة ناشئة",
      "Honoured by the Minister of Youth and Sports, Dr. Ashraf Sobhy, in 2024 as the best sports startup",
-     "تكريم من وزير الشباب والرياضة د. أشرف صبحي في 2024 كأفضل شركة ناشئة في مجال الرياضة"),
+     "تكريم من وزير الشباب والرياضة د. أشرف صبحي في 2024 كأفضل شركة ناشئة في مجال الرياضة",
+     "", ""),
     ("mode-data", "Data Engineer", "مهندس بيانات",
-     "At Orange Digital Center (ODC) I was the one organising the product for the team, selected as 1 of 60 out of 3,000+ applicants",
-     "في Orange Digital Center (ODC) كنت المسؤول في التيم عن تنظيم المنتج، وانقبلت واحد من 60 من بين 3,000+ متقدّم",
-     "With the team at Orange Digital Center (ODC), Data Scientist track, 2022",
-     "ويّا التيم في Orange Digital Center (ODC)، مسار Data Scientist، 2022"),
-    ("mode-ta", "TA", "مساعد تدريس",
-     "Teaching students at the Faculty of Engineering, Mansoura University",
-     "أدرّس طلاب كلية الهندسة في جامعة المنصورة",
-     "Explaining to engineering students at Mansoura University",
-     "أشرح لطلاب كلية الهندسة في جامعة المنصورة"),
+     "One of 60 trainees accepted into the Orange Digital Center (ODC) program out of 3,000+ applicants",
+     "واحد من 60 متدرّب انقبلوا في برنامج Orange Digital Center (ODC) من بين 3,000+ متقدّم",
+     "", ""),
+    ("mode-ta", "TA mode", "مود التدريس",
+     "Taught students at the Faculty of Engineering, Mansoura University",
+     "درّست طلاب كلية الهندسة في جامعة المنصورة",
+     "", ""),
 ]
 
 def modes_section(lang):
@@ -485,6 +482,11 @@ def home_sections():
 </section>
 {modes_section("en")}
 
+<section id="projects" class="section">
+  <div class="section-heading"><h2>Side projects that snowballed into legacy.</h2></div>
+  <div class="project-grid">{cards}</div>
+</section>
+
 <section id="work" class="section">
   <div class="section-heading"><h2>Work Journey.</h2><p class="sub arena-sub">Crafts gained from the arenas.</p></div>
   <div class="timeline">{tl}</div>
@@ -501,10 +503,6 @@ def home_sections():
   <div class="hero-actions"><a class="secondary-action" href="/experience/">The whole nine yards: full experience →</a></div>
 </section>
 
-<section id="projects" class="section">
-  <div class="section-heading"><h2>Side projects that snowballed into legacy.</h2></div>
-  <div class="project-grid">{cards}</div>
-</section>
 
 <section id="stack" class="wrap">
   <div class="card stack-section">

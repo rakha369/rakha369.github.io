@@ -230,6 +230,11 @@ def home_sections():
 </section>
 {modes_section("ar")}
 
+<section id="projects" class="section">
+  <div class="section-heading"><h2>مشاريع جانبية كبرت لين صارت إرث.</h2></div>
+  <div class="project-grid">{cards}</div>
+</section>
+
 <section id="work" class="section">
   <div class="section-heading"><h2>رحلة شغلي.</h2><p class="sub arena-sub">حِرَف تعلّمتها من الميادين.</p></div>
   <div class="timeline">{tl}</div>
@@ -246,10 +251,6 @@ def home_sections():
   <div class="hero-actions"><a class="secondary-action" href="/ar/experience/">كل خبراتي وتدريباتي ←</a></div>
 </section>
 
-<section id="projects" class="section">
-  <div class="section-heading"><h2>مشاريع جانبية كبرت لين صارت إرث.</h2></div>
-  <div class="project-grid">{cards}</div>
-</section>
 
 <section id="stack" class="wrap">
   <div class="card stack-section">

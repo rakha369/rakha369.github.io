@@ -681,3 +681,5 @@ html[dir=rtl] .arena-sub{font-family:"IBM Plex Sans Arabic",sans-serif;letter-sp
 .media-slot.has-photo figcaption{position:absolute;left:.5rem;bottom:.5rem;right:auto;max-width:calc(100% - 1rem);background:#f2b544;color:#10213b;border:2px solid #10213b;font-weight:800;font-size:.78rem;line-height:1.25;padding:.2rem .5rem}
 html[dir=rtl] .media-slot.has-photo figcaption{left:auto;right:.5rem}
 .media-slot.has-photo img[src*="we-judging"]{object-position:50% 82%}.media-slot.has-photo img[src*="orange-corners"]{object-position:50% 20%}
+.dossier-cover .media-slot.has-photo{position:absolute;inset:0}.dossier-cover .has-photo img{aspect-ratio:auto;height:100%}.character-section .has-photo img{aspect-ratio:auto;height:100%;min-height:360px;object-position:50% 25%}.life-card .has-photo img{aspect-ratio:4/3}
+.character-section .media-slot.has-photo{max-height:480px;align-self:start}.character-section .has-photo img{min-height:0;height:480px}

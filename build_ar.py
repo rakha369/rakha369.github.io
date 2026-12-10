@@ -1,5 +1,5 @@
 """Arabic (Emirati dialect) version of the site, built under /ar/. Run via: python3 build.py"""
-from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section
+from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS
 
 NAV = [("about", "نبذة عنّي"), ("experience", "خبراتي"), ("projects", "مشاريعي"),
        ("awards", "جوايزي"), ("education", "دراستي"), ("contact", "تواصل")]
@@ -294,7 +294,7 @@ def home_sections():
 <section id="life" class="section">
   <div class="section-heading"><h2>فيديوهات، وتدريس، وملعب كرة سلة.</h2></div>
   <div class="life-grid">
-    <article class="card life-card"><span class="label-sm">صناعة فيديوهات</span><h3>أسوّي فيديوهات.</h3>{slot("مكان صورة", "ارسل لقطة من واحد من فيديوهاتك")}</article>
+    <article class="card life-card"><span class="label-sm">صناعة فيديوهات</span><h3>أسوّي فيديوهات.</h3>{slot("مكان صورة", "ضيف في بودكاست MEGast", "", "ammar-megast-podcast")}</article>
     <article class="card life-card"><span class="label-sm">التدريس</span><h3>+100 طالب والعدد يزيد.</h3><p>Scratch وApp Inventor وArduino وPython وتحليل البيانات.</p>{slot("مكان صورة", "حصة تدريس")}</article>
     <article class="card life-card"><span class="label-sm">كرة السلة</span><h3>ثلاث بطولات ويّا الكلية.</h3><p>ويّا فريق الكلية في جامعة المنصورة.</p>{slot("مكان صورة", "في الملعب")}</article>
   </div>
@@ -302,7 +302,7 @@ def home_sections():
 
 <section class="wrap">
   <div class="card character-section">
-    {slot("مكان صورة", "ارسل صورة وبتنحط هني.")}
+    {slot("مكان صورة", "عمّار بن ياسر", "", "ammar-portrait")}
     <div>
       <h2 class="stack-title">كيف أشتغل صدق.</h2>
       <div class="principles">
@@ -368,7 +368,7 @@ def about():
     <div class="stack-groups">{stack}</div>
   </div>
   <div class="card character-section">
-    {slot("مكان صورة", "ارسل صورة وبتنحط هني.")}
+    {slot("مكان صورة", "عمّار بن ياسر", "", "ammar-portrait")}
     <div>
       <h2 {h2s}>كيف أشتغل صدق.</h2>
       <div class="principles">
@@ -446,7 +446,7 @@ def projects():
       <div class="dossier-meta">{"".join(f"<span>{e(m)}</span>" for m in p['meta'])}</div>
       <div class="dossier-stack">{"".join(f"<span>{e(s)}</span>" for s in p['stack'])}</div>
     </div>
-    <div class="dossier-cover">{slot("مكان صورة الغلاف", "ارسل صورة " + p['name'] + " وبتنحط هني.")}</div>
+    <div class="dossier-cover">{slot("مكان صورة الغلاف", p['name'], "", COVERS.get(p['slug']))}</div>
   </header>
   <div class="dossier-body">
     <nav class="dossier-rail" aria-label="فصول الملف">{rail}</nav>

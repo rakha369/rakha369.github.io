@@ -284,6 +284,8 @@ TRAIN = [
      "Studied operation and maintenance of DVT-2600, DTS-3000 and radiofrequency ablation systems."),
 ]
 
+COVERS = {"nafees-ai": "ammar-nafees-eduvation", "raktech-sports": "ammar-raktech", "dg-collar": "ammar-dgcollar-orange-corners"}
+
 PROJECTS = [
     dict(slug="dg-collar", name="DG Collar", mark="DG", kind="AgriTech · IoT + AI",
          lede="A smart collar that tracks cattle health and activity to detect heat and pin down the right insemination timing.",
@@ -476,7 +478,7 @@ def home_sections():
 <section id="life" class="section">
   <div class="section-heading"><h2>Off the clock: videos, teaching and hoops.</h2></div>
   <div class="life-grid">
-    <article class="card life-card"><span class="label-sm">Making videos</span><h3>Behind the camera, too.</h3>{slot("Photo slot", "Send a still from one of your videos")}</article>
+    <article class="card life-card"><span class="label-sm">Making videos</span><h3>Behind the camera, too.</h3>{slot("Photo slot", "Guest on the MEGast podcast", "", "ammar-megast-podcast")}</article>
     <article class="card life-card"><span class="label-sm">Teaching</span><h3>100+ students and counting.</h3><p>Scratch, App Inventor, Arduino, Python and data analysis.</p>{slot("Photo slot", "A teaching session")}</article>
     <article class="card life-card"><span class="label-sm">Basketball</span><h3>Three faculty titles in the bag.</h3><p>With Mansoura University’s faculty team.</p>{slot("Photo slot", "On the court")}</article>
   </div>
@@ -484,7 +486,7 @@ def home_sections():
 
 <section class="wrap">
   <div class="card character-section">
-    {slot("Photo slot", "Send a photo and it goes here.")}
+    {slot("Photo slot", "Ammar Rakha", "", "ammar-portrait")}
     <div>
       <h2 class="stack-title">How I roll.</h2>
       <div class="principles">
@@ -636,7 +638,7 @@ def projects():
       <div class="dossier-meta">{"".join(f"<span>{e(m)}</span>" for m in p['meta'])}</div>
       <div class="dossier-stack">{"".join(f"<span>{e(s)}</span>" for s in p['stack'])}</div>
     </div>
-    <div class="dossier-cover">{slot("Cover image slot", "Send a photo of " + p['name'] + " and it goes here.")}</div>
+    <div class="dossier-cover">{slot("Cover image slot", p['name'], "", COVERS.get(p['slug']))}</div>
   </header>
   <div class="dossier-body">
     <nav class="dossier-rail" aria-label="Dossier chapters">{rail}</nav>

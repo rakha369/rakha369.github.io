@@ -14,13 +14,13 @@ RAKTECH_LI = "https://www.linkedin.com/company/raktech1517/"
 RESUME = "/assets/Ammar_Rakha_CV.pdf"
 BOOKING = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Z07f9KlRQvCGbkPbzP6X5hbBIoga4ektjltDZhV3RY22hpIMsdf7-obQiCbmGB7JIDT0TymBt"  # Google Calendar booking page: Coffee with Ammar
 
-NAV = [("about", "About"), ("experience", "Experience"), ("projects", "Projects"),
-       ("awards", "Awards"), ("education", "Education"), ("contact", "Contact")]
+NAV = [("about", "About"), ("education", "Education"), ("experience", "Experience"),
+       ("awards", "Awards"), ("contact", "Contact")]
 
 # ---------------------------------------------------------------- layout
 def page(slug, title, body, desc="Ammar Rakha — engineer, researcher and product builder.", extra_head=""):
     links = "".join(
-        f'<a href="/{s}/"{" aria-current=page" if slug.split("/")[0] == s else ""}>{n}</a>' for s, n in NAV)
+        f'<a href="/{s}/"{" aria-current=page" if slug.split("/")[0] == s or (s == "experience" and slug.startswith("projects")) else ""}>{n}</a>' for s, n in NAV)
     foot = "".join(f'<a href="/{s}/">{n}</a>' for s, n in NAV)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -506,10 +506,9 @@ def home():
 </section>"""
     tabs = [
         ("about", "About", "Who I am, how I roll, and the stack I reach for."),
-        ("experience", "Experience", "RakTech Sports, NaFees AI, judging, incubation, teaching and six internships."),
-        ("projects", "Projects", "Seven project dossiers, from cattle collars to FPGAs."),
-        ("awards", "Awards", "The trophy shelf, sorted by first, second and everything else."),
         ("education", "Education", "Two Mansoura degrees, one thesis on LLMs and PCBs, and my research interests."),
+        ("experience", "Experience", "RakTech Sports, NaFees AI, seven project dossiers, judging, incubation, teaching and six internships."),
+        ("awards", "Awards", "The trophy shelf, sorted by first, second and everything else."),
         ("contact", "Contact", "Email, phone and LinkedIn. Dubai-based, valid UAE visa."),
     ]
     tabcards = "".join(f'<a class="card tab-card" href="/{s}/"><h3>{n}</h3><p>{d}</p><span class="cta">Open {n.lower()} →</span></a>' for s, n, d in tabs)
@@ -578,6 +577,10 @@ def experience():
     body = head("Experience", "What I bring when the chips are down.",
                 "Founding RakTech Sports, building NaFees AI, judging, incubation and teaching, plus six internships that made 2023 very busy.") + work_quote("en") + f"""
 <section class="section" style="padding-top:2rem"><div class="timeline">{tl}</div></section>
+<section id="projects" class="section" style="padding-top:0">
+  <div class="section-heading"><h2>Side projects that snowballed into startups.</h2></div>
+  <div class="project-grid">{"".join(project_card(p) for p in PROJECTS)}</div>
+</section>
 <section class="section">
   <div class="feature-grid">
     <div class="feature-copy">
@@ -602,7 +605,7 @@ def projects():
     body = head("Projects", "Engineering and research that snowballed into startups.",
                 "Every card opens a full dossier: the brief, what was built, and the results.") + f"""
 <section class="section" style="padding-top:2rem"><div class="project-grid">{cards}</div></section>"""
-    write("projects", page("projects", "Projects | Ammar Rakha", body))
+    write("projects", '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Projects | Ammar Rakha</title><meta http-equiv="refresh" content="0; url=/experience/#projects"><link rel="canonical" href="/experience/#projects"></head><body><a href="/experience/#projects">Projects now live under Experience</a></body></html>')
     n = len(PROJECTS)
     for i, p in enumerate(PROJECTS):
         rail = "".join(f'<a href="#{cid}"><span>{k+1:02d}</span>{e(lab)}</a>' for k, (cid, lab, *_r) in enumerate(p["chapters"]))
@@ -613,7 +616,7 @@ def projects():
         pl = f'<a class="dossier-pager-link" href="/projects/{prev["slug"]}/"><span>← Previous</span><strong>{e(prev["name"])}</strong></a>' if prev else '<span class="empty"></span>'
         nl = f'<a class="dossier-pager-link next" href="/projects/{nxt["slug"]}/"><span>Next →</span><strong>{e(nxt["name"])}</strong></a>' if nxt else '<span class="empty"></span>'
         body = f"""<article class="dossier">
-  <p class="crumbs"><a href="/projects/">Projects</a> / {e(p['name'])}</p>
+  <p class="crumbs"><a href="/experience/#projects">Experience</a> / {e(p['name'])}</p>
   <header class="dossier-masthead">
     <div class="dossier-masthead-copy">
       <p class="dossier-index">File {i+1:02d} / {n:02d}</p>
@@ -628,7 +631,7 @@ def projects():
     <nav class="dossier-rail" aria-label="Dossier chapters">{rail}</nav>
     <div class="dossier-chapters">{ch}</div>
   </div>
-  <nav class="dossier-pager" aria-label="More projects">{pl}<a class="dossier-pager-home" href="/projects/">All projects</a>{nl}</nav>
+  <nav class="dossier-pager" aria-label="More projects">{pl}<a class="dossier-pager-home" href="/experience/#projects">All projects</a>{nl}</nav>
 </article>"""
         write(f"projects/{p['slug']}", page(f"projects/{p['slug']}", f"{p['name']} | Ammar Rakha", body, p["lede"]))
 

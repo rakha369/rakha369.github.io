@@ -1,13 +1,13 @@
 """Arabic (Emirati dialect) version of the site, built under /ar/. Run via: python3 build.py"""
 from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, gallery
 
-NAV = [("about", "نبذة عنّي"), ("experience", "خبراتي"), ("projects", "مشاريعي"),
-       ("awards", "جوايزي"), ("education", "دراستي"), ("contact", "تواصل")]
+NAV = [("about", "نبذة عنّي"), ("education", "دراستي"), ("experience", "خبراتي"),
+       ("awards", "جوايزي"), ("contact", "تواصل")]
 SUFFIX = " | عمّار بن ياسر"
 FONTS = '<link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>'
 
 def page(slug, title, body, desc="عمّار بن ياسر: مهندس وباحث ويسوّي منتجات."):
-    links = "".join(f'<a href="/ar/{s}/"{" aria-current=page" if slug.split("/")[0] == s else ""}>{n}</a>' for s, n in NAV)
+    links = "".join(f'<a href="/ar/{s}/"{" aria-current=page" if slug.split("/")[0] == s or (s == "experience" and slug.startswith("projects")) else ""}>{n}</a>' for s, n in NAV)
     foot = "".join(f'<a href="/ar/{s}/">{n}</a>' for s, n in NAV)
     en = "/" if slug in ("", "404") else f"/{slug}/"
     return f"""<!DOCTYPE html>
@@ -305,10 +305,9 @@ def home_sections():
 def home():
     tabs = [
         ("about", "نبذة عنّي", "منو أنا، وكيف أشتغل، والأدوات اللي أعتمد عليها."),
-        ("experience", "خبراتي", "تحكيم، واحتضان، وتطوير أعمال، وتدريس، وست تدريبات."),
-        ("projects", "مشاريعي", "سبع ملفات مشاريع، من طوق الأبقار لين الـFPGA."),
-        ("awards", "جوايزي", "رفّ الكؤوس، مرتّب: أول، وثاني، والباقي."),
         ("education", "دراستي", "شهادتين من جامعة المنصورة، ورسالة عن الـLLMs والـPCB، واهتماماتي البحثية."),
+        ("experience", "خبراتي", "RakTech Sports وNaFees AI، وسبع ملفات مشاريع، وتحكيم، واحتضان، وتدريس، وست تدريبات."),
+        ("awards", "جوايزي", "رفّ الكؤوس، مرتّب: أول، وثاني، والباقي."),
         ("contact", "تواصل", "إيميل، وتيليفون، ولينكدإن. ساكن في دبي وعندي فيزا إماراتية سارية."),
     ]
     tabcards = "".join(f'<a class="card tab-card" href="/ar/{s}/"><h3>{n}</h3><p>{d}</p><span class="cta">افتح {n} ←</span></a>' for s, n, d in tabs)
@@ -378,6 +377,10 @@ def experience():
     body = head("خبراتي", "شو أسوّي يوم حد معتمد عليّ.",
                 "تحكيم، واحتضان مشاريع، وتطوير أعمال، وتدريس، وفوقهم ست تدريبات خلّت 2023 سنة زحمة وايد.") + work_quote("ar") + f"""
 <section class="section" style="padding-top:2rem"><div class="timeline">{tl}</div></section>
+<section id="projects" class="section" style="padding-top:0">
+  <div class="section-heading"><h2>مشاريعي الخاصة، وأبحاثي، والشركات الناشئة اللي طلعت منها.</h2></div>
+  <div class="project-grid">{"".join(project_card(p) for p in PROJECTS)}</div>
+</section>
 <section class="section">
   <div class="feature-grid">
     <div class="feature-copy">
@@ -399,7 +402,7 @@ def projects():
     body = head("مشاريعي", "هندسة، وبحث، والشركات الناشئة اللي طلعت منهم.",
                 "كل كرت يفتح ملف كامل: الفكرة، وشو انبنى، والنتايج.") + f"""
 <section class="section" style="padding-top:2rem"><div class="project-grid">{cards}</div></section>"""
-    w("projects", "مشاريعي" + SUFFIX, body)
+    write("ar/projects", '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>مشاريعي | عمّار بن ياسر</title><meta http-equiv="refresh" content="0; url=/ar/experience/#projects"></head><body><a href="/ar/experience/#projects">المشاريع صارت تحت خبراتي</a></body></html>')
     n = len(PROJECTS)
     for i, p in enumerate(PROJECTS):
         rail = "".join(f'<a href="#{cid}"><span>{k+1:02d}</span>{e(lab)}</a>' for k, (cid, lab, *_r) in enumerate(p["chapters"]))
@@ -410,7 +413,7 @@ def projects():
         pl = f'<a class="dossier-pager-link" href="/ar/projects/{prev["slug"]}/"><span>→ السابق</span><strong>{e(prev["name"])}</strong></a>' if prev else '<span class="empty"></span>'
         nl = f'<a class="dossier-pager-link next" href="/ar/projects/{nxt["slug"]}/"><span>التالي ←</span><strong>{e(nxt["name"])}</strong></a>' if nxt else '<span class="empty"></span>'
         body = f"""<article class="dossier">
-  <p class="crumbs"><a href="/ar/projects/">مشاريعي</a> / {e(p['name'])}</p>
+  <p class="crumbs"><a href="/ar/experience/#projects">خبراتي</a> / {e(p['name'])}</p>
   <header class="dossier-masthead">
     <div class="dossier-masthead-copy">
       <p class="dossier-index">ملف {i+1:02d} / {n:02d}</p>
@@ -425,7 +428,7 @@ def projects():
     <nav class="dossier-rail" aria-label="فصول الملف">{rail}</nav>
     <div class="dossier-chapters">{ch}</div>
   </div>
-  <nav class="dossier-pager" aria-label="مشاريع ثانية">{pl}<a class="dossier-pager-home" href="/ar/projects/">كل المشاريع</a>{nl}</nav>
+  <nav class="dossier-pager" aria-label="مشاريع ثانية">{pl}<a class="dossier-pager-home" href="/ar/experience/#projects">كل المشاريع</a>{nl}</nav>
 </article>"""
         w(f"projects/{p['slug']}", p["name"] + SUFFIX, body, p["lede"])
 

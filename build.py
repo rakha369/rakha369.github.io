@@ -436,6 +436,28 @@ def gallery(lang):
   <div class="gallery">{items}</div>
 </section>"""
 
+
+MODES = [
+    ("mode-entrepreneur", "Entrepreneur", "ريادي أعمال",
+     "Founder & Managing Partner of RakTech Sports, 1st place at the Ministry of Youth and Sports Incubator among 90+ startups",
+     "مؤسس وManaging Partner في RakTech Sports، والمركز الأول في حاضنة وزارة الشباب والرياضة من بين 90+ شركة ناشئة"),
+    ("mode-product", "Product Manager", "مدير منتج",
+     "Product Owner II at NaFees AI: grew from Business Developer to Product Owner to Product Owner II, 2022 – 2026",
+     "Product Owner II في NaFees AI: كبرت من Business Developer لـ Product Owner لين Product Owner II، من 2022 لين 2026"),
+    ("mode-ta", "TA", "مساعد تدريس",
+     "Tutoring university students in calculus and pure mathematics, plus Scratch, Arduino and Python training for 100+ students with Intel ISEF",
+     "أدرّس طلاب الجامعة التفاضل والتكامل والرياضيات البحتة، وفوقها تدريب Scratch وArduino وPython لـ 100+ طالب ويّا Intel ISEF"),
+]
+
+def modes_section(lang):
+    h = "Ammar’s Modes." if lang == "en" else "مودات عمّار."
+    cards = "".join(f'''<article class="mode-card"><div class="mode-copy"><h3>{e(en if lang == "en" else ar)}</h3><p>{e(den if lang == "en" else dar)}</p></div><div class="mode-photo"><img src="{img_v(img)}" alt="{e(en)}" loading="lazy"></div></article>'''
+                    for img, en, ar, den, dar in MODES)
+    return f"""<section id="modes" class="section">
+  <div class="section-heading"><h2>{h}</h2></div>
+  <div class="modes-grid">{cards}</div>
+</section>"""
+
 # ---------------------------------------------------------------- EN home: long-scroll sections (YG order)
 HOME_STACK = ["Python", "HTML", "CSS", "SQL", "MySQL", "PostgreSQL", "GCP", "Jupyter Notebook", "ETL"]
 
@@ -455,6 +477,7 @@ def home_sections():
     <p>By night I tutor university students one-on-one in calculus and pure mathematics. The vibe’s simple: dead serious about the craft, not buying the hype that software is anything fancier than a well-named variable and a green build.</p>
   </div>
 </section>
+{modes_section("en")}
 
 <section id="work" class="section">
   <div class="section-heading"><h2>Work Journey.</h2><p class="sub arena-sub">Crafts gained from the arenas.</p></div>

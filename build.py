@@ -404,6 +404,17 @@ RESEARCH = [
 ]
 
 
+GALLERY = [('gallery-01', 'Eduvation Catalyst 2024, 1st place', 'Eduvation Catalyst 2024، المركز الأول'), ('gallery-02', '1st place at the 14th UGRF with Momentum Team', 'المركز الأول في UGRF الـ14 ويّا فريق Momentum'), ('gallery-03', 'Startup Power Competition win with Actvex', 'الفوز في Startup Power ويّا Actvex'), ('gallery-04', 'EdTech Startup of the Year, GESR & ExxonMobil', 'أفضل شركة ناشئة في التعليم، GESR وExxonMobil'), ('gallery-05', 'Mastercard Foundation EdTech Fellowship Demo Day', 'Demo Day زمالة Mastercard Foundation للتعليم'), ('gallery-06', 'Winner of the Edafa VC Competition', 'الفوز في مسابقة Edafa VC'), ('gallery-07', 'Exhibiting at Techne Summit Alexandria', 'عارض في Techne Summit الإسكندرية'), ('gallery-08', 'Ministry of Youth & Sports incubation', 'احتضان وزارة الشباب والرياضة'), ('gallery-09', 'Honoured by the Faculty of Engineering’s dean', 'تكريم من عميد كلية الهندسة'), ('gallery-10', 'FEPS Business Incubator', 'حاضنة أعمال FEPS'), ('gallery-11', 'Gen AI Hackathon', 'هاكاثون Gen AI'), ('gallery-12', 'ITI Smart Village', 'ITI Smart Village'), ('gallery-13', 'WE Schools judging ceremony', 'حفل التحكيم في مدارس WE'), ('gallery-14', 'Intel ISEF board meeting', 'اجتماع مجلس Intel ISEF'), ('gallery-15', 'Hult Prize Egypt Summit', 'قمة مصر في Hult Prize'), ('gallery-16', 'Hult Prize at Mansoura University', 'Hult Prize في جامعة المنصورة'), ('gallery-17', 'Honoured by the dean and Huawei', 'تكريم من العميد وHuawei'), ('gallery-18', 'DIVA team, AmCham Egypt', 'فريق DIVA، AmCham مصر'), ('gallery-19', 'AI internship, Instant Software Solutions', 'تدريب الذكاء الاصطناعي، Instant Software Solutions'), ('gallery-20', 'Presenting at Orange Digital Center', 'عرض في مركز Orange الرقمي'), ('gallery-21', 'Orange Digital Center final day', 'اليوم الأخير في مركز Orange الرقمي'), ('gallery-22', 'BanGaea team, crop recommendation system', 'فريق BanGaea، نظام ترشيح المحاصيل'), ('gallery-23', 'Podcast: graduation projects to startups', 'بودكاست: من مشروع التخرّج لشركة ناشئة'), ('gallery-24', 'NaFees AI UI & UX team', 'فريق UI & UX في NaFees AI')]
+
+def gallery(lang):
+    h = {"en": ("Moments from the arenas.", "Straight from my LinkedIn: the stages, the teams and the trophies along the way."),
+         "ar": ("لقطات من الميادين.", "من لينكدإن على طول: المنصّات، والفرق، والجوايز اللي في الطريق.")}[lang]
+    items = "".join(f'<figure class="g-item"><img src="/assets/photos/{n}.jpg" alt="{e(en if lang == "en" else ar)}" loading="lazy"><figcaption>{e(en if lang == "en" else ar)}</figcaption></figure>' for n, en, ar in GALLERY)
+    return f"""<section id="moments" class="section gallery-sec">
+  <div class="section-heading"><h2>{e(h[0])}</h2><p class="sub">{e(h[1])}</p></div>
+  <div class="gallery">{items}</div>
+</section>"""
+
 # ---------------------------------------------------------------- EN home: long-scroll sections (YG order)
 HOME_STACK = ["Python", "HTML", "CSS", "SQL", "MySQL", "PostgreSQL", "GCP", "Jupyter Notebook", "ETL"]
 
@@ -479,10 +490,12 @@ def home_sections():
   <div class="section-heading"><h2>Off the clock: videos, teaching and hoops.</h2></div>
   <div class="life-grid">
     <article class="card life-card"><span class="label-sm">Making videos</span><h3>Behind the camera, too.</h3>{slot("Photo slot", "Guest on the MEGast podcast", "", "ammar-megast-podcast")}</article>
-    <article class="card life-card"><span class="label-sm">Teaching</span><h3>100+ students and counting.</h3><p>Scratch, App Inventor, Arduino, Python and data analysis.</p>{slot("Photo slot", "A teaching session")}</article>
+    <article class="card life-card"><span class="label-sm">Teaching</span><h3>100+ students and counting.</h3><p>Scratch, App Inventor, Arduino, Python and data analysis.</p>{slot("Photo slot", "Presenting at Orange Digital Center", "", "gallery-20")}</article>
     <article class="card life-card"><span class="label-sm">Basketball</span><h3>Three faculty titles in the bag.</h3><p>With Mansoura University’s faculty team.</p>{slot("Photo slot", "On the court")}</article>
   </div>
 </section>
+
+{gallery("en")}
 
 <section class="wrap">
   <div class="card character-section">

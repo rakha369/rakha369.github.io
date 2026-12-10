@@ -683,3 +683,12 @@ html[dir=rtl] .media-slot.has-photo figcaption{left:auto;right:.5rem}
 .media-slot.has-photo img[src*="we-judging"]{object-position:50% 82%}.media-slot.has-photo img[src*="orange-corners"]{object-position:50% 20%}
 .dossier-cover .media-slot.has-photo{position:absolute;inset:0}.dossier-cover .has-photo img{aspect-ratio:auto;height:100%}.character-section .has-photo img{aspect-ratio:auto;height:100%;min-height:360px;object-position:50% 25%}.life-card .has-photo img{aspect-ratio:4/3}
 .character-section .media-slot.has-photo{max-height:480px;align-self:start}.character-section .has-photo img{min-height:0;height:480px}
+
+/* Moments from the arenas: LinkedIn photo wall */
+.gallery{columns:4 220px;column-gap:1.1rem}
+.g-item{break-inside:avoid;margin:0 0 1.1rem;background:var(--paper-strong);border:3px solid var(--line);box-shadow:6px 6px 0 var(--line);padding:6px 6px 0;transition:transform .25s var(--ease-out),box-shadow .2s}
+.g-item:nth-child(4n+1){transform:rotate(-1.2deg)}.g-item:nth-child(4n+2){transform:rotate(1deg)}.g-item:nth-child(4n+3){transform:rotate(-.5deg)}.g-item:nth-child(4n){transform:rotate(1.4deg)}
+.g-item:hover{transform:rotate(0) translateY(-4px);box-shadow:9px 9px 0 var(--line)}
+.g-item img{display:block;width:100%;height:auto}
+.g-item figcaption{font-weight:700;font-size:.82rem;line-height:1.35;padding:.5rem .2rem .6rem;color:var(--ink)}
+html[dir=rtl] .g-item figcaption{font-family:"IBM Plex Sans Arabic",sans-serif}

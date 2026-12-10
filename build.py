@@ -239,6 +239,13 @@ def coffee_section(lang, page_title=True):
 
 # ---------------------------------------------------------------- content
 JOBS = [
+    dict(w="Nov 2024 – Present", t="Founder & Managing Partner", o="RakTech Sports · Nasr City, Cairo · Full-time",
+         b=["Running the day-to-day as an entrepreneur: the finances, the marketing, keeping the operation organised, and drawing up contracts with players’ agents."],
+         ph="RakTech Sports", img="ammar-raktech"),
+    dict(w="Mar 2022 – Oct 2026", t="Product Owner II", o="NaFees AI · Hybrid",
+         b=["Grew with NaFees AI from Business Developer (Mar 2022 – Feb 2024) to Product Owner (Feb 2024 – Jan 2025) and Product Owner II (Jan 2025 – Oct 2026).",
+            "Along the way: 1st place at Eduvation Catalyst, honoured by the Faculty of Engineering’s dean, the FEPS Business Incubator, winner of the Edafa VC Competition, the EdVentures Incubation Program 2024, EdTech Startup of the Year (GESR & ExxonMobil), a Gen AI hackathon and ITI Smart Village."],
+         ph="Eduvation Catalyst, 1st place", img="ammar-nafees-eduvation"),
     dict(w="Jun 2026", t="Technical & Business Projects Judge", o="WE Applied Technology Schools · Tanta, Egypt",
          b=["Evaluated 100 Grade 10 and 11 projects across software development, networking and IoT, scoring technical implementation, functionality, innovation and scalability.",
             "Assessed business feasibility and Business Model Canvases alongside engineering quality, then gave student teams actionable technical and commercial feedback."],
@@ -256,6 +263,10 @@ JOBS = [
             "Delivered hands-on Scratch, App Inventor, Arduino, Python and data-analysis training to 100+ students.",
             "Taught foundational statistics, data cleaning and data visualization so students could interpret and communicate results."],
          ph="STEM Dakahlia Fair", img="ammar-isef-stem-fair"),
+    dict(w="Nov 2022 – May 2023", t="Director of Business Development", o="Hult Prize Foundation · Contract · Hybrid",
+         b=["One of the Top 5 finalists globally in the on-campus manager competition at the Hult Prize.",
+            "Led the committee and built the first Innovation & Incubation Day, bringing together seven of Egypt’s best-known incubators, and helped prepare the Egypt Summit for Community Investment Projects with the Innovators Support Fund."],
+         ph="Hult Prize Hall of Fame", img="ammar-hult-hall-of-fame"),
 ]
 
 TRAIN = [
@@ -497,7 +508,7 @@ def home():
 </section>"""
     tabs = [
         ("about", "About", "Who I am, how I roll, and the stack I reach for."),
-        ("experience", "Experience", "Judging, incubation, business development, teaching and six internships."),
+        ("experience", "Experience", "RakTech Sports, NaFees AI, judging, incubation, teaching and six internships."),
         ("projects", "Projects", "Seven project dossiers, from cattle collars to FPGAs."),
         ("awards", "Awards", "The trophy shelf, sorted by first, second and everything else."),
         ("education", "Education", "Two Mansoura degrees, one thesis on LLMs and PCBs, and my research interests."),
@@ -567,7 +578,7 @@ def experience():
 </article>""" for j in JOBS)
     tr = "".join(f'<div class="card train-card"><span class="when">{e(w)}</span><h3>{e(t)}</h3><span class="label-sm">{e(o)}</span><p>{e(d)}</p></div>' for w, t, o, d in TRAIN)
     body = head("Experience", "What I bring when the chips are down.",
-                "Judging, incubation, business development and teaching, plus six internships that made 2023 very busy.") + work_quote("en") + f"""
+                "Founding RakTech Sports, building NaFees AI, judging, incubation and teaching, plus six internships that made 2023 very busy.") + work_quote("en") + f"""
 <section class="section" style="padding-top:2rem"><div class="timeline">{tl}</div></section>
 <section class="section">
   <div class="feature-grid">

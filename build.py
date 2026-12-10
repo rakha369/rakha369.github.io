@@ -388,6 +388,103 @@ RESEARCH = [
 ]
 
 
+# appended to build.py: the "Game day" sports section (EN + AR)
+GAMEDAY = {
+ "en": dict(kicker="Game day · RakTech Sports", h2="Where the code meets the pitch.",
+   lede="RakTech Sports is my sports-tech startup. We turn match footage into decisions: tagged video, performance reports and scouting for football and basketball teams.",
+   fb="Football", bb="Basketball", group="Choose a sport",
+   tags=[("Pass network", "fb"), ("Final-third entry", "fb"), ("Pressing trigger", "fb"), ("Pick and roll", "bb"), ("Help defence", "bb"), ("Corner three", "bb")],
+   svc=[("Match analysis", "Every match broken down, tagged and clipped for the coaching staff."),
+        ("Opponent scouting", "What the next team does, before kick-off."),
+        ("Player highlights", "Branded highlight reels cut from match footage."),
+        ("Camp evaluations", "Pre-season training camps scored and reported.")],
+   badge="1st place", badge_sub="Ministry of Youth and Sports Incubator, among 90+ startups",
+   cta="Open the RakTech dossier →", href="/projects/raktech-sports/", board="Animated tactics board showing a passing move"),
+ "ar": dict(kicker="يوم المباراة · RakTech Sports", h2="هني يلتقي الكود بالملعب.",
+   lede="RakTech Sports شركتي الناشئة في التقنية الرياضية. ناخذ فيديو المباراة ونطلع منه قرارات: لقطات مقطّعة ومصنّفة، وتقارير أداء، وسكاوتنج لفرق كرة القدم وكرة السلة.",
+   fb="كرة قدم", bb="كرة سلة", group="اختار الرياضة",
+   tags=[("شبكة التمريرات", "fb"), ("دخول الثلث الأخير", "fb"), ("لحظة الضغط", "fb"), ("بيك آند رول", "bb"), ("دفاع المساندة", "bb"), ("ثلاثية الزاوية", "bb")],
+   svc=[("تحليل المباريات", "كل مباراة نفصّصها ونصنّفها ونقطّعها حق الجهاز الفني."),
+        ("سكاوتنج الخصم", "شو بيسوي الفريق الياي، قبل صافرة البداية."),
+        ("فيديوهات اللاعبين", "هايلايتس بهوية واضحة من لقطات المباريات."),
+        ("تقييم المعسكرات", "معسكرات الإعداد نقيّمها ونرفع فيها تقرير.")],
+   badge="المركز الأول", badge_sub="حاضنة وزارة الشباب والرياضة، من بين أكثر من 90 شركة ناشئة",
+   cta="افتح ملف RakTech ←", href="/ar/projects/raktech-sports/", board="لوحة تكتيك متحركة تبيّن هجمة بالتمريرات"),
+}
+
+def _dots(pts, cls):
+    return "".join(f'<circle class="{cls}" cx="{x}" cy="{y}" r="13" style="animation-delay:-{i*0.37:.2f}s"/>' for i, (x, y) in enumerate(pts))
+
+def _pitch():
+    stripes = "".join(f'<rect x="{i*100}" y="0" width="50" height="600" fill="#0b2d78" opacity=".55"/>' for i in range(10))
+    us = [(70, 300), (230, 210), (230, 390), (320, 90), (320, 510), (450, 240), (450, 370), (610, 300), (660, 100), (660, 500), (820, 285)]
+    them = [(930, 300), (790, 220), (790, 380), (720, 140), (720, 460), (690, 300), (560, 200), (560, 400), (520, 300), (380, 160), (380, 440)]
+    play = "M230 390 L450 370 L610 300 L660 100 L835 270 L985 300"
+    return f"""<g class="gd-board gd-fb">
+<rect width="1000" height="600" fill="#08245f"/>{stripes}
+<g fill="none" stroke="#e8f1ff" stroke-opacity=".55" stroke-width="3">
+<rect x="18" y="18" width="964" height="564"/><path d="M500 18V582"/><circle cx="500" cy="300" r="78"/>
+<rect x="18" y="160" width="140" height="280"/><rect x="18" y="235" width="50" height="130"/>
+<rect x="842" y="160" width="140" height="280"/><rect x="932" y="235" width="50" height="130"/>
+<path d="M158 245A70 70 0 0 1 158 355M842 245A70 70 0 0 0 842 355"/></g>
+<circle cx="500" cy="300" r="5" fill="#e8f1ff" fill-opacity=".6"/>
+<ellipse class="gd-heat" cx="700" cy="230" rx="170" ry="120" fill="url(#gdHeat)"/>
+<path class="gd-press" d="M560 200 L610 300 L560 400" fill="none" stroke="#ff6b4a" stroke-width="2.5" stroke-dasharray="6 8"/>
+<path class="gd-lane" d="{play}" fill="none" stroke="#c8ff3c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
+<g>{_dots(them, "gd-them")}</g><g>{_dots(us, "gd-us")}</g>
+<circle r="8" fill="#fff" stroke="#0a1633" stroke-width="3"><animateMotion dur="7s" repeatCount="indefinite" path="{play}" keyPoints="0;.2;.38;.58;.82;1;1" keyTimes="0;.16;.32;.5;.72;.86;1" calcMode="linear"/></circle>
+</g>"""
+
+def _court():
+    us = [(500, 130), (230, 240), (770, 240), (670, 430)]
+    them = [(500, 190), (290, 290), (720, 290), (380, 470), (620, 480)]
+    play = "M500 130 L560 200 L330 430 L120 520"
+    us = us + [(330, 430)]
+    return f"""<g class="gd-board gd-bb">
+<rect width="1000" height="600" fill="#0b2a6e"/>
+<g fill="none" stroke="#e8f1ff" stroke-opacity=".55" stroke-width="3">
+<rect x="18" y="18" width="964" height="564"/><rect x="380" y="380" width="240" height="202"/>
+<circle cx="500" cy="380" r="72"/><path d="M90 582V470A410 410 0 0 1 910 470V582"/><circle cx="500" cy="18" r="72"/></g>
+<circle cx="500" cy="545" r="13" fill="none" stroke="#ffcf5a" stroke-width="4"/><path d="M460 566H540" stroke="#e8f1ff" stroke-width="4"/>
+<ellipse class="gd-heat" cx="140" cy="520" rx="140" ry="90" fill="url(#gdHeat)"/>
+<path class="gd-press" d="M380 470 L230 520" fill="none" stroke="#ff6b4a" stroke-width="2.5" stroke-dasharray="6 8"/>
+<path d="M560 200 L540 165" stroke="#c8ff3c" stroke-width="5" stroke-linecap="round"/>
+<path class="gd-lane" d="{play}" fill="none" stroke="#c8ff3c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
+<g>{_dots(them, "gd-them")}</g><g>{_dots([(120, 520)] + us, "gd-us")}</g>
+<circle r="9" fill="#ff8a3d" stroke="#0a1633" stroke-width="3"><animateMotion dur="6s" repeatCount="indefinite" path="{play}" keyPoints="0;.3;.62;1;1" keyTimes="0;.25;.5;.78;1" calcMode="linear"/></circle>
+</g>"""
+
+def game_day(lang):
+    t = GAMEDAY[lang]
+    tags = "".join(f'<span class="gd-tag gd-tag-{s}">{e(n)}</span>' for n, s in t["tags"])
+    svc = "".join(f'<article class="gd-svc"><span class="gd-num">{i+1:02d}</span><h3>{e(h)}</h3><p>{e(p)}</p></article>' for i, (h, p) in enumerate(t["svc"]))
+    return f"""<section id="sports" class="gameday" data-sport="fb">
+<div class="gd-inner">
+ <div class="gd-head">
+  <div>
+   <p class="gd-kicker"><span class="gd-live"></span>{e(t['kicker'])}</p>
+   <h2>{e(t['h2'])}</h2>
+   <p class="gd-lede">{e(t['lede'])}</p>
+  </div>
+  <div class="gd-switch" role="group" aria-label="{e(t['group'])}">
+   <button type="button" data-sport="fb" aria-pressed="true">{e(t['fb'])}</button><button type="button" data-sport="bb" aria-pressed="false">{e(t['bb'])}</button>
+  </div>
+ </div>
+ <figure class="gd-frame">
+  <svg viewBox="0 0 1000 600" role="img" aria-label="{e(t['board'])}">
+   <defs><radialGradient id="gdHeat"><stop offset="0" stop-color="#c8ff3c" stop-opacity=".42"/><stop offset=".55" stop-color="#01d6fd" stop-opacity=".16"/><stop offset="1" stop-color="#01d6fd" stop-opacity="0"/></radialGradient></defs>
+   {_pitch()}{_court()}
+  </svg>
+  <figcaption class="gd-tags">{tags}</figcaption>
+ </figure>
+ <div class="gd-foot">
+  <div class="gd-svcs">{svc}</div>
+  <div class="gd-trophy"><strong>{e(t['badge'])}</strong><span>{e(t['badge_sub'])}</span><a class="gd-cta" href="{t['href']}">{e(t['cta'])}</a></div>
+ </div>
+</div>
+</section>"""
+
+
 # ---------------------------------------------------------------- EN home: long-scroll sections (YG order)
 HOME_STACK = ["Python", "HTML", "CSS", "SQL", "MySQL", "PostgreSQL", "GCP", "Jupyter Notebook", "ETL"]
 
@@ -440,6 +537,8 @@ def home_sections():
   <div class="section-heading"><h2>Side projects that snowballed into startups.</h2></div>
   <div class="project-grid">{cards}</div>
 </section>
+
+{game_day("en")}
 
 <section id="stack" class="wrap">
   <div class="card stack-section">

@@ -1,5 +1,5 @@
 """Arabic (Emirati dialect) version of the site, built under /ar/. Run via: python3 build.py"""
-from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RESUME, site_footer, coffee_section
+from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RESUME, site_footer, coffee_section, game_day
 
 NAV = [("about", "نبذة عنّي"), ("experience", "خبراتي"), ("projects", "مشاريعي"),
        ("awards", "جوايزي"), ("education", "دراستي"), ("contact", "تواصل")]
@@ -261,6 +261,8 @@ def home_sections():
   <div class="section-heading"><h2>مشاريعي الخاصة، وأبحاثي، والشركات الناشئة اللي طلعت منها.</h2></div>
   <div class="project-grid">{cards}</div>
 </section>
+
+{game_day("ar")}
 
 <section id="stack" class="wrap">
   <div class="card stack-section">

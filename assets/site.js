@@ -275,3 +275,12 @@
     });
   }
 })();
+
+// Game day: switch the tactics board between football and basketball
+document.querySelectorAll('.gameday').forEach(sec => {
+  const btns = sec.querySelectorAll('.gd-switch button');
+  btns.forEach(b => b.addEventListener('click', () => {
+    sec.dataset.sport = b.dataset.sport;
+    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+});

@@ -781,3 +781,18 @@ html[dir=rtl] .mode-card h3{letter-spacing:0}
 .edu-verse-wrap{padding:2.2rem 0 1.4rem;text-align:center}
 .edu-verse{font-family:Amiri,"Noto Naskh Arabic","Traditional Arabic",serif;font-weight:700;font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.9;color:var(--ink);margin:0 auto}
 .edu-verse-wrap{padding:2rem 0 2.2rem!important;margin:0!important;min-height:0!important}
+
+/* religious verse frame */
+.ev-frame{position:relative;max-width:62rem;margin:0 auto;padding:2.2rem 2.5rem 1.8rem;text-align:center;background:
+ radial-gradient(circle at 50% 0,rgba(242,181,68,.18),transparent 60%),#fffaf0;border:3px double #b8862b;outline:1px solid #b8862b;outline-offset:6px;box-shadow:0 0 0 12px #fffaf0,0 0 0 13px rgba(184,134,43,.5),8px 8px 0 13px var(--line)}
+.ev-frame::before,.ev-frame::after{content:"";position:absolute;left:50%;width:8rem;height:2px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#b8862b,transparent)}
+.ev-frame::before{top:3.6rem}.ev-frame::after{bottom:4.4rem}
+.ev-c{position:absolute;width:2rem;height:2rem;color:#b8862b}.ev-c svg{width:100%;height:100%}
+.ev-c.tl{top:.5rem;left:.5rem}.ev-c.tr{top:.5rem;right:.5rem}.ev-c.bl{bottom:.5rem;left:.5rem}.ev-c.br{bottom:.5rem;right:.5rem}
+.ev-intro{font-family:Amiri,serif;font-size:1.15rem;color:#8a6420;margin:0 0 1.4rem}
+.edu-verse{margin:0 auto;color:#10213b}
+.ev-sadaq{font-family:Amiri,serif;font-weight:700;font-size:1.3rem;color:#8a6420;margin:1.6rem 0 .3rem}
+.ev-ref{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:.85rem;font-weight:600;color:#6b5a3a;margin:0;letter-spacing:0}
+@media(max-width:700px){.ev-frame{padding:2rem 1.2rem 1.6rem}.ev-c{width:1.4rem;height:1.4rem}}
+.edu-verse-wrap{margin:0 auto!important}
+.ev-frame::after{display:none}

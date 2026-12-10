@@ -730,8 +730,14 @@ def awards():
     write("awards", page("awards", "Awards | Ammar Rakha", body))
 
 
-EDU_VERSE = '''<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">
-<section class="wrap edu-verse-wrap"><p class="edu-verse" lang="ar" dir="rtl">﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنْكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾</p></section>
+EDU_VERSE = '''<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<section class="wrap edu-verse-wrap"><div class="ev-frame" lang="ar" dir="rtl">
+  <span class="ev-c tl"><svg class="ev-star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l5 8 9-2-2 9 8 5-8 5 2 9-9-2-5 8-5-8-9 2 2-9-8-5 8-5-2-9 9 2z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="4" fill="currentColor"/></svg></span><span class="ev-c tr"><svg class="ev-star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l5 8 9-2-2 9 8 5-8 5 2 9-9-2-5 8-5-8-9 2 2-9-8-5 8-5-2-9 9 2z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="4" fill="currentColor"/></svg></span><span class="ev-c bl"><svg class="ev-star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l5 8 9-2-2 9 8 5-8 5 2 9-9-2-5 8-5-8-9 2 2-9-8-5 8-5-2-9 9 2z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="4" fill="currentColor"/></svg></span><span class="ev-c br"><svg class="ev-star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l5 8 9-2-2 9 8 5-8 5 2 9-9-2-5 8-5-8-9 2 2-9-8-5 8-5-2-9 9 2z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="4" fill="currentColor"/></svg></span>
+  <p class="ev-intro">قال الله تعالى</p>
+  <p class="edu-verse">﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنْكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾</p>
+  <p class="ev-sadaq">صَدَقَ اللَّهُ الْعَظِيم</p>
+  <p class="ev-ref">سورة المجادلة · الآية 11</p>
+</div></section>
 '''
 
 def education():

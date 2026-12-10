@@ -222,7 +222,7 @@ def home_sections():
     chips = "".join(f"<span>{e(x)}</span>" for x in HOME_STACK)
     return f"""
 <section id="about" class="section intro-section">
-  <div><h2>شغل بالنهار.</h2></div>
+  <div><h2>من 9 لـ 5 على الساعة.<br>وكذا أدفع الفواتير.</h2></div>
   <div class="intro-grid body-copy">
     <p>تخرّجت من كلية الهندسة في جامعة المنصورة، قسم هندسة الإلكترونيات والاتصالات، دفعة 2024، وبعدها دخلت برنامج الماجستير في هندسة الحاسبات والتحكم الآلي. بالنهار أنا Managing Partner في <a class="co-link" href="{RAKTECH_LI}" target="_blank" rel="noopener">RakTech Sports</a>، وريادي أعمال ماسك الشغل اليومي والتنظيم: الإدارة المالية، والتسويق، وتجهيز العقود ويّا وكلاء اللاعبين.</p>
     <p>وبالليل أدرّس طلاب الجامعة دروس خصوصية في التفاضل والتكامل والرياضيات البحتة. الفكرة بسيطة: جدّي في الشغل، ومب جدّي أبد في إني أسوّي البرمجة أفخم من متغيّر اسمه واضح وكود يشتغل.</p>
@@ -230,7 +230,7 @@ def home_sections():
 </section>
 
 <section id="work" class="section">
-  <div class="section-heading"><h2>شغلي اللي أعيش منه.</h2><p class="sub arena-sub">حِرَف تعلّمتها من الميادين.</p></div>
+  <div class="section-heading"><h2>رحلة شغلي.</h2><p class="sub arena-sub">حِرَف تعلّمتها من الميادين.</p></div>
   <div class="timeline">{tl}</div>
 </section>
 <section class="section" style="padding-top:0">

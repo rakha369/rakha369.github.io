@@ -16,7 +16,7 @@ def page(slug, title, body, desc="عمّار بن ياسر: مهندس وباح�
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#fff8e8">
+<meta name="theme-color" content="#f3f8ff">
 <meta name="description" content="{e(desc)}">
 <title>{e(title)}</title>
 <link rel="alternate" hreflang="en" href="{en}">

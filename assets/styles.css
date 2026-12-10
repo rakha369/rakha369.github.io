@@ -649,3 +649,14 @@ html[dir=rtl] .read-progress{transform-origin:100% 50%}
 .text-link:hover{background-image:linear-gradient(#f2b544,#f2b544)}
 ::selection{background:#f2b544;color:#10213b}
 .filters button[aria-pressed=true]{background:#0b3d6e;color:#fff}
+
+/* ---- Morph between sections (one theme) ---- */
+html.morph-on .shell{background:transparent}
+html.morph-on body{background:#f7f1e6}
+.morph-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#f7f1e6}
+.morph-bg .mb{position:absolute;width:46vmax;height:46vmax;filter:blur(60px);border-radius:42% 58% 63% 37%/41% 44% 56% 59%;animation:blobmorph 18s ease-in-out infinite alternate}
+.morph-bg .mb1{top:-12vmax;right:-10vmax}
+.morph-bg .mb2{bottom:-16vmax;left:-12vmax;animation-duration:23s;animation-direction:alternate-reverse}
+@keyframes blobmorph{0%{border-radius:42% 58% 63% 37%/41% 44% 56% 59%;transform:rotate(0)}50%{border-radius:63% 37% 38% 62%/55% 62% 38% 45%;transform:rotate(40deg) scale(1.08)}100%{border-radius:35% 65% 55% 45%/62% 38% 62% 38%;transform:rotate(-25deg) scale(.95)}}
+main > section{transform-origin:50% 0;will-change:transform}
+@media (prefers-reduced-motion:reduce){.morph-bg .mb{animation:none}}

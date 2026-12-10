@@ -276,3 +276,46 @@
   }
 })();
 
+
+// Morph between sections: the page colour and two soft shapes melt from one section's tint to the next,
+// while each section eases in (scale + blur) as it arrives.
+(() => {
+  if (!window.gsap || !window.ScrollTrigger) return;
+  const secs = [...document.querySelectorAll('main > section')];
+  if (secs.length < 2) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const tints = [
+    ['#f7f1e6', 'rgba(242,181,68,.30)', 'rgba(10,126,164,.14)'],   // sand + sun
+    ['#f3ebdc', 'rgba(242,181,68,.22)', 'rgba(181,84,43,.12)'],    // dune
+    ['#edf2ef', 'rgba(110,150,110,.20)', 'rgba(10,126,164,.14)'],  // palm
+    ['#eaf1f5', 'rgba(10,126,164,.20)', 'rgba(242,181,68,.18)'],   // Gulf sea
+    ['#f6e9dd', 'rgba(181,84,43,.16)', 'rgba(242,181,68,.24)'],    // sunset
+  ];
+  const root = document.documentElement;
+  root.classList.add('morph-on');
+  const bg = document.createElement('div');
+  bg.className = 'morph-bg';
+  bg.innerHTML = '<span class="mb mb1"></span><span class="mb mb2"></span>';
+  document.body.prepend(bg);
+  const [b1, b2] = bg.querySelectorAll('.mb');
+  const paint = i => {
+    const t = tints[i % tints.length];
+    gsap.to(bg, { backgroundColor: t[0], duration: 1.1, ease: 'power2.out', overwrite: 'auto' });
+    gsap.to(b1, { backgroundColor: t[1], xPercent: i % 2 ? -18 : 8, yPercent: (i % 3) * 12, duration: 1.6, ease: 'power3.out', overwrite: 'auto' });
+    gsap.to(b2, { backgroundColor: t[2], xPercent: i % 2 ? 10 : -14, yPercent: -(i % 3) * 10, duration: 1.6, ease: 'power3.out', overwrite: 'auto' });
+  };
+  gsap.set(bg, { backgroundColor: tints[0][0] });
+  paint(0);
+  secs.forEach((s, i) => ScrollTrigger.create({
+    trigger: s, start: 'top 55%', end: 'bottom 55%',
+    onToggle: self => { if (self.isActive) paint(i); }
+  }));
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    secs.slice(1).forEach(s => {
+      gsap.fromTo(s, { scale: 0.94, y: 70, opacity: 0.35, filter: 'blur(6px)', borderRadius: '48px' },
+        { scale: 1, y: 0, opacity: 1, filter: 'blur(0px)', borderRadius: '0px', ease: 'none',
+          scrollTrigger: { trigger: s, start: 'top 98%', end: 'top 55%', scrub: 0.6 },
+          onComplete: () => gsap.set(s, { clearProps: 'filter' }) });
+    });
+  });
+})();

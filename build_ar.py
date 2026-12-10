@@ -100,6 +100,23 @@ TRAIN = [
 ]
 
 PROJECTS = [
+    dict(slug="raktech-sports", name="RakTech Sports", mark="RT", kind="تحليل الأداء الرياضي",
+         lede="تحليل أداء وفيديو للأندية واللاعبين: تحليل المباريات، وتقارير الاستكشاف، وفيديوهات أبرز لقطات اللاعبين.",
+         meta=["SportsTech", "شركة ناشئة"],
+         stack=["الأداء الرياضي"],
+         chapters=[
+             ("results", "النتايج", "السجل.",
+              bullets(["<b>المركز الأول</b>، حاضنة وزارة الشباب والرياضة، من بين أكثر من 90 شركة ناشئة."])),
+         ]),
+    dict(slug="nafees-ai", name="NaFees AI", mark="NF", kind="ذكاء اصطناعي للتعليم",
+         lede="شركة ناشئة في التعليم، اسمها قبل كان Anatomy Lab، تدخّل الذكاء الاصطناعي التوليدي في طريقة تعلّم الطلاب.",
+         meta=["EdTech", "شركة ناشئة", "اسمها السابق Anatomy Lab"],
+         stack=["ذكاء اصطناعي توليدي", "تعليم"],
+         chapters=[
+             ("results", "النتايج", "السجل.",
+              bullets(["<b>المركز الثاني</b> في مسار الشركات الناشئة، هاكاثون EUI للذكاء الاصطناعي التوليدي في التعليم 2026: واحد من 32 فريق متأهل من بين 228 فريق و1,000 مسجّل.",
+                       "<b>أفضل شركة ناشئة في التعليم لسنة 2024</b>."])),
+         ]),
     dict(slug="dg-collar", name="DG Collar", mark="DG", kind="طوق ذكي للأبقار",
          lede="طوق ذكي يتابع صحة الأبقار ونشاطها عسب يكتشف الشبق ويحدد الوقت المناسب للتلقيح.",
          meta=["AgriTech", "قائد الفريق", "مشروع تخرج · 2024", "احتضان في Orange Corners"],
@@ -133,23 +150,6 @@ PROJECTS = [
               "<p>نسّقنا المتطلبات حق ملاءمة الموقع للطاقة الشمسية، والألواح، وسعة البطاريات، والتكلفة التقديرية للنظام.</p>"),
              ("results", "النتيجة", "كيف خلصت.",
               '<p class="dossier-pull">المركز الأول، NASA Space Apps 2021، المنصورة.</p>'),
-         ]),
-    dict(slug="nafees-ai", name="NaFees AI", mark="NF", kind="ذكاء اصطناعي للتعليم",
-         lede="شركة ناشئة في التعليم، اسمها قبل كان Anatomy Lab، تدخّل الذكاء الاصطناعي التوليدي في طريقة تعلّم الطلاب.",
-         meta=["EdTech", "شركة ناشئة", "اسمها السابق Anatomy Lab"],
-         stack=["ذكاء اصطناعي توليدي", "تعليم"],
-         chapters=[
-             ("results", "النتايج", "السجل.",
-              bullets(["<b>المركز الثاني</b> في مسار الشركات الناشئة، هاكاثون EUI للذكاء الاصطناعي التوليدي في التعليم 2026: واحد من 32 فريق متأهل من بين 228 فريق و1,000 مسجّل.",
-                       "<b>أفضل شركة ناشئة في التعليم لسنة 2024</b>."])),
-         ]),
-    dict(slug="raktech-sports", name="RakTech Sports", mark="RT", kind="تحليل الأداء الرياضي",
-         lede="تحليل أداء وفيديو للأندية واللاعبين: تحليل المباريات، وتقارير الاستكشاف، وفيديوهات أبرز لقطات اللاعبين.",
-         meta=["SportsTech", "شركة ناشئة"],
-         stack=["الأداء الرياضي"],
-         chapters=[
-             ("results", "النتايج", "السجل.",
-              bullets(["<b>المركز الأول</b>، حاضنة وزارة الشباب والرياضة، من بين أكثر من 90 شركة ناشئة."])),
          ]),
 ]
 
@@ -220,7 +220,7 @@ def home_sections():
 </section>
 
 <section id="projects" class="section">
-  <div class="section-heading"><h2>مشاريعي الخاصة، وأبحاثي، والشركات الناشئة اللي طلعت منها.</h2></div>
+  <div class="section-heading"><h2>مشاريع جانبية كبرت لين صارت إرث.</h2></div>
   <div class="project-grid">{cards}</div>
 </section>
 
@@ -347,7 +347,7 @@ def experience():
 <section class="section" style="padding-top:2rem"><div class="timeline">{tl}</div></section>
 {photo_wall("experience", "ar")}
 <section id="projects" class="section" style="padding-top:0">
-  <div class="section-heading"><h2>مشاريعي الخاصة، وأبحاثي، والشركات الناشئة اللي طلعت منها.</h2></div>
+  <div class="section-heading"><h2>مشاريع جانبية كبرت لين صارت إرث.</h2></div>
   <div class="project-grid">{"".join(project_card(p) for p in PROJECTS)}</div>
 </section>
 <section class="section">

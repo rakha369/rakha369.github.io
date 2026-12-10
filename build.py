@@ -292,6 +292,23 @@ def mark_html(p):
     return f'<span class="project-mark has-icon"><img src="{img_v("mark-"+p["slug"])}" alt="{e(p["name"])} logo" loading="lazy"></span>'
 
 PROJECTS = [
+    dict(slug="raktech-sports", name="RakTech Sports", mark="RT", kind="Sports performance analysis",
+         lede="Performance and video analysis for clubs and players: match breakdowns, scouting reports and player highlight videos.",
+         meta=["SportsTech", "Startup"],
+         stack=["Sports performance"],
+         chapters=[
+             ("results", "Results", "The track record.",
+              bullets(["<b>1st Place</b>, Ministry of Youth and Sports Incubator, among 90+ startups."])),
+         ]),
+    dict(slug="nafees-ai", name="NaFees AI", mark="NF", kind="AI for education",
+         lede="An EdTech startup, formerly Anatomy Lab, bringing generative AI into how students learn.",
+         meta=["EdTech", "Startup", "Formerly Anatomy Lab"],
+         stack=["Generative AI", "Education"],
+         chapters=[
+             ("results", "Results", "The track record.",
+              bullets(["<b>2nd Place</b>, Startup Track, EUI Generative AI for Education Hackathon 2026: one of 32 finalist teams out of 228 teams and 1,000 registrations.",
+                       "<b>Best EdTech Startup of the Year 2024</b>."])),
+         ]),
     dict(slug="dg-collar", name="DG Collar", mark="DG", kind="Smart cattle collar",
          lede="A smart collar that tracks cattle health and activity to detect heat and pin down the right insemination timing.",
          meta=["AgriTech", "Team Leader", "Graduation project · 2024", "Incubated at Orange Corners"],
@@ -325,23 +342,6 @@ PROJECTS = [
               "<p>Aligned requirements for solar suitability, solar panels, battery capacity and indicative system costs.</p>"),
              ("results", "Result", "How it ended.",
               '<p class="dossier-pull">1st Place, NASA Space Apps 2021, Mansoura.</p>'),
-         ]),
-    dict(slug="nafees-ai", name="NaFees AI", mark="NF", kind="AI for education",
-         lede="An EdTech startup, formerly Anatomy Lab, bringing generative AI into how students learn.",
-         meta=["EdTech", "Startup", "Formerly Anatomy Lab"],
-         stack=["Generative AI", "Education"],
-         chapters=[
-             ("results", "Results", "The track record.",
-              bullets(["<b>2nd Place</b>, Startup Track, EUI Generative AI for Education Hackathon 2026: one of 32 finalist teams out of 228 teams and 1,000 registrations.",
-                       "<b>Best EdTech Startup of the Year 2024</b>."])),
-         ]),
-    dict(slug="raktech-sports", name="RakTech Sports", mark="RT", kind="Sports performance analysis",
-         lede="Performance and video analysis for clubs and players: match breakdowns, scouting reports and player highlight videos.",
-         meta=["SportsTech", "Startup"],
-         stack=["Sports performance"],
-         chapters=[
-             ("results", "Results", "The track record.",
-              bullets(["<b>1st Place</b>, Ministry of Youth and Sports Incubator, among 90+ startups."])),
          ]),
 ]
 
@@ -447,7 +447,7 @@ def home_sections():
 </section>
 
 <section id="projects" class="section">
-  <div class="section-heading"><h2>Side projects that snowballed into startups.</h2></div>
+  <div class="section-heading"><h2>Side projects that snowballed into legacy.</h2></div>
   <div class="project-grid">{cards}</div>
 </section>
 
@@ -579,7 +579,7 @@ def experience():
 <section class="section" style="padding-top:2rem"><div class="timeline">{tl}</div></section>
 {photo_wall("experience", "en")}
 <section id="projects" class="section" style="padding-top:0">
-  <div class="section-heading"><h2>Side projects that snowballed into startups.</h2></div>
+  <div class="section-heading"><h2>Side projects that snowballed into legacy.</h2></div>
   <div class="project-grid">{"".join(project_card(p) for p in PROJECTS)}</div>
 </section>
 <section class="section">

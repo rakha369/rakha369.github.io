@@ -282,6 +282,13 @@ TRAIN = [
 
 COVERS = {"nafees-ai": "proj-nafees-ai", "raktech-sports": "proj-raktech-sports", "dg-collar": "proj-dg-collar", "sheblanga": "proj-sheblanga"}
 COVER_CONTAIN = {"nafees-ai", "raktech-sports", "dg-collar", "sheblanga"}
+MARK = {"dg-collar": ("proj-dg-collar", 1), "raktech-sports": ("proj-raktech-sports", 0), "nafees-ai": ("proj-nafees-ai", 0), "sheblanga": ("proj-sheblanga", 1)}
+
+def mark_html(p):
+    if p["slug"] in MARK:
+        img, dark = MARK[p["slug"]]
+        return f'<span class="project-mark has-logo{" dark" if dark else ""}"><img src="/assets/photos/{img}.jpg" alt="{e(p["name"])} logo" loading="lazy"></span>'
+    return f'{mark_html(p)}'
 
 PROJECTS = [
     dict(slug="dg-collar", name="DG Collar", mark="DG", kind="AgriTech · IoT + AI",
@@ -567,7 +574,7 @@ def experience():
     write("experience", page("experience", "Experience | Ammar Rakha", body))
 
 def project_card(p):
-    return f'<a class="card project-card{" is-featured" if p["slug"] in FEATURED else ""}" href="/projects/{p["slug"]}/"><span class="project-mark">{e(p["mark"])}</span><span class="kind">{e(p["kind"])}</span><h3>{e(p["name"])}</h3><p>{e(p["lede"])}</p><span class="cta">Open dossier →</span></a>'
+    return f'<a class="card project-card{" is-featured" if p["slug"] in FEATURED else ""}" href="/projects/{p["slug"]}/">{mark_html(p)}<span class="kind">{e(p["kind"])}</span><h3>{e(p["name"])}</h3><p>{e(p["lede"])}</p><span class="cta">Open dossier →</span></a>'
 
 def projects():
     cards = "".join(project_card(p) for p in PROJECTS)

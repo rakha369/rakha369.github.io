@@ -696,3 +696,8 @@ html[dir=rtl] .g-item figcaption{font-family:"IBM Plex Sans Arabic",sans-serif}
 /* logo/poster covers on project dossiers: contain, not crop */
 .dossier-cover .media-slot.has-photo.cover-contain{background:var(--paper-strong);display:grid;place-items:center}
 .dossier-cover .cover-contain img{object-fit:contain!important;height:100%;width:100%;padding:8%}
+
+/* project card logo marks (YG-style) */
+.project-mark.has-logo{padding:0;overflow:hidden;background:var(--paper-strong)}
+.project-mark.has-logo.dark{background:#10213b}
+.project-mark.has-logo img{width:100%;height:100%;object-fit:contain;padding:14%}

@@ -1,5 +1,5 @@
 """Arabic (Emirati dialect) version of the site, built under /ar/. Run via: python3 build.py"""
-from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery
+from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery, mark_html
 
 NAV = [("about", "نبذة عنّي"), ("education", "دراستي"), ("experience", "خبراتي"),
        ("awards", "جوايزي"), ("contact", "تواصل")]
@@ -183,7 +183,7 @@ RESEARCH = [("التوائم الرقمية", "اهتمام"), ("Agentic AI", "�
 
 # ---------------------------------------------------------------- pages
 def project_card(p):
-    return (f'<a class="card project-card{" is-featured" if p["slug"] in FEATURED else ""}" href="/ar/projects/{p["slug"]}/"><span class="project-mark">{e(p["mark"])}</span>'
+    return (f'<a class="card project-card{" is-featured" if p["slug"] in FEATURED else ""}" href="/ar/projects/{p["slug"]}/">{mark_html(p)}'
             f'<span class="kind">{e(p["kind"])}</span><h3>{e(p["name"])}</h3><p>{e(p["lede"])}</p><span class="cta">افتح الملف ←</span></a>')
 
 def home_sections():

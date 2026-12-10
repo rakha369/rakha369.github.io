@@ -1,5 +1,5 @@
 """Arabic (Emirati dialect) version of the site, built under /ar/. Run via: python3 build.py"""
-from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery, mark_html
+from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery, mark_html, photo_wall
 
 NAV = [("about", "نبذة عنّي"), ("education", "دراستي"), ("experience", "خبراتي"),
        ("awards", "جوايزي"), ("contact", "تواصل")]
@@ -342,9 +342,10 @@ def experience():
   {slot("مكان صورة", j['ph'], "timeline-photo", j.get('img'))}
 </article>""" for j in JOBS)
     tr = "".join(f'<div class="card train-card"><span class="when">{e(a)}</span><h3>{e(t)}</h3><span class="label-sm">{e(o)}</span><p>{e(d)}</p></div>' for a, t, o, d in TRAIN)
-    body = head("خبراتي", "شو أسوّي يوم حد معتمد عليّ.",
-                "تحكيم، واحتضان مشاريع، وتطوير أعمال، وتدريس، وفوقهم ست تدريبات خلّت 2023 سنة زحمة وايد.") + work_quote("ar") + f"""
+    body = work_quote("ar") + head("خبراتي", "شو أسوّي يوم حد معتمد عليّ.",
+                "تحكيم، واحتضان مشاريع، وتطوير أعمال، وتدريس، وفوقهم ست تدريبات خلّت 2023 سنة زحمة وايد.") + f"""
 <section class="section" style="padding-top:2rem"><div class="timeline">{tl}</div></section>
+{photo_wall("experience", "ar")}
 <section id="projects" class="section" style="padding-top:0">
   <div class="section-heading"><h2>مشاريعي الخاصة، وأبحاثي، والشركات الناشئة اللي طلعت منها.</h2></div>
   <div class="project-grid">{"".join(project_card(p) for p in PROJECTS)}</div>
@@ -396,6 +397,7 @@ def projects():
     <nav class="dossier-rail" aria-label="فصول الملف">{rail}</nav>
     <div class="dossier-chapters">{ch}</div>
   </div>
+  {photo_wall(p["slug"], "ar")}
   <nav class="dossier-pager" aria-label="مشاريع ثانية">{pl}<a class="dossier-pager-home" href="/ar/experience/#projects">كل المشاريع</a>{nl}</nav>
 </article>"""
         w(f"projects/{p['slug']}", p["name"] + SUFFIX, body, p["lede"])
@@ -424,7 +426,7 @@ def awards():
 
 def education():
     rs = "".join(f'<div class="card campus-stat"><span>{e(s)}</span><strong>{e(t)}</strong></div>' for t, s in RESEARCH)
-    body = head("الدراسة والبحث", "شهادتين من المنصورة، ورسالة ما أقدر أوقف سوالف عنها.") + lantern_quote("ar") + f"""
+    body = lantern_quote("ar") + head("الدراسة والبحث", "شهادتين من المنصورة، ورسالة ما أقدر أوقف سوالف عنها.") + f"""
 <section class="section" style="padding-top:2rem">
   <div class="degree-grid">
     <article class="card degree">

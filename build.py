@@ -378,10 +378,33 @@ RESEARCH = [
 
 GALLERY = [('gallery-01', 'Eduvation Catalyst 2024, 1st place', 'Eduvation Catalyst 2024، المركز الأول'), ('gallery-02', '1st place at the 14th UGRF with Momentum Team', 'المركز الأول في UGRF الـ14 ويّا فريق Momentum'), ('gallery-03', 'Startup Power Competition win with Actvex', 'الفوز في Startup Power ويّا Actvex'), ('gallery-04', 'EdTech Startup of the Year, GESR & ExxonMobil', 'أفضل شركة ناشئة في التعليم، GESR وExxonMobil'), ('gallery-05', 'Mastercard Foundation EdTech Fellowship Demo Day', 'Demo Day زمالة Mastercard Foundation للتعليم'), ('gallery-06', 'Winner of the Edafa VC Competition', 'الفوز في مسابقة Edafa VC'), ('gallery-07', 'Exhibiting at Techne Summit Alexandria', 'عارض في Techne Summit الإسكندرية'), ('gallery-08', 'Ministry of Youth & Sports incubation', 'احتضان وزارة الشباب والرياضة'), ('gallery-09', 'Honoured by the Faculty of Engineering’s dean', 'تكريم من عميد كلية الهندسة'), ('gallery-10', 'FEPS Business Incubator', 'حاضنة أعمال FEPS'), ('gallery-11', 'Gen AI Hackathon', 'هاكاثون Gen AI'), ('gallery-12', 'ITI Smart Village', 'ITI Smart Village'), ('gallery-13', 'WE Schools judging ceremony', 'حفل التحكيم في مدارس WE'), ('gallery-14', 'Intel ISEF board meeting', 'اجتماع مجلس Intel ISEF'), ('gallery-15', 'Hult Prize Egypt Summit', 'قمة مصر في Hult Prize'), ('gallery-16', 'Hult Prize at Mansoura University', 'Hult Prize في جامعة المنصورة'), ('gallery-17', 'Honoured by the dean and Huawei', 'تكريم من العميد وHuawei'), ('gallery-18', 'DIVA team, AmCham Egypt', 'فريق DIVA، AmCham مصر'), ('gallery-19', 'AI internship, Instant Software Solutions', 'تدريب الذكاء الاصطناعي، Instant Software Solutions'), ('gallery-20', 'Presenting at Orange Digital Center', 'عرض في مركز Orange الرقمي'), ('gallery-21', 'Orange Digital Center final day', 'اليوم الأخير في مركز Orange الرقمي'), ('gallery-22', 'BanGaea team, crop recommendation system', 'فريق BanGaea، نظام ترشيح المحاصيل'), ('gallery-23', 'Podcast: graduation projects to startups', 'بودكاست: من مشروع التخرّج لشركة ناشئة'), ('gallery-24', 'NaFees AI UI & UX team', 'فريق UI & UX في NaFees AI')]
 
+# where each LinkedIn photo lives: a project dossier, the experience page, or (unlisted) the home wall
+PHOTO_HOME = {
+    "nafees-ai": ["gallery-01", "gallery-04", "gallery-05", "gallery-06", "gallery-09", "gallery-10", "gallery-11", "gallery-12", "gallery-24"],
+    "raktech-sports": ["gallery-08"],
+    "experience": ["gallery-13", "gallery-14", "gallery-15", "gallery-16", "gallery-17", "gallery-18", "gallery-19"],
+}
+_PLACED = {g for v in PHOTO_HOME.values() for g in v}
+_GBY = {n: (en, ar) for n, en, ar in GALLERY}
+
+def _figs(ids, lang):
+    return "".join(f'<figure class="g-item"><img src="{img_v(n)}" alt="{e(_GBY[n][0 if lang == "en" else 1])}" loading="lazy"><figcaption>{e(_GBY[n][0 if lang == "en" else 1])}</figcaption></figure>' for n in ids)
+
+def photo_wall(key, lang):
+    ids = PHOTO_HOME.get(key)
+    if not ids:
+        return ""
+    h = {"en": ("Moments from the arenas.", "The stages, the teams and the trophies along the way."),
+         "ar": ("لقطات من الميادين.", "المنصّات، والفرق، والجوايز اللي في الطريق.")}[lang]
+    return f"""<section class="section gallery-sec photo-wall">
+  <div class="section-heading"><h2>{e(h[0])}</h2><p class="sub">{e(h[1])}</p></div>
+  <div class="gallery">{_figs(ids, lang)}</div>
+</section>"""
+
 def gallery(lang):
     h = {"en": ("Moments from the arenas.", "Straight from my LinkedIn: the stages, the teams and the trophies along the way."),
          "ar": ("لقطات من الميادين.", "من لينكدإن على طول: المنصّات، والفرق، والجوايز اللي في الطريق.")}[lang]
-    items = "".join(f'<figure class="g-item"><img src="/assets/photos/{n}.jpg" alt="{e(en if lang == "en" else ar)}" loading="lazy"><figcaption>{e(en if lang == "en" else ar)}</figcaption></figure>' for n, en, ar in GALLERY)
+    items = _figs([n for n, _a, _b in GALLERY if n not in _PLACED], lang)
     return f"""<section id="moments" class="section gallery-sec">
   <div class="section-heading"><h2>{e(h[0])}</h2><p class="sub">{e(h[1])}</p></div>
   <div class="gallery">{items}</div>
@@ -551,9 +574,10 @@ def experience():
   {slot("Photo slot", j['ph'], "timeline-photo", j.get('img'))}
 </article>""" for j in JOBS)
     tr = "".join(f'<div class="card train-card"><span class="when">{e(w)}</span><h3>{e(t)}</h3><span class="label-sm">{e(o)}</span><p>{e(d)}</p></div>' for w, t, o, d in TRAIN)
-    body = head("Experience", "What I bring when the chips are down.",
-                "Founding RakTech Sports, building NaFees AI, judging, incubation and teaching, plus six internships that made 2023 very busy.") + work_quote("en") + f"""
+    body = work_quote("en") + head("Experience", "What I bring when the chips are down.",
+                "Founding RakTech Sports, building NaFees AI, judging, incubation and teaching, plus six internships that made 2023 very busy.") + f"""
 <section class="section" style="padding-top:2rem"><div class="timeline">{tl}</div></section>
+{photo_wall("experience", "en")}
 <section id="projects" class="section" style="padding-top:0">
   <div class="section-heading"><h2>Side projects that snowballed into startups.</h2></div>
   <div class="project-grid">{"".join(project_card(p) for p in PROJECTS)}</div>
@@ -608,6 +632,7 @@ def projects():
     <nav class="dossier-rail" aria-label="Dossier chapters">{rail}</nav>
     <div class="dossier-chapters">{ch}</div>
   </div>
+  {photo_wall(p["slug"], "en")}
   <nav class="dossier-pager" aria-label="More projects">{pl}<a class="dossier-pager-home" href="/experience/#projects">All projects</a>{nl}</nav>
 </article>"""
         write(f"projects/{p['slug']}", page(f"projects/{p['slug']}", f"{p['name']} | Ammar Rakha", body, p["lede"]))
@@ -637,7 +662,7 @@ def awards():
 
 def education():
     rs = "".join(f'<div class="card campus-stat"><span>{e(s)}</span><strong>{e(t)}</strong></div>' for t, s in RESEARCH)
-    body = head("Education & research", "Two degrees from Mansoura. One thesis I can’t stop talking about.") + lantern_quote("en") + f"""
+    body = lantern_quote("en") + head("Education & research", "Two degrees from Mansoura. One thesis I can’t stop talking about.") + f"""
 <section class="section" style="padding-top:2rem">
   <div class="degree-grid">
     <article class="card degree">

@@ -669,3 +669,5 @@ main > section{transform-origin:50% 0;will-change:transform}
 /* company name in the About copy, highlighted like YG */
 .co-link{font-weight:800;color:var(--ink);background:linear-gradient(#f2b544,#f2b544) 0 88%/100% .5em no-repeat;transition:background-size .2s var(--ease-out)}
 .co-link:hover{background-size:100% 100%}
+.arena-sub{font-family:var(--display);font-weight:700!important;font-size:clamp(1.2rem,2vw,1.6rem)!important;color:#b5542b!important;letter-spacing:-.01em;margin-top:.6rem!important}
+html[dir=rtl] .arena-sub{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0}

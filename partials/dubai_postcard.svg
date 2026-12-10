@@ -1,5 +1,5 @@
 <svg class="dxb-card" viewBox="0 0 240 170" aria-hidden="true">
-<defs><linearGradient id="dxbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dffaff"/><stop offset=".62" stop-color="#c8ff3c"/><stop offset="1" stop-color="#e98a4f"/></linearGradient>
+<defs><linearGradient id="dxbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dffaff"/><stop offset=".62" stop-color="#f2b544"/><stop offset="1" stop-color="#e98a4f"/></linearGradient>
 <linearGradient id="dxbSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6fb8"/><stop offset="1" stop-color="#1d4a80"/></linearGradient></defs>
 <rect width="240" height="170" fill="url(#dxbSky)"/>
 <circle class="dxb-sun" cx="168" cy="104" r="26" fill="#004cfe"/>

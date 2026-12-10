@@ -775,3 +775,5 @@ html[dir=rtl] .mode-card h3{letter-spacing:0}
 .mode-card:nth-child(3) .mode-photo img{object-position:70% 40%}
 .mode-copy{min-height:9.5rem}
 .mode-card:nth-child(3) .mode-photo img{object-position:100% 40%}
+
+.g-item video{display:block;width:100%;height:auto;background:#000}

@@ -910,3 +910,18 @@ html[dir=rtl] .snd-btn{left:auto;right:.6rem}
 @media(max-width:900px){.tp-grid{grid-template-columns:1fr}}
 .yr-cap::before{content:none}
 .yr-cap::after{content:"🎓";display:inline-block;font-size:.85em;margin-inline-start:.15em;transform:rotate(-12deg) translateY(-.35em)}
+
+/* Actvex story */
+.ax-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.6rem;align-items:start}
+.ax-copy p{font-size:1.12rem;line-height:1.85;color:#3d4656}.ax-copy p+p{margin-top:.9rem}
+.ax-strong{font-weight:800;color:var(--ink)!important;border-inline-start:4px solid #f2b544;padding-inline-start:1rem}
+.ax-quote{margin:1rem 0 1.2rem;font-weight:800;font-size:1.35rem;line-height:1.4;color:var(--ink);background:#f2b544;border:3px solid var(--line);box-shadow:5px 5px 0 var(--line);padding:1rem 1.2rem;transform:rotate(-.8deg)}
+.ax-quote.alt{background:#10213b;color:#fff;transform:rotate(.8deg)}
+.ax-media{display:flex;flex-direction:column;gap:1.4rem;position:sticky;top:6rem}
+.ax-pair{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.ax-fig{margin:0;background:#fff;border:3px solid var(--line);box-shadow:6px 6px 0 var(--line);padding:6px 6px 0}
+.ax-fig.big{transform:rotate(-1deg)}
+.ax-fig img{display:block;width:100%;height:auto}
+.ax-pair .ax-fig img{height:16rem;object-fit:cover;object-position:50% 30%}
+.ax-fig figcaption{font-weight:800;font-size:.8rem;padding:.5rem .2rem .6rem;color:var(--ink)}
+@media(max-width:900px){.ax-grid{grid-template-columns:1fr}.ax-media{position:static}}

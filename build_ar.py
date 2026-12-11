@@ -1,6 +1,7 @@
 """Arabic (Emirati dialect) version of the site, built under /ar/. Run via: python3 build.py"""
 from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery, mark_html, photo_wall, modes_section, EDU_VERSE, WORK_HADITH, story_media
 import dg_story
+import actvex_story
 
 NAV = [("about", "نبذة عنّي"), ("education", "دراستي"), ("experience", "خبراتي"),
        ("awards", "جوايزي"), ("contact", "تواصل")]
@@ -65,8 +66,11 @@ JOBS = [
     dict(w="نوفمبر 2024 – لين الحين", t="مؤسس وشريك مدير", o="RakTech Sports · مدينة نصر، القاهرة · دوام كامل",
          b=["ريادي أعمال ماسك الشغل اليومي والتنظيم: الإدارة المالية، والتسويق، وتجهيز العقود ويّا وكلاء اللاعبين."],
          ph="RakTech Sports", img="ammar-raktech-founders"),
-    dict(w="مارس 2022 – أكتوبر 2026", t="Product Owner II", o="NaFees AI · هجين",
-         b=["كبرت ويّا NaFees AI من مطوّر أعمال (مارس 2022 – فبراير 2024) لين Product Owner (فبراير 2024 – يناير 2025) وبعدها Product Owner II (يناير 2025 – أكتوبر 2026).",
+    dict(w="Startup Power · الموسم الثالث", t="مطوّر أعمال", o="Actvex",
+         b=["باسم شركة Actvex، فزنا في مسابقة أحمد أبو هشيمة لريادة الأعمال Startup Power، واحدة من أقوى المسابقات في مصر، واللي نسبة الفوز فيها ما تتعدى 1% من الشركات المتقدمة."],
+         ph="تكريم من أحمد أبو هشيمة، Startup Power الموسم الثالث", img="actvex-abuhashima"),
+    dict(w="مارس 2022 – أكتوبر 2026", t="مالك المنتج II", o="NaFees AI · هجين",
+         b=["كبرت ويّا NaFees AI من مطوّر أعمال (مارس 2022 – فبراير 2024) لين مالك المنتج (فبراير 2024 – يناير 2025) وبعدها مالك المنتج II (يناير 2025 – أكتوبر 2026).",
             "وفي الطريق: المركز الأول في Eduvation Catalyst، وتكريم من عميد كلية الهندسة، وحاضنة أعمال FEPS، والفوز في مسابقة Edafa VC، وبرنامج احتضان EdVentures 2024، وجايزة أفضل شركة ناشئة في التعليم (GESR وExxonMobil)، وهاكاثون Gen AI، وITI Smart Village."],
          ph="Eduvation Catalyst، المركز الأول", img="ammar-nafees-eduvation"),
     dict(w="يونيو 2026", t="محكّم مشاريع تقنية وبزنس", o="مدارس WE للتكنولوجيا التطبيقية · طنطا، مصر",
@@ -389,6 +393,7 @@ def experience():
     body = WORK_HADITH + work_quote("ar") + head("خبراتي", "شو أسوّي يوم حد معتمد عليّ.",
                 "تحكيم، واحتضان مشاريع، وتطوير أعمال، وتدريس، وفوقهم ست تدريبات خلّت 2023 سنة زحمة وايد.") + f"""
 <section class="section" style="padding-top:2rem"><div class="timeline">{tl}</div></section>
+{actvex_story.BLOCK["ar"]}
 {photo_wall("experience", "ar")}
 <section id="projects" class="section" style="padding-top:0">
   <div class="section-heading"><h2>مشاريع جانبية كبرت لين صارت إرث.</h2></div>

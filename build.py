@@ -4,6 +4,7 @@ from html import escape as e
 from pathlib import Path
 import hashlib
 import dg_story
+import actvex_story
 
 ROOT = Path(__file__).parent
 VER = hashlib.md5((ROOT/"assets/styles.css").read_bytes()+(ROOT/"assets/site.js").read_bytes()).hexdigest()[:8]
@@ -251,6 +252,9 @@ JOBS = [
     dict(w="Nov 2024 – Present", t="Founder & Managing Partner", o="RakTech Sports · Nasr City, Cairo · Full-time",
          b=["Running the day-to-day as an entrepreneur: the finances, the marketing, keeping the operation organised, and drawing up contracts with players’ agents."],
          ph="RakTech Sports", img="ammar-raktech-founders"),
+    dict(w="Startup Power · Season 3", t="Business Developer", o="Actvex",
+         b=["Under Actvex’s name, we won Ahmed Abu Hashima’s Startup Power Competition, one of the strongest competitions in Egypt, where fewer than 1% of applying companies win."],
+         ph="Honoured by Ahmed Abu Hashima, Startup Power Season 3", img="actvex-abuhashima"),
     dict(w="Mar 2022 – Oct 2026", t="Product Owner II", o="NaFees AI · Hybrid",
          b=["Grew with NaFees AI from Business Developer (Mar 2022 – Feb 2024) to Product Owner (Feb 2024 – Jan 2025) and Product Owner II (Jan 2025 – Oct 2026).",
             "Along the way: 1st place at Eduvation Catalyst, honoured by the Faculty of Engineering’s dean, the FEPS Business Incubator, winner of the Edafa VC Competition, the EdVentures Incubation Program 2024, EdTech Startup of the Year (GESR & ExxonMobil), a Gen AI hackathon and ITI Smart Village."],
@@ -662,6 +666,7 @@ def experience():
     body = WORK_HADITH + work_quote("en") + head("Experience", "What I bring when the chips are down.",
                 "Founding RakTech Sports, building NaFees AI, judging, incubation and teaching, plus six internships that made 2023 very busy.") + f"""
 <section class="section" style="padding-top:2rem"><div class="timeline">{tl}</div></section>
+{actvex_story.BLOCK["en"]}
 {photo_wall("experience", "en")}
 <section id="projects" class="section" style="padding-top:0">
   <div class="section-heading"><h2>Side projects that snowballed into legacy.</h2></div>

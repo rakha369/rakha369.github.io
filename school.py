@@ -1,7 +1,7 @@
 # Experience page: "The part school didn't grade." (high-school steps that shaped Ammar)
 
 STEPS = [
- ([],
+ (["school-reading"],
   ("Arab Reading Challenge", "Won at governorate level.",
    ["I won the Arab Reading Challenge at the level of my governorate and got to meet the Minister of Education, Tarek Shawki. The challenge was under the patronage of His Highness Sheikh Mohammed bin Rashid Al Maktoum.",
     "I read more than 100 books in science, literature and art. Maybe that is what made me multi-talented.",

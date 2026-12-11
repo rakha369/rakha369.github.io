@@ -993,3 +993,4 @@ html[dir=rtl] .snd-btn{left:auto;right:.6rem}
 .sc-pop-x{position:absolute;top:.6rem;inset-inline-end:.6rem;width:2.4rem;height:2.4rem;font-size:1.3rem;font-weight:900;background:#f2b544;border:2px solid var(--line);cursor:pointer}
 @media(max-width:800px){.sc-pop-card{grid-template-columns:1fr}}
 .sc-more{align-self:flex-start}
+.degree:first-child .degree-photo img{height:auto;max-height:30rem;object-fit:contain;background:#fff}

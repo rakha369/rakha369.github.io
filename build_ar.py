@@ -474,6 +474,8 @@ def education():
       <span class="label-sm">جامعة المنصورة · قسم هندسة الحاسبات والتحكم الآلي</span>
       <p class="body-copy">معدّل الماجستير: <b>3.875 / 4.00 (A-)</b></p>
       <p class="dossier-pull" style="margin-top:1rem">الرسالة: استخدام النماذج اللغوية الكبيرة في توليد تصاميم الـPCB، والـAgentic AI في أتمتة سير العمل.</p>
+      <p class="body-copy">المواد: شبكات الحاسب، وأنظمة قواعد البيانات، ومعالجة اللغات الطبيعية، وهندسة التحكم الآلي، وهندسة النظم، والشبكات العصبية والمنطق الضبابي، وموضوعات مختارة في هندسة الحاسبات وفي نظم التحكم، وموضوع بحثي. معدّل كل ترم 3.7 وفوق، وكل مواد ربيع 2026 A+.</p>
+      <figure class="degree-photo"><img src="/assets/photos/msc-transcript.jpg" alt="إفادة درجات الماجستير، جامعة المنصورة" loading="lazy"><figcaption>إفادة درجات الماجستير، جامعة المنصورة</figcaption></figure>
     </article>
     <article class="card degree">
       <p class="when">2019 – 2024</p>

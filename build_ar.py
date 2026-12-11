@@ -245,17 +245,6 @@ def home_sections():
   <div class="project-grid">{cards}</div>
 </section>
 
-<section id="turning-point" class="section">
-  <div class="section-heading"><h2>نقطة التحوّل.</h2><p class="sub arena-sub">قبل المنصورة.</p></div>
-  <div class="tp-grid">
-    <div class="tp-copy"><p>قبل ما يمنّ الله سبحانه وتعالى عليّ بالدراسة في جامعة المنصورة وبالإنجازات اللي حققتها، كنت خذت منحة من MIT: مركز التميّز في الطاقة، بتمويل من الوكالة الأمريكية للتنمية الدولية وتنفيذ معهد ماساتشوستس للتكنولوجيا، عسب أدرس برنامج الطاقة والطاقة المتجددة في جامعة عين شمس.</p><p>بس جات كورونا، والجهة الممولة لغت البرنامج والمنحة التابعة له.</p><p>وقتها سلّمت أمري لله وسألته يختار لي الأنسب، وكانت هذي بداية رحلة استثنائية.</p></div>
-    <div class="tp-media">
-      <figure class="tp-fig"><img src="/assets/photos/mit-usaid-logos.jpg" alt="الوكالة الأمريكية للتنمية الدولية وMIT" loading="lazy"><figcaption>الوكالة الأمريكية للتنمية الدولية وMIT</figcaption></figure>
-      <figure class="tp-fig letter"><img src="/assets/photos/mit-letter.jpg" alt="الرسالة: وقف المشروع والمنحة التابعة له" loading="lazy"><figcaption>الرسالة: وقف المشروع والمنحة التابعة له</figcaption></figure>
-    </div>
-  </div>
-</section>
-
 <section id="work" class="section">
   <div class="section-heading"><h2>رحلة الكفاح.</h2><p class="sub arena-sub">حِرَف تعلّمتها من الميادين.</p></div>
   <div class="timeline">{tl}</div>
@@ -471,9 +460,20 @@ def awards():
 </section>"""
     w("awards", "جوايزي" + SUFFIX, body)
 
+TP_SECTION_AR = """<section id="turning-point" class="section">
+  <div class="section-heading"><h2>نقطة التحوّل.</h2><p class="sub arena-sub">قبل المنصورة.</p></div>
+  <div class="tp-grid">
+    <div class="tp-copy"><p>قبل ما يمنّ الله سبحانه وتعالى عليّ بالدراسة في جامعة المنصورة وبالإنجازات اللي حققتها، كنت خذت منحة من MIT: مركز التميّز في الطاقة، بتمويل من الوكالة الأمريكية للتنمية الدولية وتنفيذ معهد ماساتشوستس للتكنولوجيا، عسب أدرس برنامج الطاقة والطاقة المتجددة في جامعة عين شمس.</p><p>بس جات كورونا، والجهة الممولة لغت البرنامج والمنحة التابعة له.</p><p>وقتها سلّمت أمري لله وسألته يختار لي الأنسب، وكانت هذي بداية رحلة استثنائية.</p></div>
+    <div class="tp-media">
+      <figure class="tp-fig"><img src="/assets/photos/mit-usaid-logos.jpg" alt="الوكالة الأمريكية للتنمية الدولية وMIT" loading="lazy"><figcaption>الوكالة الأمريكية للتنمية الدولية وMIT</figcaption></figure>
+      <figure class="tp-fig letter"><img src="/assets/photos/mit-letter.jpg" alt="الرسالة: وقف المشروع والمنحة التابعة له" loading="lazy"><figcaption>الرسالة: وقف المشروع والمنحة التابعة له</figcaption></figure>
+    </div>
+  </div>
+</section>"""
+
 def education():
     rs = "".join(f'<div class="card campus-stat"><span>{e(s)}</span><strong>{e(t)}</strong></div>' for t, s in RESEARCH)
-    body = EDU_VERSE + lantern_quote("ar") + head("الدراسة والبحث", "شهادتين من المنصورة، ورسالة ما أقدر أوقف سوالف عنها.") + f"""
+    body = EDU_VERSE + lantern_quote("ar") + head("الدراسة والبحث", "شهادتين من المنصورة، ورسالة ما أقدر أوقف سوالف عنها.") + TP_SECTION_AR + f"""
 <section class="section" style="padding-top:2rem">
   <div class="degree-grid">
     <article class="card degree">

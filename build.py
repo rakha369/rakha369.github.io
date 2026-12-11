@@ -513,17 +513,6 @@ def home_sections():
   <div class="project-grid">{cards}</div>
 </section>
 
-<section id="turning-point" class="section">
-  <div class="section-heading"><h2>Turning point.</h2><p class="sub arena-sub">Before Mansoura.</p></div>
-  <div class="tp-grid">
-    <div class="tp-copy"><p>Before Allah blessed me with studying at Mansoura University, and with everything I achieved there, I had won a scholarship from MIT: the Center of Excellence for Energy, funded by USAID and implemented by the Massachusetts Institute of Technology, to study Energy and Renewable Energy at Ain Shams University.</p><p>Then COVID came, and the funder cancelled the programme and its scholarship.</p><p>In that moment I surrendered my affairs to Allah and asked Him to choose what was best for me. It was the start of an extraordinary journey.</p></div>
-    <div class="tp-media">
-      <figure class="tp-fig"><img src="/assets/photos/mit-usaid-logos.jpg" alt="USAID and MIT" loading="lazy"><figcaption>USAID and MIT</figcaption></figure>
-      <figure class="tp-fig letter"><img src="/assets/photos/mit-letter.jpg" alt="The letter: the programme and its scholarship were stopped" loading="lazy"><figcaption>The letter: the programme and its scholarship were stopped</figcaption></figure>
-    </div>
-  </div>
-</section>
-
 <section id="work" class="section">
   <div class="section-heading"><h2>Hustle Journey.</h2><p class="sub arena-sub">Crafts gained from the arenas.</p></div>
   <div class="timeline">{tl}</div>
@@ -768,9 +757,20 @@ EDU_VERSE = '''<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@4
 </div></section>
 '''
 
+TP_SECTION_EN = """<section id="turning-point" class="section">
+  <div class="section-heading"><h2>Turning point.</h2><p class="sub arena-sub">Before Mansoura.</p></div>
+  <div class="tp-grid">
+    <div class="tp-copy"><p>Before Allah blessed me with studying at Mansoura University, and with everything I achieved there, I had won a scholarship from MIT: the Center of Excellence for Energy, funded by USAID and implemented by the Massachusetts Institute of Technology, to study Energy and Renewable Energy at Ain Shams University.</p><p>Then COVID came, and the funder cancelled the programme and its scholarship.</p><p>In that moment I surrendered my affairs to Allah and asked Him to choose what was best for me. It was the start of an extraordinary journey.</p></div>
+    <div class="tp-media">
+      <figure class="tp-fig"><img src="/assets/photos/mit-usaid-logos.jpg" alt="USAID and MIT" loading="lazy"><figcaption>USAID and MIT</figcaption></figure>
+      <figure class="tp-fig letter"><img src="/assets/photos/mit-letter.jpg" alt="The letter: the programme and its scholarship were stopped" loading="lazy"><figcaption>The letter: the programme and its scholarship were stopped</figcaption></figure>
+    </div>
+  </div>
+</section>"""
+
 def education():
     rs = "".join(f'<div class="card campus-stat"><span>{e(s)}</span><strong>{e(t)}</strong></div>' for t, s in RESEARCH)
-    body = EDU_VERSE + lantern_quote("en") + head("Education & research", "Two degrees from Mansoura. One thesis I can’t stop talking about.") + f"""
+    body = EDU_VERSE + lantern_quote("en") + head("Education & research", "Two degrees from Mansoura. One thesis I can’t stop talking about.") + TP_SECTION_EN + f"""
 <section class="section" style="padding-top:2rem">
   <div class="degree-grid">
     <article class="card degree">

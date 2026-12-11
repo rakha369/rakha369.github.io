@@ -221,14 +221,14 @@ def home_sections():
   <div><p class="when">{e(j['w'])}</p><h3>{e(j['t'])}</h3><span class="org">{e(j['o'])}</span></div>
   <p class="desc">{e(" ".join(j["b"]))}</p>
   {slot("مكان صورة", j['ph'], "timeline-photo", j.get('img'))}
-</article>""" for j in JOBS)
+</article>""" for j in JOBS[:3])
     cards = "".join(project_card(p) for p in PROJECTS)
     chips = "".join(f"<span>{e(x)}</span>" for x in HOME_STACK)
     return f"""
 <section id="about" class="section intro-section">
   <div><h2>من 9 لـ 5 على الساعة.<br>وكذا أدفع الفواتير.</h2></div>
   <div class="intro-grid body-copy">
-    <p>تخرّجت من كلية الهندسة في جامعة المنصورة، قسم هندسة الإلكترونيات والاتصالات، دفعة 2024، وبعدها دخلت برنامج الماجستير في هندسة الحاسبات والتحكم الآلي. بالنهار أدرّس طلاب الجامعة التفاضل والتكامل والرياضيات البحتة.</p>
+    <p>تخرّجت من كلية الهندسة في جامعة المنصورة، قسم هندسة الإلكترونيات والاتصالات، دفعة <span class="yr-cap">2024</span>، وبعدها دخلت برنامج الماجستير في هندسة الحاسبات والتحكم الآلي. بالنهار أدرّس طلاب الجامعة <span class="co-link">التفاضل والتكامل والرياضيات البحتة</span>.</p>
     <p>وبالليل أنا Managing Partner في <a class="co-link" href="{RAKTECH_LI}" target="_blank" rel="noopener">RakTech Sports</a>، وريادي أعمال ماسك الشغل اليومي والتنظيم: الإدارة المالية، والتسويق، وتجهيز العقود ويّا وكلاء اللاعبين. الفكرة بسيطة: جدّي في الشغل، ومب جدّي أبد في إني أسوّي البرمجة أفخم من متغيّر اسمه واضح وكود يشتغل.</p>
   </div>
 </section>
@@ -239,9 +239,21 @@ def home_sections():
   <div class="project-grid">{cards}</div>
 </section>
 
+<section id="turning-point" class="section">
+  <div class="section-heading"><h2>نقطة التحوّل.</h2><p class="sub arena-sub">قبل المنصورة.</p></div>
+  <div class="tp-grid">
+    <div class="tp-copy"><p>قبل ما يمنّ الله سبحانه وتعالى عليّ بالدراسة في جامعة المنصورة وبالإنجازات اللي حققتها، كنت خذت منحة من MIT: مركز التميّز في الطاقة، بتمويل من الوكالة الأمريكية للتنمية الدولية وتنفيذ معهد ماساتشوستس للتكنولوجيا، عسب أدرس برنامج الطاقة والطاقة المتجددة في جامعة عين شمس.</p><p>بس جات كورونا، والجهة الممولة لغت البرنامج والمنحة التابعة له.</p><p>وقتها سلّمت أمري لله وسألته يختار لي الأنسب، وكانت هذي بداية رحلة استثنائية.</p></div>
+    <div class="tp-media">
+      <figure class="tp-fig"><img src="/assets/photos/mit-usaid-logos.jpg" alt="الوكالة الأمريكية للتنمية الدولية وMIT" loading="lazy"><figcaption>الوكالة الأمريكية للتنمية الدولية وMIT</figcaption></figure>
+      <figure class="tp-fig letter"><img src="/assets/photos/mit-letter.jpg" alt="الرسالة: وقف المشروع والمنحة التابعة له" loading="lazy"><figcaption>الرسالة: وقف المشروع والمنحة التابعة له</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section id="work" class="section">
-  <div class="section-heading"><h2>رحلة شغلي.</h2><p class="sub arena-sub">حِرَف تعلّمتها من الميادين.</p></div>
+  <div class="section-heading"><h2>رحلة الكفاح.</h2><p class="sub arena-sub">حِرَف تعلّمتها من الميادين.</p></div>
   <div class="timeline">{tl}</div>
+  <div class="learn-more"><a class="primary-action" href="/ar/experience/">اعرف أكثر ←</a></div>
 </section>
 <section class="section" style="padding-top:0">
   <div class="feature-grid">
@@ -322,7 +334,7 @@ def home():
   </div>
   <div class="hero-card">
     <img class="hero-photo" src="/assets/ammar.jpg" alt="صورة عمّار بن ياسر" width="900" height="1350">
-    <div class="status-note"><span>الحالة الحين</span><strong>مهندس بيانات. أدوّر أترك بصمات استثنائية في العالم اللي حولي.</strong></div>
+    <div class="status-note"><span>هدفي الحين</span><strong>أدوّر أترك بصمات استثنائية في العالم.</strong></div>
   </div>
 </section>
 """ + home_sections() + coffee_section("ar", False)

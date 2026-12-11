@@ -489,14 +489,14 @@ def home_sections():
   <div><p class="when">{e(j['w'])}</p><h3>{e(j['t'])}</h3><span class="org">{e(j['o'])}</span></div>
   <p class="desc">{e(" ".join(j["b"]))}</p>
   {slot("Photo slot", j['ph'], "timeline-photo", j.get('img'))}
-</article>""" for j in JOBS)
+</article>""" for j in JOBS[:3])
     cards = "".join(project_card(p) for p in PROJECTS)
     chips = "".join(f"<span>{e(x)}</span>" for x in HOME_STACK)
     return f"""
 <section id="about" class="section intro-section">
   <div><h2>9 to 5 on the clock.<br>How I pay the bills.</h2></div>
   <div class="intro-grid body-copy">
-    <p>I graduated from Mansoura University’s Faculty of Engineering in Electronics and Communications Engineering, class of 2024, then went into the MSc program in Computer and Control Engineering. By day I teach university students calculus and pure mathematics.</p>
+    <p>I graduated from Mansoura University’s Faculty of Engineering in Electronics and Communications Engineering, class of <span class="yr-cap">2024</span>, then went into the MSc program in Computer and Control Engineering. By day I teach university students <span class="co-link">calculus and pure mathematics</span>.</p>
     <p>By night I’m Managing Partner at <a class="co-link" href="{RAKTECH_LI}" target="_blank" rel="noopener">RakTech Sports</a>, running the day-to-day as an entrepreneur: the finances, the marketing, keeping the operation organised, and drawing up contracts with players’ agents. The vibe’s simple: dead serious about the craft, not buying the hype that software is anything fancier than a well-named variable and a green build.</p>
   </div>
 </section>
@@ -507,9 +507,21 @@ def home_sections():
   <div class="project-grid">{cards}</div>
 </section>
 
+<section id="turning-point" class="section">
+  <div class="section-heading"><h2>Turning point.</h2><p class="sub arena-sub">Before Mansoura.</p></div>
+  <div class="tp-grid">
+    <div class="tp-copy"><p>Before Allah blessed me with studying at Mansoura University, and with everything I achieved there, I had won a scholarship from MIT: the Center of Excellence for Energy, funded by USAID and implemented by the Massachusetts Institute of Technology, to study Energy and Renewable Energy at Ain Shams University.</p><p>Then COVID came, and the funder cancelled the programme and its scholarship.</p><p>In that moment I surrendered my affairs to Allah and asked Him to choose what was best for me. It was the start of an extraordinary journey.</p></div>
+    <div class="tp-media">
+      <figure class="tp-fig"><img src="/assets/photos/mit-usaid-logos.jpg" alt="USAID and MIT" loading="lazy"><figcaption>USAID and MIT</figcaption></figure>
+      <figure class="tp-fig letter"><img src="/assets/photos/mit-letter.jpg" alt="The letter: the programme and its scholarship were stopped" loading="lazy"><figcaption>The letter: the programme and its scholarship were stopped</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section id="work" class="section">
-  <div class="section-heading"><h2>Work Journey.</h2><p class="sub arena-sub">Crafts gained from the arenas.</p></div>
+  <div class="section-heading"><h2>Hustle Journey.</h2><p class="sub arena-sub">Crafts gained from the arenas.</p></div>
   <div class="timeline">{tl}</div>
+  <div class="learn-more"><a class="primary-action" href="/experience/">Learn more →</a></div>
 </section>
 <section class="section" style="padding-top:0">
   <div class="feature-grid">
@@ -596,7 +608,7 @@ def home():
   </div>
   <div class="hero-card">
     <img class="hero-photo" src="/assets/ammar.jpg" alt="Portrait of Ammar Rakha" width="900" height="1350">
-    <div class="status-note"><span>Current status</span><strong>Data Engineer, seeking to leave extraordinary fingerprints on the world.</strong></div>
+    <div class="status-note"><span>Current goal</span><strong>Seeking extraordinary fingerprints on the world.</strong></div>
   </div>
 </section>
 """ + home_sections() + coffee_section("en", False).replace('<section class="contact-section is-home">', '<section id="contact" class="contact-section is-home">')

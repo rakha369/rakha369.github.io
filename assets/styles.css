@@ -893,3 +893,20 @@ html[dir=rtl] .st-stop:nth-child(2n) .st-pin{right:auto;left:-1.6rem}
 .snd-btn{position:absolute;top:.6rem;left:.6rem;z-index:3;font:800 .8rem/1 inherit;background:#f2b544;color:#10213b;border:2px solid #10213b;box-shadow:3px 3px 0 #10213b;padding:.45rem .65rem;cursor:pointer}
 html[dir=rtl] .snd-btn{left:auto;right:.6rem}
 .st-stop-media .st-fig img{max-height:22rem;object-fit:contain;background:#10213b}
+
+/* graduation cap on the year */
+.yr-cap{position:relative;display:inline-block;font-weight:800}
+.yr-cap::before{content:"🎓";position:absolute;left:50%;top:-.95em;transform:translateX(-50%) rotate(-12deg);font-size:.85em;line-height:1}
+/* turning point */
+.tp-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.4rem;align-items:center}
+.tp-copy p{font-size:1.15rem;line-height:1.8;color:#3d4656}.tp-copy p+p{margin-top:1rem}
+.tp-copy p:last-child{font-weight:800;color:var(--ink)}
+.tp-media{display:flex;flex-direction:column;gap:1.4rem}
+.tp-fig{margin:0;background:#fff;border:3px solid var(--line);box-shadow:6px 6px 0 var(--line);padding:.8rem .8rem 0;transform:rotate(-1deg)}
+.tp-fig.letter{transform:rotate(1.2deg)}
+.tp-fig img{display:block;width:100%;height:auto}
+.tp-fig figcaption{font-weight:800;font-size:.82rem;padding:.55rem 0 .7rem;color:var(--ink)}
+.learn-more{display:flex;justify-content:center;margin-top:2rem}
+@media(max-width:900px){.tp-grid{grid-template-columns:1fr}}
+.yr-cap::before{content:none}
+.yr-cap::after{content:"🎓";display:inline-block;font-size:.85em;margin-inline-start:.15em;transform:rotate(-12deg) translateY(-.35em)}

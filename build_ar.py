@@ -265,7 +265,7 @@ def home_sections():
 <section id="campus" class="section">
   <div class="section-heading"><h2>الجزء اللي الجامعة ما حطّت عليه درجات.</h2></div>
   <p class="campus-lede body-copy">في جامعة المنصورة لعبت ويّا فريق كرة السلة حق الكلية، وشاركت في مسار ريادة الأعمال في إبداع، وخذت جايزة Campus Director من Hult Prize.</p>
-  <div class="campus-photos">{slot("مكان صورة", "فريق كرة السلة حق الكلية", "", "vol-league-team")}{slot("مكان صورة", "إبداع، جامعة المنصورة", "", "ibdaa-mansoura")}{slot("مكان صورة", "Hult Prize، جامعة المنصورة", "", "ammar-hult-innovation-day")}</div>
+  <div class="campus-photos">{slot("مكان صورة", "فريق كرة السلة حق الكلية", "", "vol-league-team")}{slot("مكان صورة", "IEEE Victoris 2.0", "", "ibdaa-mansoura")}{slot("مكان صورة", "Hult Prize، جامعة المنصورة", "", "ammar-hult-innovation-day")}</div>
   <div class="campus-stats">
     <div class="card campus-stat"><span>كرة السلة في الكلية</span><strong>بطل 3 مرات</strong><p>فريق الكلية في جامعة المنصورة: 2019 و2021 و2022.</p></div>
     <div class="card campus-stat"><span>إبداع، جامعة المنصورة</span><strong>المركز الأول</strong><p>مسار ريادة الأعمال.</p></div>

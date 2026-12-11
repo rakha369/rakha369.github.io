@@ -6,6 +6,7 @@ import hashlib
 import dg_story
 import actvex_story
 import nafees_story
+import volunteer
 STORIES = {"dg-collar": dg_story, "nafees-ai": nafees_story}
 
 ROOT = Path(__file__).parent
@@ -794,6 +795,7 @@ def education():
   <div class="section-heading"><h2>Where my head goes when nobody assigns a task.</h2></div>
   <div class="campus-stats">{rs}</div>
 </section>"""
+    body += volunteer.BLOCK["en"]
     write("education", page("education", "Education | Ammar Rakha", body))
 
 def contact():

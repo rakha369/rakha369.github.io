@@ -3,6 +3,7 @@ from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_qu
 import dg_story
 import actvex_story
 import nafees_story
+import volunteer
 STORIES = {"dg-collar": dg_story, "nafees-ai": nafees_story}
 
 NAV = [("about", "نبذة عنّي"), ("education", "دراستي"), ("experience", "خبراتي"),
@@ -497,6 +498,7 @@ def education():
   <div class="section-heading"><h2>وين يروح بالي يوم محد معطيني مهمة.</h2></div>
   <div class="campus-stats">{rs}</div>
 </section>"""
+    body += volunteer.BLOCK["ar"]
     w("education", "دراستي" + SUFFIX, body)
 
 def contact():

@@ -7,6 +7,7 @@ import dg_story
 import actvex_story
 import nafees_story
 import volunteer
+import school
 STORIES = {"dg-collar": dg_story, "nafees-ai": nafees_story}
 
 ROOT = Path(__file__).parent
@@ -519,17 +520,6 @@ def home_sections():
   <div class="timeline">{tl}</div>
   <div class="learn-more"><a class="primary-action" href="/experience/">Learn more →</a></div>
 </section>
-<section class="section" style="padding-top:0">
-  <div class="feature-grid">
-    <div class="feature-copy">
-      <h2>I cut my teeth on hardware in Abu Dhabi.</h2>
-      <p class="body-copy">July to August 2022 at Life Medical Equipment, learning how real medical systems are run and maintained, not the brochure version.</p>
-      <p class="body-copy">I studied the operation and maintenance of DVT-2600, DTS-3000 and radiofrequency ablation systems, and worked with colleagues and clients from the UAE, India and the Philippines.</p>
-    </div>
-    <div class="feature-photos">{slot("Photo slot", "Life Medical Equipment, Abu Dhabi", "", "ammar-lifemedical-device")}{slot("Photo slot", "On the equipment", "", "ammar-lifemedical-board")}</div>
-  </div>
-  <div class="hero-actions"><a class="secondary-action" href="/experience/">The whole nine yards: full experience →</a></div>
-</section>
 
 
 <section id="stack" class="wrap">
@@ -677,7 +667,8 @@ def experience():
 <section class="section">
   <div class="section-heading"><h2>Six trainee badges: 2023 was a whirlwind.</h2></div>
   <div class="train-grid">{tr}</div>
-</section>"""
+</section>
+{school.BLOCK["en"]}"""
     write("experience", page("experience", "Experience | Ammar Rakha", body))
 
 def project_card(p):

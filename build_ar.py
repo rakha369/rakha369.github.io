@@ -4,6 +4,7 @@ import dg_story
 import actvex_story
 import nafees_story
 import volunteer
+import school
 STORIES = {"dg-collar": dg_story, "nafees-ai": nafees_story}
 
 NAV = [("about", "نبذة عنّي"), ("education", "دراستي"), ("experience", "خبراتي"),
@@ -251,17 +252,6 @@ def home_sections():
   <div class="timeline">{tl}</div>
   <div class="learn-more"><a class="primary-action" href="/ar/experience/">اعرف أكثر ←</a></div>
 </section>
-<section class="section" style="padding-top:0">
-  <div class="feature-grid">
-    <div class="feature-copy">
-      <h2>تدريبي في الهاردوير كان في أبوظبي.</h2>
-      <p class="body-copy">من يوليو لين أغسطس 2022 في Life Medical Equipment. تعلّمت كيف الأجهزة الطبية الحقيقية تشتغل وتنصان، مب نسخة البروشور.</p>
-      <p class="body-copy">درست تشغيل وصيانة أجهزة DVT-2600 وDTS-3000 وأنظمة الكيّ بالترددات الراديوية، واشتغلت ويّا زملاء وعملاء من الإمارات والهند والفلبين.</p>
-    </div>
-    <div class="feature-photos">{slot("مكان صورة", "Life Medical Equipment، أبوظبي", "", "ammar-lifemedical-device")}{slot("مكان صورة", "ويّا الأجهزة", "", "ammar-lifemedical-board")}</div>
-  </div>
-  <div class="hero-actions"><a class="secondary-action" href="/ar/experience/">كل خبراتي وتدريباتي ←</a></div>
-</section>
 
 
 <section id="stack" class="wrap">
@@ -404,7 +394,8 @@ def experience():
 <section class="section">
   <div class="section-heading"><h2>ست شارات متدرّب… و2023 كانت مليانة.</h2></div>
   <div class="train-grid">{tr}</div>
-</section>"""
+</section>
+{school.BLOCK["ar"]}"""
     w("experience", "خبراتي" + SUFFIX, body)
 
 def projects():

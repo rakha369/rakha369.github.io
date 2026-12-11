@@ -999,3 +999,4 @@ html[dir=rtl] .snd-btn{left:auto;right:.6rem}
 .degree-photo img,.degree:first-child .degree-photo img{height:24rem;max-height:none;object-fit:cover;object-position:50% 25%}
 .degree-grid{align-items:stretch}.degree{display:flex;flex-direction:column}.degree-photo{margin-top:auto;padding-top:6px}
 .degree .degree-photo{margin-top:1.3rem}
+.foot-astro{font-weight:800;font-size:1.05rem;margin:.6rem 0}

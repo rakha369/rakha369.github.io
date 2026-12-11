@@ -238,7 +238,7 @@ def home_sections():
   <div><h2>من 9 لـ 5 على الساعة.<br>وكذا أدفع الفواتير.</h2></div>
   <div class="intro-grid body-copy">
     <p>تخرّجت من كلية الهندسة في جامعة المنصورة، قسم هندسة الإلكترونيات والاتصالات، دفعة <span class="yr-cap">2024</span>، وبعدها دخلت برنامج الماجستير في هندسة الحاسبات والتحكم الآلي. بالنهار أدرّس طلاب الجامعة <span class="co-link">التفاضل والتكامل والرياضيات البحتة</span>.</p>
-    <p>وبالليل أنا Managing Partner في <a class="co-link" href="{RAKTECH_LI}" target="_blank" rel="noopener">RakTech Sports</a>، وريادي أعمال ماسك الشغل اليومي والتنظيم: الإدارة المالية، والتسويق، وتجهيز العقود ويّا وكلاء اللاعبين. الفكرة بسيطة: جدّي في الشغل، ومب جدّي أبد في إني أسوّي البرمجة أفخم من متغيّر اسمه واضح وكود يشتغل.</p>
+    <p>وبالليل أنا Managing Partner في <a class="co-link" href="{RAKTECH_LI}" target="_blank" rel="noopener">RakTech Sports</a>، وريادي أعمال ماسك الشغل اليومي والتنظيم: الإدارة المالية، والتسويق، وتجهيز العقود ويّا وكلاء اللاعبين.</p>
   </div>
 </section>
 {modes_section("ar")}
@@ -275,11 +275,10 @@ def home_sections():
 </section>
 
 <section id="life" class="section">
-  <div class="section-heading"><h2>فيديوهات، وتدريس، وملعب كرة سلة.</h2></div>
+  <div class="section-heading"><h2>بعيد عن الدوام: أنقل الخبرة.</h2></div>
   <div class="life-grid">
-    <article class="card life-card"><span class="label-sm">صناعة فيديوهات</span><h3>أسوّي فيديوهات.</h3>{slot("مكان صورة", "ضيف في بودكاست MEGast", "", "ammar-megast-podcast")}</article>
+    <article class="card life-card"><span class="label-sm">نقل الخبرة</span><h3>أنقل الخبرة للأجيال الجاية.</h3><p>ضيف في بودكاست MEGast، الحلقة 1: مشاريع التخرّج. <a class="text-link" href="https://www.youtube.com/watch?v=Uu553EFht8Q" target="_blank" rel="noopener">شوف الحلقة ←</a></p>{slot("مكان صورة", "ضيف في بودكاست MEGast", "", "ammar-megast-podcast")}</article>
     <article class="card life-card"><span class="label-sm">التدريس</span><h3><span dir="ltr">100+</span> طالب والعدد يزيد.</h3><p>Scratch وApp Inventor وArduino وPython وتحليل البيانات.</p>{slot("مكان صورة", "ويّا طلابي", "", "isef-01")}</article>
-    <article class="card life-card"><span class="label-sm">كرة السلة</span><h3>ثلاث بطولات ويّا الكلية.</h3><p>ويّا فريق الكلية في جامعة المنصورة.</p>{slot("مكان صورة", "في الملعب")}</article>
   </div>
 </section>
 
@@ -293,7 +292,7 @@ def home_sections():
         <p>الفضول أول، وحل المشاكل وراه على طول.</p>
         <p>أشوف أبعد من المهمة اللي قدامي عسب أفهم كيف يشتغل النظام كامل.</p>
         <p>مجال جديد؟ أتعلّمه بسرعة وأدوّر على التحدي العملي فيه.</p>
-        <p>إذا مب شغّال وتكلفته مب معقولة، يعني بعده ما خلص.</p>
+        <p>أضيف المرح للتعلّم، لأني من جيل شباب المستقبل.</p>
         <p>الشغل التقني لازم يطلع بنتيجة لها معنى وقيمة حقيقية للبزنس.</p>
       </div>
     </div>
@@ -357,7 +356,7 @@ def about():
         <p>الفضول أول، وحل المشاكل وراه على طول.</p>
         <p>أشوف أبعد من المهمة اللي قدامي عسب أفهم كيف يشتغل النظام كامل.</p>
         <p>مجال جديد؟ أتعلّمه بسرعة وأدوّر على التحدي العملي فيه.</p>
-        <p>إذا مب شغّال وتكلفته مب معقولة، يعني بعده ما خلص.</p>
+        <p>أضيف المرح للتعلّم، لأني من جيل شباب المستقبل.</p>
         <p>الشغل التقني لازم يطلع بنتيجة لها معنى وقيمة حقيقية للبزنس.</p>
       </div>
     </div>

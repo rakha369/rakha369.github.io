@@ -154,7 +154,7 @@ def site_footer(lang, nav_html, with_map=False):
     <p class="section-kicker">{e(a)}</p>
     <p class="foot-saying">{e(SAYING[lang])}</p>
     <p class="foot-line">{e(b)}</p>
-    <nav aria-label="Footer">{nav_html}</nav>
+    <p class="foot-astro">{"I’m an astronaut going on a journey." if lang == "en" else "أنا رائد فضاء رايح في رحلة."} 🧑‍🚀</p>
     <p class="foot-copyright">{e(c)}</p>
   </div>
   {f'<div class="footer-map">{dubai_map(lang)}</div>' if with_map else ''}
@@ -506,7 +506,7 @@ def home_sections():
   <div><h2>9 to 5 on the clock.<br>How I pay the bills.</h2></div>
   <div class="intro-grid body-copy">
     <p>I graduated from Mansoura University’s Faculty of Engineering in Electronics and Communications Engineering, class of <span class="yr-cap">2024</span>, then went into the MSc program in Computer and Control Engineering. By day I teach university students <span class="co-link">calculus and pure mathematics</span>.</p>
-    <p>By night I’m Managing Partner at <a class="co-link" href="{RAKTECH_LI}" target="_blank" rel="noopener">RakTech Sports</a>, running the day-to-day as an entrepreneur: the finances, the marketing, keeping the operation organised, and drawing up contracts with players’ agents. The vibe’s simple: dead serious about the craft, not buying the hype that software is anything fancier than a well-named variable and a green build.</p>
+    <p>By night I’m Managing Partner at <a class="co-link" href="{RAKTECH_LI}" target="_blank" rel="noopener">RakTech Sports</a>, running the day-to-day as an entrepreneur: the finances, the marketing, keeping the operation organised, and drawing up contracts with players’ agents.</p>
   </div>
 </section>
 {modes_section("en")}
@@ -543,11 +543,10 @@ def home_sections():
 </section>
 
 <section id="life" class="section">
-  <div class="section-heading"><h2>Off the clock: videos, teaching and hoops.</h2></div>
+  <div class="section-heading"><h2>Off the clock: passing it on.</h2></div>
   <div class="life-grid">
-    <article class="card life-card"><span class="label-sm">Making videos</span><h3>Behind the camera, too.</h3>{slot("Photo slot", "Guest on the MEGast podcast", "", "ammar-megast-podcast")}</article>
+    <article class="card life-card"><span class="label-sm">Passing it on</span><h3>Handing the experience to the next generation.</h3><p>Guest on the MEGast podcast, Episode 1: graduation projects. <a class="text-link" href="https://www.youtube.com/watch?v=Uu553EFht8Q" target="_blank" rel="noopener">Watch the episode →</a></p>{slot("Photo slot", "Guest on the MEGast podcast", "", "ammar-megast-podcast")}</article>
     <article class="card life-card"><span class="label-sm">Teaching</span><h3>100+ students and counting.</h3><p>Scratch, App Inventor, Arduino, Python and data analysis.</p>{slot("Photo slot", "With my students", "", "isef-01")}</article>
-    <article class="card life-card"><span class="label-sm">Basketball</span><h3>Three faculty titles in the bag.</h3><p>With Mansoura University’s faculty team.</p>{slot("Photo slot", "On the court")}</article>
   </div>
 </section>
 
@@ -561,7 +560,7 @@ def home_sections():
         <p>Curiosity first, problem-solving right after.</p>
         <p>I don’t miss the forest for the trees: I zoom out to see how the whole system works.</p>
         <p>New industry? I hit the ground running and go straight for the real-world snag.</p>
-        <p>If it isn’t functional and cost-effective, it isn’t finished.</p>
+        <p>I add fun to learning, because I’m from the generation of tomorrow’s youth.</p>
         <p>Tech for tech’s sake doesn’t cut it: the work has to land real business value.</p>
       </div>
     </div>
@@ -630,7 +629,7 @@ def about():
         <p>Curiosity first, problem-solving right after.</p>
         <p>I don’t miss the forest for the trees: I zoom out to see how the whole system works.</p>
         <p>New industry? I hit the ground running and go straight for the real-world snag.</p>
-        <p>If it isn’t functional and cost-effective, it isn’t finished.</p>
+        <p>I add fun to learning, because I’m from the generation of tomorrow’s youth.</p>
         <p>Tech for tech’s sake doesn’t cut it: the work has to land real business value.</p>
       </div>
     </div>

@@ -533,7 +533,7 @@ def home_sections():
 <section id="campus" class="section">
   <div class="section-heading"><h2>The part university didn’t grade.</h2></div>
   <p class="campus-lede body-copy">Outside the lecture hall at Mansoura University, I balled for the faculty basketball team, went all in on the Ibdaa entrepreneurship track, and walked away with the Hult Prize Campus Director Award.</p>
-  <div class="campus-photos">{slot("Photo slot", "Faculty basketball team")}{slot("Photo slot", "Ibdaa, Mansoura University")}{slot("Photo slot", "Hult Prize, Mansoura University", "", "ammar-hult-innovation-day")}</div>
+  <div class="campus-photos">{slot("Photo slot", "Faculty basketball team", "", "vol-league-team")}{slot("Photo slot", "Ibdaa, Mansoura University", "", "ibdaa-mansoura")}{slot("Photo slot", "Hult Prize, Mansoura University", "", "ammar-hult-innovation-day")}</div>
   <div class="campus-stats">
     <div class="card campus-stat"><span>Faculty basketball</span><strong>3× champions</strong><p>Mansoura University faculty team: 2019, 2021 and 2022.</p></div>
     <div class="card campus-stat"><span>Ibdaa, Mansoura University</span><strong>1st place</strong><p>Entrepreneurship track.</p></div>

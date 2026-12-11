@@ -515,6 +515,7 @@ def home_sections():
   <div class="project-grid">{cards}</div>
 </section>
 
+{school.BLOCK["en"]}
 <section id="work" class="section">
   <div class="section-heading"><h2>Hustle Journey.</h2><p class="sub arena-sub">Crafts gained from the arenas.</p></div>
   <div class="timeline">{tl}</div>
@@ -667,8 +668,7 @@ def experience():
 <section class="section">
   <div class="section-heading"><h2>Six trainee badges: 2023 was a whirlwind.</h2></div>
   <div class="train-grid">{tr}</div>
-</section>
-{school.BLOCK["en"]}"""
+</section>"""
     write("experience", page("experience", "Experience | Ammar Rakha", body))
 
 def project_card(p):

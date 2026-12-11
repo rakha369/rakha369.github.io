@@ -247,6 +247,7 @@ def home_sections():
   <div class="project-grid">{cards}</div>
 </section>
 
+{school.BLOCK["ar"]}
 <section id="work" class="section">
   <div class="section-heading"><h2>رحلة الكفاح.</h2><p class="sub arena-sub">حِرَف تعلّمتها من الميادين.</p></div>
   <div class="timeline">{tl}</div>
@@ -394,8 +395,7 @@ def experience():
 <section class="section">
   <div class="section-heading"><h2>ست شارات متدرّب… و2023 كانت مليانة.</h2></div>
   <div class="train-grid">{tr}</div>
-</section>
-{school.BLOCK["ar"]}"""
+</section>"""
     w("experience", "خبراتي" + SUFFIX, body)
 
 def projects():

@@ -956,3 +956,15 @@ html[dir=rtl] .snd-btn{left:auto;right:.6rem}
 .vol-copy p+p{margin-top:.7rem}
 .school-badge{display:grid;place-items:center;align-content:center;gap:.4rem;min-height:18rem;font-size:5rem;background:#f2b544;border:3px solid var(--line);box-shadow:6px 6px 0 var(--line);transform:rotate(-1.5deg)}
 .school-badge span{font-size:2.6rem;font-weight:900;color:var(--ink)}
+
+/* school: three across, one featured photo each */
+.sc-row{display:grid;grid-template-columns:1.25fr .85fr 1fr;gap:2.2rem;align-items:start}
+.sc-fig{margin:0 0 1.4rem;background:#fff;border:3px solid var(--line);box-shadow:7px 7px 0 var(--line);padding:8px;transform:rotate(-1.6deg)}
+.sc-col:nth-child(2) .sc-fig{transform:rotate(1.8deg)}.sc-col:nth-child(3) .sc-fig{transform:rotate(-.8deg)}
+.sc-fig img{display:block;width:100%;height:19rem;object-fit:cover;object-position:50% 30%}
+.sc-col:nth-child(2) .sc-fig img{height:22rem}
+.sc-badge{display:flex;flex-direction:column;align-items:center;justify-content:center;height:19rem;background:#f2b544;box-sizing:border-box}
+.sc-emoji{font-size:4.5rem;line-height:1}.sc-num{font-size:3rem;font-weight:900;color:var(--ink);line-height:1.1}.sc-lbl{font-weight:800;color:var(--ink)}
+.sc-copy h3{font-size:1.45rem;font-weight:800;line-height:1.15;margin:.25rem 0 .6rem}
+.sc-copy p{font-size:.98rem;line-height:1.75;color:#3d4656}.sc-copy p+p{margin-top:.6rem}
+@media(max-width:900px){.sc-row{grid-template-columns:1fr}.sc-fig img,.sc-col:nth-child(2) .sc-fig img{height:18rem}}

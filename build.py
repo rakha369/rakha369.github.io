@@ -5,6 +5,8 @@ from pathlib import Path
 import hashlib
 import dg_story
 import actvex_story
+import nafees_story
+STORIES = {"dg-collar": dg_story, "nafees-ai": nafees_story}
 
 ROOT = Path(__file__).parent
 VER = hashlib.md5((ROOT/"assets/styles.css").read_bytes()+(ROOT/"assets/site.js").read_bytes()).hexdigest()[:8]
@@ -309,7 +311,7 @@ PROJECTS = [
               bullets(["<b>1st Place</b>, Ministry of Youth and Sports Incubator, among 90+ startups."])),
          ]),
     dict(slug="nafees-ai", name="NaFees AI", mark="NF", kind="AI for education",
-         lede="An EdTech startup, formerly Anatomy Lab, bringing generative AI into how students learn.",
+         lede="A medical LLM that helps students. It started as Anatomy Lab, a VR surgery trainer for medical students.",
          meta=["EdTech", "Startup", "Formerly Anatomy Lab"],
          stack=["Generative AI", "Education"],
          chapters=[
@@ -718,7 +720,7 @@ def projects():
     </div>
     <div class="dossier-cover">{slot("Cover image slot", p['name'], "cover-contain" if p['slug'] in COVER_CONTAIN else "", COVERS.get(p['slug']))}</div>
   </header>
-  {dg_story.render("en", story_media("en"), e) if p["slug"] == "dg-collar" else f'<div class="dossier-body"><nav class="dossier-rail" aria-label="Dossier chapters">{rail}</nav><div class="dossier-chapters">{ch}</div></div>{photo_wall(p["slug"], "en")}'}
+  {STORIES[p["slug"]].render("en", story_media("en"), e) if p["slug"] in STORIES else f'<div class="dossier-body"><nav class="dossier-rail" aria-label="Dossier chapters">{rail}</nav><div class="dossier-chapters">{ch}</div></div>{photo_wall(p["slug"], "en")}'}
   <nav class="dossier-pager" aria-label="More projects">{pl}<a class="dossier-pager-home" href="/experience/#projects">All projects</a>{nl}</nav>
 </article>"""
         write(f"projects/{p['slug']}", page(f"projects/{p['slug']}", f"{p['name']} | Ammar Rakha", body, p["lede"]))

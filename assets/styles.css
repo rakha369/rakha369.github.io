@@ -925,3 +925,13 @@ html[dir=rtl] .snd-btn{left:auto;right:.6rem}
 .ax-pair .ax-fig img{height:16rem;object-fit:cover;object-position:50% 30%}
 .ax-fig figcaption{font-weight:800;font-size:.8rem;padding:.5rem .2rem .6rem;color:var(--ink)}
 @media(max-width:900px){.ax-grid{grid-template-columns:1fr}.ax-media{position:static}}
+
+.st-pivot-strong{margin-top:1.2rem!important;font-weight:800;font-size:1.4rem!important;color:var(--ink)!important;background:#f2b544;border:3px solid var(--line);box-shadow:5px 5px 0 var(--line);padding:1rem 1.2rem;display:inline-block}
+.st-more{grid-template-columns:repeat(3,1fr)!important}
+.st-more .st-fig:first-child{grid-column:auto}
+.st-more .st-fig img,.st-more .st-fig video{height:15rem;object-fit:cover}
+@media(max-width:900px){.st-more{grid-template-columns:1fr 1fr!important}}
+.st-stop-media video{max-height:26rem;object-fit:contain}
+.st-more{grid-template-columns:repeat(4,1fr)!important}
+.st-more .st-fig:first-child{grid-column:span 2}
+@media(max-width:900px){.st-more{grid-template-columns:1fr 1fr!important}.st-more .st-fig:first-child{grid-column:1/-1}}

@@ -283,7 +283,6 @@ def home_sections():
   </div>
 </section>
 
-{gallery("ar")}
 
 <section class="wrap">
   <div class="card character-section">

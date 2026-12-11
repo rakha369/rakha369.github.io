@@ -551,7 +551,6 @@ def home_sections():
   </div>
 </section>
 
-{gallery("en")}
 
 <section class="wrap">
   <div class="card character-section">

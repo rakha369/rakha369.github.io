@@ -489,6 +489,7 @@ def education():
       <span class="label-sm">جامعة المنصورة</span>
       <p class="body-copy">مشروع التخرج: <b>نظام ذكي لمراقبة الأبقار باستخدام الـIoT والذكاء الاصطناعي لاكتشاف الشبق</b>. التقدير: امتياز.</p>
       <p class="body-copy"><a class="text-link" href="/ar/projects/dg-collar/">اقرا ملف DG Collar ←</a></p>
+          <figure class="degree-photo"><img src="/assets/photos/bsc-graduation.jpg" alt="يوم التخرّج، كلية الهندسة، جامعة المنصورة" loading="lazy"><figcaption>يوم التخرّج، كلية الهندسة، جامعة المنصورة</figcaption></figure>
     </article>
   </div>
 </section>

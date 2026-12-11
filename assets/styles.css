@@ -935,3 +935,7 @@ html[dir=rtl] .snd-btn{left:auto;right:.6rem}
 .st-more{grid-template-columns:repeat(4,1fr)!important}
 .st-more .st-fig:first-child{grid-column:span 2}
 @media(max-width:900px){.st-more{grid-template-columns:1fr 1fr!important}.st-more .st-fig:first-child{grid-column:1/-1}}
+
+.degree-photo{margin:1.3rem 0 0;background:#fff;border:3px solid var(--line);box-shadow:5px 5px 0 var(--line);padding:6px 6px 0;transform:rotate(-1.2deg)}
+.degree-photo img{display:block;width:100%;height:22rem;object-fit:cover;object-position:60% 30%}
+.degree-photo figcaption{font-weight:800;font-size:.8rem;padding:.5rem .2rem .6rem;color:var(--ink)}

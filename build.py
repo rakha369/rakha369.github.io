@@ -786,6 +786,7 @@ def education():
       <span class="label-sm">Mansoura University</span>
       <p class="body-copy">Graduation project: <b>Smart Cattle Monitoring System Using IoT and AI for Heat Detection</b>. Project grade: Excellent.</p>
       <p class="body-copy"><a class="text-link" href="/projects/dg-collar/">Read the DG Collar dossier →</a></p>
+          <figure class="degree-photo"><img src="/assets/photos/bsc-graduation.jpg" alt="Graduation day, Faculty of Engineering, Mansoura University" loading="lazy"><figcaption>Graduation day, Faculty of Engineering, Mansoura University</figcaption></figure>
     </article>
   </div>
 </section>

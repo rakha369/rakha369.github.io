@@ -285,14 +285,13 @@ def home_sections():
 
 <section class="wrap">
   <div class="card character-section">
-    <div class="char-photo">{slot("مكان صورة", "عمّار بن ياسر", "", "ammar-howiroll")}<div class="char-sticker"><img class="st-sticker" src="/assets/photos/spacetoon-sticker.png" alt="Spacetoon" loading="lazy"></div></div>
+    <div class="char-photo">{slot("مكان صورة", "عمّار بن ياسر", "", "ammar-howiroll")}<div class="char-sticker"><p class="char-fun">أضيف المرح للتعلّم، لأني من جيل شباب المستقبل.</p><img class="st-sticker" src="/assets/photos/spacetoon-sticker.png" alt="Spacetoon" loading="lazy"></div></div>
     <div>
       <h2 class="stack-title">كيف أشتغل صدق.</h2>
       <div class="principles">
         <p>الفضول أول، وحل المشاكل وراه على طول.</p>
         <p>أشوف أبعد من المهمة اللي قدامي عسب أفهم كيف يشتغل النظام كامل.</p>
         <p>مجال جديد؟ أتعلّمه بسرعة وأدوّر على التحدي العملي فيه.</p>
-        <p>أضيف المرح للتعلّم، لأني من جيل شباب المستقبل.</p>
         <p>الشغل التقني لازم يطلع بنتيجة لها معنى وقيمة حقيقية للبزنس.</p>
       </div>
     </div>
@@ -349,14 +348,13 @@ def about():
     <div class="stack-groups">{stack}</div>
   </div>
   <div class="card character-section">
-    <div class="char-photo">{slot("مكان صورة", "عمّار بن ياسر", "", "ammar-howiroll")}<div class="char-sticker"><img class="st-sticker" src="/assets/photos/spacetoon-sticker.png" alt="Spacetoon" loading="lazy"></div></div>
+    <div class="char-photo">{slot("مكان صورة", "عمّار بن ياسر", "", "ammar-howiroll")}<div class="char-sticker"><p class="char-fun">أضيف المرح للتعلّم، لأني من جيل شباب المستقبل.</p><img class="st-sticker" src="/assets/photos/spacetoon-sticker.png" alt="Spacetoon" loading="lazy"></div></div>
     <div>
       <h2 {h2s}>كيف أشتغل صدق.</h2>
       <div class="principles">
         <p>الفضول أول، وحل المشاكل وراه على طول.</p>
         <p>أشوف أبعد من المهمة اللي قدامي عسب أفهم كيف يشتغل النظام كامل.</p>
         <p>مجال جديد؟ أتعلّمه بسرعة وأدوّر على التحدي العملي فيه.</p>
-        <p>أضيف المرح للتعلّم، لأني من جيل شباب المستقبل.</p>
         <p>الشغل التقني لازم يطلع بنتيجة لها معنى وقيمة حقيقية للبزنس.</p>
       </div>
     </div>

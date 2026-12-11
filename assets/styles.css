@@ -1030,3 +1030,11 @@ html[dir=rtl] .life-card .label-sm{letter-spacing:0}
 @media(max-width:600px){.char-sticker .st-sticker{height:5.5rem}}
 .char-photo{align-items:flex-end}
 .char-sticker{margin-top:-1.8rem;margin-inline-end:-1rem}
+
+/* sticker + fun line under the portrait */
+.char-photo{align-items:stretch}
+.char-sticker{display:flex;align-items:center;gap:.9rem;margin:1rem 0 0;padding:.8rem 1rem;background:#fdf1dc;border:2px solid var(--line);box-shadow:4px 4px 0 var(--line)}
+.char-fun{margin:0;font-weight:800;font-size:1rem;line-height:1.5;color:var(--ink);flex:1}
+.char-sticker .st-sticker{height:3.6rem;flex:none;transform:rotate(-6deg)}
+@media(max-width:600px){.char-sticker .st-sticker{height:3rem}}
+.char-sticker .st-sticker{height:4.6rem}

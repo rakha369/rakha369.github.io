@@ -29,12 +29,13 @@ STEPS = [
 
 def block(lang):
     h, sub = ("The part school didn’t grade.", "High school: the steps that shaped who I am, in order.") if lang == "en" else ("الجزء اللي المدرسة ما حطّت له درجة.", "الثانوي: الخطوات اللي شكّلت شخصيتي، بالترتيب.")
+    more = "Read more →" if lang == "en" else "اقرا أكثر ←"
     cards = []
     for n, (imgs, en, ar) in enumerate(STEPS, 1):
         t, k, ps = en if lang == "en" else ar
-        body = "".join(f"<p>{p}</p>" for p in ps)
-        media = f'<figure class="sc-fig"><img src="/assets/photos/{imgs[0]}.jpg" alt="{t}" loading="lazy"></figure>' if imgs else '<div class="sc-fig sc-badge" aria-hidden="true"><span class="sc-emoji">📚</span><span class="sc-num" dir="ltr">100+</span><span class="sc-lbl">' + ("books" if lang == "en" else "كتاب") + '</span></div>'
-        cards.append(f'<article class="sc-col">{media}<div class="sc-copy"><p class="st-num">0{n} · {k}</p><h3>{t}</h3>{body}</div></article>')
+        full = "".join(f"<p>{p}</p>" for p in ps)
+        media = f'<figure class="sc-fig"><img src="/assets/photos/{imgs[0]}.jpg" alt="{t}" loading="lazy"><figcaption>{t}</figcaption></figure>'
+        cards.append(f'<article class="sc-col" tabindex="0" role="button" aria-haspopup="dialog">{media}<div class="sc-copy"><p class="st-num">0{n} · {k}</p><h3>{t}</h3><p class="sc-excerpt">{ps[0]}</p><span class="sc-more">{more}</span></div><div class="sc-full" hidden><p class="st-num">0{n} · {k}</p><h3>{t}</h3>{full}</div></article>')
     return f'''<section id="school" class="section">
   <div class="section-heading"><h2>{h}</h2><p class="sub arena-sub">{sub}</p></div>
   <div class="sc-row">{"".join(cards)}</div>

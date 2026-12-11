@@ -994,3 +994,8 @@ html[dir=rtl] .snd-btn{left:auto;right:.6rem}
 @media(max-width:800px){.sc-pop-card{grid-template-columns:1fr}}
 .sc-more{align-self:flex-start}
 .degree:first-child .degree-photo img{height:auto;max-height:30rem;object-fit:contain;background:#fff}
+
+/* education: both degree photos the same size */
+.degree-photo img,.degree:first-child .degree-photo img{height:24rem;max-height:none;object-fit:cover;object-position:50% 25%}
+.degree-grid{align-items:stretch}.degree{display:flex;flex-direction:column}.degree-photo{margin-top:auto;padding-top:6px}
+.degree .degree-photo{margin-top:1.3rem}

@@ -6,7 +6,7 @@ T = {
  "lead": "DG Collar took a piece of my life and the way I think. This is how it happened, chapter by chapter.",
  "chapters": [
   ("01", "The late start", "Back from summer, and no team.",
-   ["I came back from the summer break going into third year, Communications department, and found I had no graduation team. Nobody at all.",
+   ["I came back from the summer break after third year, going into fourth year, the graduation year, in the Communications department, and found I had no graduation team. Nobody at all.",
     "So I made a decision: whoever ends up with me, we are building a project that stays immortal and leaves a good memory.",
     "We were sitting at UCCD, the Career Development Center at the Faculty of Engineering, and nobody had an idea. So they left me to think on my own."],
    None),
@@ -30,7 +30,7 @@ T = {
  ],
  "quote": "“Guys, we’re going to do one, two, three. This project is going to be boom.”",
  "how_h": "How the collar works.", "how_k": "06 · The build",
- "how": [("📡", "The collar", "Sensors read movement, body temperature and heart rate."),
+ "how": [("🐄", "The collar", "Sensors read movement, body temperature and heart rate."),
          ("🧠", "The AI model", "Learns each cow’s patterns and how active she is."),
          ("☁️", "The cloud", "The data is uploaded and processed in the cloud."),
          ("📱", "The farm", "Results reach the farm’s mobile app and web service.")],
@@ -52,9 +52,10 @@ T = {
  "team_k": "09 · The team", "team_h": "More than brothers and sisters.",
  "team": [("Ammar", "Business plan, product development and UI/UX. Turned the business problem into features.", "Now in the UAE."),
           ("Nada", "The first to join. Research and the business model, with the same passion from day one.", "Now in Egypt, working in data engineering."),
-          ("Mohamed Gehad", "Embedded systems engineer. Turned the sensors and their data into readings that make sense.", "Now studying Interdisciplinary Engineering at Trier University."),
+          ("Mohamed Gehad", "Embedded systems engineer. Turned the sensors and their data into readings that make sense.", "Now in Germany, studying Interdisciplinary Engineering at Trier University."),
           ("Mohamed Gad", "Content creator with 600,000+ followers across social media, and the team’s video editor.", "")],
  "team_p": "We were more than siblings, and it still hurts that life pulled us apart.",
+ "thanks": "I am deeply grateful to these people. I saw them every single day in Mansoura. I left home at 8 in the morning and came back at 5 the next morning, between field visits to the farms and closing out the project. They were the family that stood with me in every moment. I will never forget them, and I will love them for the rest of my life.",
  "bye_h": "Moments that stabbed my heart with tears.",
  "bye_p": "This was the last time I saw our beloved team, whose souls I will never ever forget, no matter how old I get.",
  "bye_media": ["dg-05", "vid:dg-vid-01", "dg-06"],
@@ -64,7 +65,7 @@ T = {
  "lead": "DG Collar خذ جزء من حياتي ومن طريقة تفكيري. هذي القصة، فصل ورا فصل.",
  "chapters": [
   ("01", "البداية المتأخرة", "رجعت من الصيف… وما عندي فريق.",
-   ["رجعت من إجازة الصيف وأنا داخل سنة ثالثة، قسم اتصالات، ولقيت نفسي بدون فريق تخرّج. ولا أحد.",
+   ["رجعت من إجازة صيف سنة ثالثة وأنا داخل سنة رابعة، سنة التخرّج، قسم اتصالات، ولقيت نفسي بدون فريق تخرّج. ولا أحد.",
     "فقررت: أي أحد بيكون ويّاي في الفريق، بنسوّي مشروع يظل مخلّد ويترك ذكرى حلوة.",
     "كنّا قاعدين في UCCD، مركز التطوير المهني في كلية الهندسة، وما حد عنده فكرة. فخلّوني أفكّر بروحي."],
    None),
@@ -88,7 +89,7 @@ T = {
  ],
  "quote": "«يا جماعة، بنسوّي واحد واثنين وثلاثة، والمشروع هذا بيكون بوم.»",
  "how_h": "كيف يشتغل الطوق.", "how_k": "06 · البناء",
- "how": [("📡", "الطوق", "حسّاسات تقرا الحركة ودرجة الحرارة وضربات القلب."),
+ "how": [("🐄", "الطوق", "حسّاسات تقرا الحركة ودرجة الحرارة وضربات القلب."),
          ("🧠", "موديل الذكاء الاصطناعي", "يتعلّم أنماط كل بقرة ومدى نشاطها."),
          ("☁️", "الكلاود", "الداتا ترتفع وتنعالج على الكلاود."),
          ("📱", "المزرعة", "النتايج توصل لتطبيق الموبايل وخدمة الويب حق المزرعة.")],
@@ -110,9 +111,10 @@ T = {
  "team_k": "09 · الفريق", "team_h": "أكثر من إخوان.",
  "team": [("عمّار", "خطة العمل، وتطوير المنتج، والـUI/UX. حوّل مشكلة البيزنس لـ features.", "الحين في الإمارات."),
           ("ندى", "أول من انضم. الأبحاث والبيزنس موديل، بنفس الشغف من أول يوم.", "الحين في مصر، تشتغل في هندسة البيانات."),
-          ("محمد جهاد", "مهندس الأنظمة المدمجة. حوّل الحسّاسات وداتاها لقراءات منطقية.", "الحين يدرس هندسة متعددة التخصصات في جامعة ترير."),
+          ("محمد جهاد", "مهندس الأنظمة المدمجة. حوّل الحسّاسات وداتاها لقراءات منطقية.", "الحين في ألمانيا، يدرس هندسة متعددة التخصصات في جامعة ترير."),
           ("محمد جاد", "صانع محتوى عنده أكثر من 600,000 متابع على السوشيال ميديا، ومونتير الفريق.", "")],
  "team_p": "كنّا أكثر من إخوان، ولين الحين يعوّرني إن الدنيا فرّقتنا.",
+ "thanks": "أنا ممتن وايد لهالناس. كنت أشوفهم كل يوم في المنصورة. أطلع من البيت الساعة 8 الصبح وأرجع الساعة 5 الفجر، بين زيارات ميدانية للمزارع وتقفيل المشروع. كانوا العيلة اللي وقفت ويّاي في كل لحظة. عمري ما بنساهم، وبظل أحبهم طول العمر.",
  "bye_h": "لحظات طعنت قلبي بالدموع.",
  "bye_p": "هذي كانت آخر مرة أشوف فيها فريقنا الغالي، اللي عمري ما بنسى أرواحهم مهما كبرت.",
  "bye_media": ["dg-05", "vid:dg-vid-01", "dg-06"],
@@ -142,12 +144,12 @@ def render(lang, media, e):
     out.append(f'<section class="st-block st-hats"><p class="st-num">{e(t["hats_k"])}</p><h2>{e(t["hats_h"])}</h2><div class="st-hatrow">{hats}</div><p>{e(t["hats_p"])}</p></section>')
     stops = "".join(
         f'<li class="st-stop"><span class="st-pin">{ic}</span><div class="st-stop-card"><strong>{e(a)}</strong><p>{e(b)}</p>'
-        + (f'<div class="st-stop-media n{len(ms)}">{"".join(fig(m) for m in ms)}</div>' if ms else "")
+        + (f'<div class="st-stop-media n{len([m for m in ms if not m.startswith("vid:")])}">{"".join(fig(m) for m in ms)}</div>' if ms else "")
         + "</div></li>"
         for ic, a, b, ms in t["road"])
     out.append(f'<section class="st-block"><p class="st-num">{e(t["road_k"])}</p><h2>{e(t["road_h"])}</h2><ol class="st-road">{stops}</ol></section>')
     team = "".join(f'<article class="st-member"><h3>{e(n)}</h3><p>{e(r)}</p>{f"<p class=st-now>{e(w)}</p>" if w else ""}</article>' for n, r, w in t["team"])
-    out.append(f'<section class="st-block"><p class="st-num">{e(t["team_k"])}</p><h2>{e(t["team_h"])}</h2><div class="st-team">{team}</div><p class="st-team-note">{e(t["team_p"])}</p></section>')
+    out.append(f'<section class="st-block"><p class="st-num">{e(t["team_k"])}</p><h2>{e(t["team_h"])}</h2><div class="st-team">{team}</div><p class="st-team-note">{e(t["team_p"])}</p><p class="st-thanks">{e(t["thanks"])}</p></section>')
     out.append(f'<section class="st-block st-bye"><h2>{e(t["bye_h"])}</h2><p class="st-bye-p">{e(t["bye_p"])}</p><div class="st-bye-grid">{"".join(fig(n, True) for n in t["bye_media"])}</div></section>')
     out.append("</div>")
     return "\n".join(out)

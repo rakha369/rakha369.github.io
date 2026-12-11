@@ -886,3 +886,10 @@ html[dir=rtl] .st-stop:nth-child(2n) .st-pin{right:auto;left:-1.6rem}
  html[dir=rtl] .st-pin,html[dir=rtl] .st-stop:nth-child(2n) .st-pin{left:0;right:auto}
 }
 .st-stop-media{align-items:start}
+
+.st-thanks{margin:1.2rem auto 0;max-width:52rem;text-align:center;font-size:1.12rem!important;line-height:1.8;background:#fdf1dc;border:2px solid var(--line);box-shadow:5px 5px 0 var(--line);padding:1.2rem 1.4rem}
+.st-stop-media .st-fig:has(video){grid-column:1/-1}
+.vid-wrap{position:relative}
+.snd-btn{position:absolute;top:.6rem;left:.6rem;z-index:3;font:800 .8rem/1 inherit;background:#f2b544;color:#10213b;border:2px solid #10213b;box-shadow:3px 3px 0 #10213b;padding:.45rem .65rem;cursor:pointer}
+html[dir=rtl] .snd-btn{left:auto;right:.6rem}
+.st-stop-media .st-fig img{max-height:22rem;object-fit:contain;background:#10213b}

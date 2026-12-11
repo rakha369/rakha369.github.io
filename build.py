@@ -421,7 +421,7 @@ _GBY = {n: (en, ar) for n, en, ar in GALLERY}
 def _media(n, cap):
     if n.startswith("vid:"):
         v = n[4:]
-        return f'<video src="/assets/video/{v}.mp4" poster="/assets/video/{v}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="{e(cap)}"></video>'
+        return f'<video src="/assets/video/{v}.mp4" poster="/assets/video/{v}.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="{e(cap)}"></video>'
     return f'<img src="{img_v(n)}" alt="{e(cap)}" loading="lazy">'
 
 def story_media(lang):

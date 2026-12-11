@@ -335,3 +335,21 @@ document.addEventListener('click',function(ev){
   document.body.appendChild(d);
 });
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=document.querySelector('.photo-pop');if(p)p.remove();}});
+
+/* videos: play on their own (muted, as browsers require); one tap turns the sound on */
+(function(){
+  var ar=document.documentElement.lang==='ar';
+  document.querySelectorAll('video').forEach(function(v){
+    var w=v.parentElement; if(!w)return; w.classList.add('vid-wrap');
+    var b=document.createElement('button'); b.type='button'; b.className='snd-btn';
+    var on=ar?'🔊 شغّل الصوت':'🔊 Sound on', off=ar?'🔇 اكتم':'🔇 Mute';
+    b.textContent=on;
+    b.addEventListener('click',function(ev){ev.stopPropagation();
+      if(v.muted){document.querySelectorAll('video').forEach(function(o){if(o!==v){o.muted=true;}});
+        document.querySelectorAll('.snd-btn').forEach(function(x){x.textContent=on;});
+        v.muted=false;v.volume=1;v.currentTime=0;v.play();b.textContent=off;}
+      else{v.muted=true;b.textContent=on;}});
+    v.addEventListener('volumechange',function(){b.textContent=v.muted?on:off;});
+    w.appendChild(b);
+  });
+})();

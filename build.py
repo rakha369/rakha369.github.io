@@ -546,7 +546,7 @@ def home_sections():
   <div class="section-heading"><h2>Off the clock: videos, teaching and hoops.</h2></div>
   <div class="life-grid">
     <article class="card life-card"><span class="label-sm">Making videos</span><h3>Behind the camera, too.</h3>{slot("Photo slot", "Guest on the MEGast podcast", "", "ammar-megast-podcast")}</article>
-    <article class="card life-card"><span class="label-sm">Teaching</span><h3>100+ students and counting.</h3><p>Scratch, App Inventor, Arduino, Python and data analysis.</p>{slot("Photo slot", "Presenting at Orange Digital Center", "", "gallery-20")}</article>
+    <article class="card life-card"><span class="label-sm">Teaching</span><h3>100+ students and counting.</h3><p>Scratch, App Inventor, Arduino, Python and data analysis.</p>{slot("Photo slot", "With my students", "", "isef-01")}</article>
     <article class="card life-card"><span class="label-sm">Basketball</span><h3>Three faculty titles in the bag.</h3><p>With Mansoura University’s faculty team.</p>{slot("Photo slot", "On the court")}</article>
   </div>
 </section>

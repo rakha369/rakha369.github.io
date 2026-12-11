@@ -1069,3 +1069,14 @@ html[dir=rtl] .char-fun::before{content:"«"}html[dir=rtl] .char-fun::after{cont
 html[dir=rtl] .char-fun::before,html[dir=rtl] .char-fun::after{font-size:1.4rem;vertical-align:0}
 .char-photo .media-slot.has-photo{padding:14px!important}
 .char-photo .media-slot.has-photo figcaption{display:none}
+/* How I roll: balanced two columns, comic-caption boxes */
+.character-section{grid-template-columns:minmax(300px,.9fr) minmax(0,1.1fr)!important;gap:2.6rem!important;padding:2.4rem 2.4rem 2.6rem!important;align-items:stretch}
+.char-photo .media-slot.has-photo{max-height:none!important}
+.char-photo .media-slot.has-photo img{height:26rem!important}
+.char-sticker{margin:3.2rem .3rem 0!important}
+.character-section > div:last-child{display:flex;flex-direction:column}
+.character-section .stack-title{margin-bottom:.4rem}
+.principles{display:flex!important;flex-direction:column;gap:1.25rem!important;flex:1;justify-content:space-between;margin-top:1.4rem!important}
+.principles p{flex:1;display:flex;align-items:center;margin:0;background:#fbeccf!important;border:3px solid #3b1d1a!important;border-radius:1.1rem;box-shadow:5px 5px 0 #d96f2e,5px 5px 0 3px #3b1d1a;padding:1rem 1.3rem!important;color:#3b1d1a!important;font-weight:800!important;font-size:1.08rem!important;line-height:1.55!important}
+.principles p:nth-child(odd){transform:rotate(-.6deg)}.principles p:nth-child(even){transform:rotate(.6deg)}
+@media(max-width:860px){.character-section{grid-template-columns:1fr!important;padding:1.4rem!important}.char-photo .media-slot.has-photo img{height:22rem!important}.principles p{flex:none}}

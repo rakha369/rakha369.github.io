@@ -1080,3 +1080,5 @@ html[dir=rtl] .char-fun::before,html[dir=rtl] .char-fun::after{font-size:1.4rem;
 .principles p{flex:1;display:flex;align-items:center;margin:0;background:#fbeccf!important;border:3px solid #3b1d1a!important;border-radius:1.1rem;box-shadow:5px 5px 0 #d96f2e,5px 5px 0 3px #3b1d1a;padding:1rem 1.3rem!important;color:#3b1d1a!important;font-weight:800!important;font-size:1.08rem!important;line-height:1.55!important}
 .principles p:nth-child(odd){transform:rotate(-.6deg)}.principles p:nth-child(even){transform:rotate(.6deg)}
 @media(max-width:860px){.character-section{grid-template-columns:1fr!important;padding:1.4rem!important}.char-photo .media-slot.has-photo img{height:22rem!important}.principles p{flex:none}}
+.doc-bubble.doc-ar{font-family:"IBM Plex Sans Arabic","Noto Kufi Arabic",sans-serif;font-size:1.5rem;letter-spacing:0;transform:rotate(-6deg)}
+html[dir=rtl] .doc-bubble::after{left:auto;right:1.6rem;transform:skewX(30deg) rotate(-35deg);border-right:0;border-left:3px solid #3b1d1a}

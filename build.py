@@ -560,7 +560,7 @@ def home_sections():
         <p>Curiosity first, problem-solving right after.</p>
         <p>I don’t miss the forest for the trees: I zoom out to see how the whole system works.</p>
         <p>New industry? I hit the ground running and go straight for the real-world snag.</p>
-        <p>I add fun to learning, because I’m from the generation of tomorrow’s youth.</p>
+        <p>I add fun to learning, because I’m from the generation of <span class="nowrap">tomorrow’s youth. <img class="st-sticker" src="/assets/photos/spacetoon-sticker.jpg" alt="Spacetoon" loading="lazy"></span></p>
         <p>Tech for tech’s sake doesn’t cut it: the work has to land real business value.</p>
       </div>
     </div>
@@ -629,7 +629,7 @@ def about():
         <p>Curiosity first, problem-solving right after.</p>
         <p>I don’t miss the forest for the trees: I zoom out to see how the whole system works.</p>
         <p>New industry? I hit the ground running and go straight for the real-world snag.</p>
-        <p>I add fun to learning, because I’m from the generation of tomorrow’s youth.</p>
+        <p>I add fun to learning, because I’m from the generation of <span class="nowrap">tomorrow’s youth. <img class="st-sticker" src="/assets/photos/spacetoon-sticker.jpg" alt="Spacetoon" loading="lazy"></span></p>
         <p>Tech for tech’s sake doesn’t cut it: the work has to land real business value.</p>
       </div>
     </div>

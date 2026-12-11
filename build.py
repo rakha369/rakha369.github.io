@@ -555,7 +555,7 @@ def home_sections():
 
 <section class="wrap">
   <div class="card character-section">
-    {slot("Photo slot", "Ammar Rakha", "", "ammar-portrait")}
+    {slot("Photo slot", "Ammar Rakha", "", "ammar-howiroll")}
     <div>
       <h2 class="stack-title">How I roll.</h2>
       <div class="principles">
@@ -625,7 +625,7 @@ def about():
     <div class="stack-groups">{stack}</div>
   </div>
   <div class="card character-section">
-    {slot("Photo slot", "Send a portrait and it goes here.")}
+    {slot("Photo slot", "Ammar Rakha", "", "ammar-howiroll")}
     <div>
       <h2 style="font-size:clamp(2rem,3.6vw,3.2rem);line-height:1;font-weight:400">How I roll.</h2>
       <div class="principles">

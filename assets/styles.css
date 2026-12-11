@@ -1047,3 +1047,25 @@ html[dir=rtl] .life-card .label-sm{letter-spacing:0}
 .char-fun{color:#fff;font-size:1.08rem;font-weight:800;line-height:1.55}
 html[dir=rtl] .char-sticker{transform:rotate(1deg)}
 .char-sticker{margin-top:3.4rem}
+
+/* retro cartoon frame on the How I roll portrait */
+.char-photo{position:relative}
+.char-photo .media-slot{background:#86abcd;padding:12px 12px 0;border:4px solid #3b1d1a;box-shadow:8px 8px 0 #3b1d1a;transform:rotate(-1.2deg)}
+.char-photo .media-slot img{border:3px solid #3b1d1a}
+.char-photo .media-slot figcaption{background:#fbeccf;color:#3b1d1a;border:2px solid #3b1d1a}
+.doc-bubble{position:absolute;z-index:4;top:-1.6rem;inset-inline-end:-1.2rem;font-family:"Bricolage Grotesque","Arial Black",sans-serif;font-weight:900;font-size:1.35rem;line-height:1;letter-spacing:.01em;color:#fbeccf;text-shadow:2px 2px 0 #3b1d1a,-1px -1px 0 #3b1d1a,1px -1px 0 #3b1d1a,-1px 1px 0 #3b1d1a,3px 3px 0 #3b1d1a;background:#d96f2e;border:3px solid #3b1d1a;border-radius:46% 54% 50% 50%/60% 55% 45% 40%;padding:1rem 1.3rem;box-shadow:4px 4px 0 #3b1d1a;transform:rotate(6deg)}
+.doc-bubble::after{content:"";position:absolute;bottom:-1rem;left:1.6rem;width:1.4rem;height:1.4rem;background:#d96f2e;border-right:3px solid #3b1d1a;border-bottom:3px solid #3b1d1a;transform:skewX(-30deg) rotate(35deg)}
+/* fun quote: retro comic caption */
+.char-sticker{background:#fbeccf!important;border:3px solid #3b1d1a!important;box-shadow:6px 6px 0 #d96f2e,6px 6px 0 3px #3b1d1a!important;border-radius:1.2rem;transform:rotate(1deg)!important;padding:3rem 1.3rem 1.3rem!important}
+.char-fun{color:#3b1d1a!important;font-size:1.12rem!important;font-weight:900!important}
+.char-fun::before{content:"“";color:#d96f2e;font-size:2rem;line-height:0;vertical-align:-.45em;margin-inline-end:.15rem}
+.char-fun::after{content:"”";color:#d96f2e;font-size:2rem;line-height:0;vertical-align:-.45em;margin-inline-start:.15rem}
+@media(max-width:600px){.doc-bubble{font-size:1.05rem;inset-inline-end:-.3rem;padding:.8rem 1rem}}
+.char-photo .media-slot.has-photo{background:#86abcd!important;padding:14px 14px 0!important;border:4px solid #3b1d1a!important;box-shadow:8px 8px 0 #3b1d1a!important}
+.char-photo .media-slot.has-photo img{border:3px solid #3b1d1a}
+.char-photo .media-slot.has-photo figcaption{position:static!important;display:block;text-align:center;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;color:#3b1d1a!important;font-weight:900;padding:.55rem 0 .7rem!important}
+.doc-bubble{font-size:1.55rem;top:-2.2rem;padding:1.1rem 1.4rem}
+html[dir=rtl] .char-fun::before{content:"«"}html[dir=rtl] .char-fun::after{content:"»"}
+html[dir=rtl] .char-fun::before,html[dir=rtl] .char-fun::after{font-size:1.4rem;vertical-align:0}
+.char-photo .media-slot.has-photo{padding:14px!important}
+.char-photo .media-slot.has-photo figcaption{display:none}

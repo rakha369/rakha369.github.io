@@ -553,7 +553,7 @@ def home_sections():
 
 <section class="wrap">
   <div class="card character-section">
-    <div class="char-photo">{slot("Photo slot", "Ammar Rakha", "", "ammar-howiroll")}<div class="char-sticker"><p class="char-fun">I add fun to learning, because I’m from the generation of tomorrow’s youth.</p><img class="st-sticker" src="/assets/photos/spacetoon-sticker.png" alt="Spacetoon" loading="lazy"></div></div>
+    <div class="char-photo"><span class="doc-bubble" dir="ltr" aria-hidden="true">What’s up, Doc?</span>{slot("Photo slot", "Ammar Rakha", "", "ammar-howiroll")}<div class="char-sticker"><p class="char-fun">I add fun to learning, because I’m from the generation of tomorrow’s youth.</p><img class="st-sticker" src="/assets/photos/spacetoon-sticker.png" alt="Spacetoon" loading="lazy"></div></div>
     <div>
       <h2 class="stack-title">How I roll.</h2>
       <div class="principles">
@@ -621,7 +621,7 @@ def about():
     <div class="stack-groups">{stack}</div>
   </div>
   <div class="card character-section">
-    <div class="char-photo">{slot("Photo slot", "Ammar Rakha", "", "ammar-howiroll")}<div class="char-sticker"><p class="char-fun">I add fun to learning, because I’m from the generation of tomorrow’s youth.</p><img class="st-sticker" src="/assets/photos/spacetoon-sticker.png" alt="Spacetoon" loading="lazy"></div></div>
+    <div class="char-photo"><span class="doc-bubble" dir="ltr" aria-hidden="true">What’s up, Doc?</span>{slot("Photo slot", "Ammar Rakha", "", "ammar-howiroll")}<div class="char-sticker"><p class="char-fun">I add fun to learning, because I’m from the generation of tomorrow’s youth.</p><img class="st-sticker" src="/assets/photos/spacetoon-sticker.png" alt="Spacetoon" loading="lazy"></div></div>
     <div>
       <h2 style="font-size:clamp(2rem,3.6vw,3.2rem);line-height:1;font-weight:400">How I roll.</h2>
       <div class="principles">

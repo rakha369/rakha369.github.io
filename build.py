@@ -26,7 +26,7 @@ RESUME = "/assets/Ammar_Rakha_CV.pdf"
 BOOKING = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Z07f9KlRQvCGbkPbzP6X5hbBIoga4ektjltDZhV3RY22hpIMsdf7-obQiCbmGB7JIDT0TymBt"  # Google Calendar booking page: Coffee with Ammar
 
 NAV = [("about", "About"), ("education", "Education"), ("experience", "Experience"),
-       ("awards", "Awards"), ("contact", "Contact")]
+       ("contact", "Contact")]
 
 # ---------------------------------------------------------------- layout
 def page(slug, title, body, desc="Ammar Rakha — engineer, researcher and product builder.", extra_head=""):
@@ -573,14 +573,13 @@ def home_sections():
 def home():
     stats = f"""<section class="stats-section wrap">
   <a class="card stat-card" href="/experience/"><div class="stat-card-copy"><strong>3+ years</strong><span>of hands-on product development across AgriTech, SportsTech and EdTech</span></div><div class="stat-card-foot">Experience <span>→</span></div></a>
-  <a class="card stat-card" href="/awards/"><div class="stat-card-copy"><strong>9× 1st place</strong><span>from NASA Space Apps to Intel ISEF, plus three basketball titles</span></div><div class="stat-card-foot">Awards <span>→</span></div></a>
+  <div class="card stat-card"><div class="stat-card-copy"><strong>9× 1st place</strong><span>from NASA Space Apps to Intel ISEF, plus three basketball titles</span></div><div class="stat-card-foot">Awards</div></div>
   <a class="card stat-card" href="/education/"><div class="stat-card-copy"><strong>3.875 / 4.00</strong><span>MSc GPA in Computer Engineering, researching LLMs for PCB design</span></div><div class="stat-card-foot">Education <span>→</span></div></a>
 </section>"""
     tabs = [
         ("about", "About", "Who I am, how I roll, and the stack I reach for."),
         ("education", "Education", "Two Mansoura degrees, one thesis on LLMs and PCBs, and my research interests."),
         ("experience", "Experience", "RakTech Sports, NaFees AI, seven project dossiers, judging, incubation, teaching and six internships."),
-        ("awards", "Awards", "The trophy shelf, sorted by first, second and everything else."),
         ("contact", "Contact", "Email, phone and LinkedIn. Dubai-based, valid UAE visa."),
     ]
     tabcards = "".join(f'<a class="card tab-card" href="/{s}/"><h3>{n}</h3><p>{d}</p><span class="cta">Open {n.lower()} →</span></a>' for s, n, d in tabs)
@@ -727,7 +726,7 @@ def awards():
   </div>
   <div class="award-grid">{cards}</div>
 </section>"""
-    write("awards", page("awards", "Awards | Ammar Rakha", body))
+    write("awards", '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Ammar Rakha</title><meta http-equiv="refresh" content="0; url=/"><link rel="canonical" href="/"></head><body><a href="/">Home</a></body></html>')
 
 
 WORK_HADITH = '''<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">

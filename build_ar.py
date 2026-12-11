@@ -8,7 +8,7 @@ import school
 STORIES = {"dg-collar": dg_story, "nafees-ai": nafees_story}
 
 NAV = [("about", "نبذة عنّي"), ("education", "دراستي"), ("experience", "خبراتي"),
-       ("awards", "جوايزي"), ("contact", "تواصل")]
+       ("contact", "تواصل")]
 SUFFIX = " | عمّار بن ياسر"
 FONTS = '<link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>'
 
@@ -306,7 +306,6 @@ def home():
         ("about", "نبذة عنّي", "منو أنا، وكيف أشتغل، والأدوات اللي أعتمد عليها."),
         ("education", "دراستي", "شهادتين من جامعة المنصورة، ورسالة عن الـLLMs والـPCB، واهتماماتي البحثية."),
         ("experience", "خبراتي", "RakTech Sports وNaFees AI، وسبع ملفات مشاريع، وتحكيم، واحتضان، وتدريس، وست تدريبات."),
-        ("awards", "جوايزي", "رفّ الكؤوس، مرتّب: أول، وثاني، والباقي."),
         ("contact", "تواصل", "إيميل، وتيليفون، ولينكدإن. ساكن في دبي وعندي فيزا إماراتية سارية."),
     ]
     tabcards = "".join(f'<a class="card tab-card" href="/ar/{s}/"><h3>{n}</h3><p>{d}</p><span class="cta">افتح {n} ←</span></a>' for s, n, d in tabs)
@@ -450,7 +449,7 @@ def awards():
   </div>
   <div class="award-grid">{cards}</div>
 </section>"""
-    w("awards", "جوايزي" + SUFFIX, body)
+    import os; os.makedirs("ar/awards", exist_ok=True); open("ar/awards/index.html","w").write('<!DOCTYPE html><html lang="ar"><head><meta charset="utf-8"><title>عمّار بن ياسر</title><meta http-equiv="refresh" content="0; url=/ar/"><link rel="canonical" href="/ar/"></head><body><a href="/ar/">الرئيسية</a></body></html>')
 
 TP_SECTION_AR = """<section id="turning-point" class="section">
   <div class="section-heading"><h2>نقطة التحوّل.</h2><p class="sub arena-sub">قبل المنصورة.</p></div>

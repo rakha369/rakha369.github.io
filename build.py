@@ -391,6 +391,7 @@ AWARDS = [
     ("1", "RC Rover", "38th National Radio Science Conference"),
     ("1", "Intel ISEF", "Gharbia Governorate Regional Competition"),
     ("1", "Momentum water-cleaning robot", "Supported the winning team at Dassault Systèmes Worldwide Competition 2021, Dragon Summit Camp 2021 and the 14th UGRF Special Edition"),
+    ("1", "IEEE Victoris 2.0", "Plus Victoris Best Design and IoT Best Design (NTRA)"),
     ("1", "Ibdaa, Mansoura University", "Entrepreneurship Track"),
     ("1", "Mansoura University Basketball", "Faculty team · 2019, 2021 and 2022"),
     ("2", "EUI Generative AI for Education Hackathon 2026", "Startup Track · NaFees AI · 32 finalists from 228 teams"),
@@ -532,11 +533,11 @@ def home_sections():
 
 <section id="campus" class="section">
   <div class="section-heading"><h2>The part university didn’t grade.</h2></div>
-  <p class="campus-lede body-copy">Outside the lecture hall at Mansoura University, I balled for the faculty basketball team, went all in on the Ibdaa entrepreneurship track, and walked away with the Hult Prize Campus Director Award.</p>
+  <p class="campus-lede body-copy">Outside the lecture hall at Mansoura University, I balled for the faculty basketball team, took 1st place at IEEE Victoris 2.0, went all in on the Ibdaa entrepreneurship track, and walked away with the Hult Prize Campus Director Award.</p>
   <div class="campus-photos">{slot("Photo slot", "Faculty basketball team", "", "vol-league-team")}{slot("Photo slot", "IEEE Victoris 2.0", "", "ibdaa-mansoura")}{slot("Photo slot", "Hult Prize, Mansoura University", "", "ammar-hult-innovation-day")}</div>
   <div class="campus-stats">
     <div class="card campus-stat"><span>Faculty basketball</span><strong>3× champions</strong><p>Mansoura University faculty team: 2019, 2021 and 2022.</p></div>
-    <div class="card campus-stat"><span>Ibdaa, Mansoura University</span><strong>1st place</strong><p>Entrepreneurship track.</p></div>
+    <div class="card campus-stat"><span>IEEE Victoris 2.0</span><strong>1st place</strong><p>Plus Victoris Best Design and IoT Best Design (NTRA).</p></div>
     <div class="card campus-stat"><span>Hult Prize 2022</span><strong>Global top 5</strong><p>Plus the Campus Director Award.</p></div>
   </div>
 </section>

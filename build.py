@@ -770,7 +770,7 @@ def education():
       <span class="label-sm">Mansoura University · Computer Engineering & Control Systems</span>
       <p class="body-copy">Master GPA: <b>3.875 / 4.00 (A-)</b></p>
       <p class="dossier-pull" style="margin-top:1rem">Thesis: Using Large Language Models for PCB Design Generation and Agentic AI in Workflow Automation.</p>
-      <figure class="degree-photo"><img src="/assets/photos/msc-transcript.jpg" alt="Master’s grades notification, Mansoura University" loading="lazy"><figcaption>Master’s grades notification, Mansoura University</figcaption></figure>
+      <figure class="degree-photo"><img src="/assets/photos/msc-transcript-v2.jpg" alt="Master’s grades notification, Mansoura University" loading="lazy"><figcaption>Master’s grades notification, Mansoura University</figcaption></figure>
     </article>
     <article class="card degree">
       <p class="when">2019 – 2024</p>

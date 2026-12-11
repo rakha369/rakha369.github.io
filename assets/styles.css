@@ -1014,3 +1014,10 @@ html[dir=rtl] .life-card .label-sm{letter-spacing:0}
 .st-sticker{display:inline-block;vertical-align:middle;height:2.6rem;width:auto;margin-inline-start:.4rem;border:2px solid #fff;outline:2px solid var(--line);border-radius:.5rem;box-shadow:3px 3px 0 var(--line);transform:rotate(-6deg);transition:transform .2s}
 .st-sticker:hover{transform:rotate(0) scale(1.6)}
 .nowrap{white-space:nowrap}
+
+.principles p.has-sticker{position:relative;padding-inline-end:9rem}
+.has-sticker .st-sticker{position:absolute;inset-inline-end:-1.6rem;top:50%;height:5.2rem;width:auto;margin:0;border:0;outline:0;border-radius:0;box-shadow:none;background:none;filter:drop-shadow(3px 4px 0 rgba(16,33,59,.85));transform:translateY(-50%) rotate(-8deg);z-index:2}
+.has-sticker .st-sticker:hover{transform:translateY(-50%) rotate(0) scale(1.35)}
+@media(max-width:600px){.principles p.has-sticker{padding-inline-end:6rem}.has-sticker .st-sticker{height:3.6rem;inset-inline-end:-.6rem}}
+.principles p.has-sticker{padding-inline-end:12rem!important}
+@media(max-width:600px){.principles p.has-sticker{padding-inline-end:6.5rem!important}}

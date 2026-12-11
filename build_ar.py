@@ -292,7 +292,7 @@ def home_sections():
         <p>الفضول أول، وحل المشاكل وراه على طول.</p>
         <p>أشوف أبعد من المهمة اللي قدامي عسب أفهم كيف يشتغل النظام كامل.</p>
         <p>مجال جديد؟ أتعلّمه بسرعة وأدوّر على التحدي العملي فيه.</p>
-        <p>أضيف المرح للتعلّم، لأني من جيل <span class="nowrap">شباب المستقبل. <img class="st-sticker" src="/assets/photos/spacetoon-sticker.jpg" alt="Spacetoon" loading="lazy"></span></p>
+        <p class="has-sticker">أضيف المرح للتعلّم، لأني من جيل شباب المستقبل.<img class="st-sticker" src="/assets/photos/spacetoon-sticker.png" alt="Spacetoon" loading="lazy"></p>
         <p>الشغل التقني لازم يطلع بنتيجة لها معنى وقيمة حقيقية للبزنس.</p>
       </div>
     </div>
@@ -356,7 +356,7 @@ def about():
         <p>الفضول أول، وحل المشاكل وراه على طول.</p>
         <p>أشوف أبعد من المهمة اللي قدامي عسب أفهم كيف يشتغل النظام كامل.</p>
         <p>مجال جديد؟ أتعلّمه بسرعة وأدوّر على التحدي العملي فيه.</p>
-        <p>أضيف المرح للتعلّم، لأني من جيل <span class="nowrap">شباب المستقبل. <img class="st-sticker" src="/assets/photos/spacetoon-sticker.jpg" alt="Spacetoon" loading="lazy"></span></p>
+        <p class="has-sticker">أضيف المرح للتعلّم، لأني من جيل شباب المستقبل.<img class="st-sticker" src="/assets/photos/spacetoon-sticker.png" alt="Spacetoon" loading="lazy"></p>
         <p>الشغل التقني لازم يطلع بنتيجة لها معنى وقيمة حقيقية للبزنس.</p>
       </div>
     </div>

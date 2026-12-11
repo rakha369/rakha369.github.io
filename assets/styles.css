@@ -968,3 +968,9 @@ html[dir=rtl] .snd-btn{left:auto;right:.6rem}
 .sc-copy h3{font-size:1.45rem;font-weight:800;line-height:1.15;margin:.25rem 0 .6rem}
 .sc-copy p{font-size:.98rem;line-height:1.75;color:#3d4656}.sc-copy p+p{margin-top:.6rem}
 @media(max-width:900px){.sc-row{grid-template-columns:1fr}.sc-fig img,.sc-col:nth-child(2) .sc-fig img{height:18rem}}
+/* school: equal columns and equal photo sizes */
+.sc-row{grid-template-columns:repeat(3,1fr)}
+.sc-fig img,.sc-col:nth-child(2) .sc-fig img,.sc-badge{height:20rem}
+@media(max-width:900px){.sc-fig img,.sc-col:nth-child(2) .sc-fig img,.sc-badge{height:18rem}}
+.sc-badge{height:calc(20rem + 22px)}
+@media(max-width:900px){.sc-badge{height:calc(18rem + 22px)}}

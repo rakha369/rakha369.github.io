@@ -1,5 +1,5 @@
 """Arabic (Emirati dialect) version of the site, built under /ar/. Run via: python3 build.py"""
-from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery, mark_html, photo_wall, modes_section, EDU_VERSE, WORK_HADITH, story_media, timeline_html, order_jobs
+from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery, mark_html, photo_wall, modes_section, EDU_VERSE, WORK_HADITH, story_media, timeline_html, order_jobs, internships_html, abu_dhabi_html
 import dg_story
 import actvex_story
 import nafees_story
@@ -363,27 +363,15 @@ def experience():
     tl = timeline_html(order_jobs(JOBS), "ar")
     tr = "".join(f'<div class="card train-card"><span class="when">{e(a)}</span><h3>{e(t)}</h3><span class="label-sm">{e(o)}</span><p>{e(d)}</p></div>' for a, t, o, d in TRAIN)
     body = WORK_HADITH + work_quote("ar") + head("خبراتي", "شو أسوّي يوم حد معتمد عليّ.",
-                "تحكيم، واحتضان مشاريع، وتطوير أعمال، وتدريس، وفوقهم ست تدريبات خلّت 2023 سنة زحمة وايد.") + f"""
+                "تحكيم، واحتضان مشاريع، وتطوير أعمال، وتدريس، وفوقهم التدريبات اللي صقلتني.") + f"""
 <section class="section" style="padding-top:2rem"><div class="timeline">{tl}</div></section>
 {actvex_story.BLOCK["ar"]}
 <section id="projects" class="section" style="padding-top:0">
   <div class="section-heading"><h2>مشاريع جانبية كبرت لين صارت إرث.</h2></div>
   <div class="project-grid">{"".join(project_card(p) for p in PROJECTS)}</div>
 </section>
-<section class="section">
-  <div class="feature-grid">
-    <div class="feature-copy">
-      <h2>تدريبي في الهاردوير كان في أبوظبي.</h2>
-      <p class="body-copy">من يوليو لين أغسطس 2022 في Life Medical Equipment. تعلّمت كيف الأجهزة الطبية الحقيقية تشتغل وتنصان، مب نسخة البروشور.</p>
-      <p class="body-copy">درست تشغيل وصيانة أجهزة DVT-2600 وDTS-3000 وأنظمة الكيّ بالترددات الراديوية، واشتغلت ويّا زملاء وعملاء من الإمارات والهند والفلبين.</p>
-    </div>
-    <div class="feature-photos">{slot("مكان صورة", "Life Medical Equipment، أبوظبي", "", "ammar-lifemedical-device")}{slot("مكان صورة", "ويّا الأجهزة", "", "ammar-lifemedical-board")}</div>
-  </div>
-</section>
-<section class="section">
-  <div class="section-heading"><h2>ست شارات متدرّب… و2023 كانت مليانة.</h2></div>
-  <div class="train-grid">{tr}</div>
-</section>"""
+{abu_dhabi_html("ar")}
+{internships_html("ar")}"""
     w("experience", "خبراتي" + SUFFIX, body)
 
 def projects():

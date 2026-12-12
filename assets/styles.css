@@ -1162,3 +1162,7 @@ html[dir=rtl] .dxb-dubai figcaption{font-family:"Aref Ruqaa",serif;font-size:cla
 body.chain-lock{overflow:hidden}
 @media(max-width:600px){.chain-pop{padding:3.5rem .7rem 2rem}.chain-img img,.chain-img video{max-height:18rem}.chain-frames{margin:0 .5rem}}
 @media(prefers-reduced-motion:reduce){.chain-frame,.chain-sleeve{transition:opacity .2s}}
+
+/* company logo on drop cards (internships, Abu Dhabi) */
+.tl-logo{display:block;width:3.4rem;height:3.4rem;object-fit:contain;background:#fff;border:2px solid #10213b;border-radius:.55rem;box-shadow:2px 2px 0 #10213b;margin-bottom:.8rem}
+#internships .timeline,#abu-dhabi .timeline{margin-top:.5rem}

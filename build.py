@@ -473,6 +473,31 @@ CAP = {
     L+"exp08-feps-business-incubator": ("FEPS Business Incubator", "حاضنة أعمال FEPS",
         "Honored by Dr. Heba Zaki, Ph.D., the CEO of the incubator, and Dr. Maha A. Khalil, Ph.D., the Programs Manager at FEPS (Faculty of Economics and Political Science).",
         "تكرّمت من د. هبة زكي، الرئيس التنفيذي للحاضنة، ود. مها خليل، مديرة البرامج في FEPS (كلية الاقتصاد والعلوم السياسية)."),
+    L+"exp17-diva-members": ("DIVA Members", "أعضاء DIVA",
+        "A wedding planning mobile app inspired by the elegance of brides. The app integrates VR for attending weddings, allowing guests to experience the event remotely in an immersive way. Through this project, we learned how to develop marketing strategies, partnerships, licensing, team management, and software development, gaining valuable skills in planning and innovation within the wedding industry.",
+        "تطبيق موبايل لتنظيم الأعراس مستوحى من أناقة العرايس. التطبيق فيه VR لحضور العرس، فالضيوف يعيشون الحفلة عن بُعد وكأنهم فيها. ومن هالمشروع تعلّمنا كيف نسوّي استراتيجيات التسويق، والشراكات، والتراخيص، وإدارة الفريق، وتطوير البرمجيات، وكسبنا مهارات في التخطيط والابتكار في صناعة الأعراس."),
+    L+"exp18-dr-sherif-g-hafez": ("Dr. Sherif G. Hafez", "د. شريف حافظ",
+        "I am glad to have this training from a highly dedicated instructor like Dr. Sherif G. Hafez, as it was a remarkable learning journey. I’ve gained insights into areas covered in the training, like project planning, risk management, and stakeholder analysis, and I’m eager to apply this knowledge to enhance our future projects.",
+        "فرحان إني خذت هالتدريب ويّا مدرّب مخلص مثل د. شريف حافظ، وكانت رحلة تعلّم مميّزة. فهمت مجالات التدريب مثل تخطيط المشاريع، وإدارة المخاطر، وتحليل أصحاب المصلحة، ومتحمّس أطبّق هالمعرفة عسب نطوّر مشاريعنا الياية."),
+    L+"exp22-honoured-by-the-faculty-dean-and-the-hua": ("Honoured by the Faculty dean and the Huawei representative", "تكريم من عميد الكلية وممثل Huawei",
+        "During this time, I’ve gained hands-on experience in cutting-edge AI projects, collaborated with top professionals, and made tangible contributions. My journey at the Huawei ICT Academy has set a solid foundation for a promising future in AI. Cheers to more success ahead.",
+        "في هالفترة خذت خبرة عملية في مشاريع ذكاء اصطناعي متقدّمة، واشتغلت ويّا محترفين كبار، وكانت لي مساهمات واضحة. رحلتي في أكاديمية Huawei ICT حطّت أساس قوي لمستقبل واعد في الذكاء الاصطناعي. وإن شاء الله نجاحات أكثر ياية."),
+    L+"exp23-hcia-ai-v3-0": ("HCIA-AI V3.0", "HCIA-AI V3.0",
+        "I successfully passed the HCIA-AI V3.0 mock exam with an impressive score of 900/1000 within the 90-minute duration, showcasing my strong expertise in AI concepts and readiness for real-world applications.",
+        "عدّيت الامتحان التجريبي HCIA-AI V3.0 بنجاح بدرجة 900 من 1000 خلال 90 دقيقة، وهذا يبيّن تمكّني من مفاهيم الذكاء الاصطناعي وجاهزيتي للتطبيقات الحقيقية."),
+    L+"exp19-eng-ahmed-hafez": ("Eng. Ahmed Hafez", "م. أحمد حافظ",
+        "He is an experienced Senior AI Engineer and Kaggle Master, worked as a problem-solving coach for the ECPC competition, and has strong knowledge of C++, Python and MLOps.",
+        "مهندس ذكاء اصطناعي أول خبير وKaggle Master، اشتغل مدرّب حل مشكلات في مسابقة ECPC، وعنده معرفة قوية بـC++ وPython وMLOps."),
+    L+"exp20-training-certificate": ("Training Certificate", "شهادة التدريب",
+        "During my internship, I worked on different kinds of projects, like Fire Detection & Prediction Models on NASA data, Face Detection using OpenCV, Facial Expression Recognition via Transfer Learning, Movie Recommendation System, and Twitter Sentiment Analysis, where I was passionate about AI, Computer Vision & NLP.",
+        "خلال التدريب اشتغلت على مشاريع مختلفة، مثل نماذج كشف الحرايق والتنبّؤ فيها على بيانات NASA، وكشف الوجوه بـOpenCV، والتعرّف على تعابير الوجه بالـTransfer Learning، ونظام ترشيح أفلام، وتحليل المشاعر في تويتر، وكنت شغوف بالذكاء الاصطناعي والرؤية الحاسوبية والـNLP."),
+    L+"exp21-diploma-certificate": ("Diploma Certificate", "شهادة الدبلومة"),
+    L+"exp27-final-day": ("Final Day", "اليوم الأخير"),
+    L+"exp28-bangaea-team": ("BanGaea Team", "فريق BanGaea",
+        "Our project, Farming System that Reshapes Our Old Story, is the slogan we use to show our project, which is a crop recommendation system that applies machine learning in agriculture, under the supervision of Eng. Mahmoud Bustami and Eng. Rewan Hisham.",
+        "«نظام زراعة يعيد كتابة قصتنا القديمة» هو الشعار اللي نعرض فيه مشروعنا، وهو نظام ترشيح محاصيل يطبّق تعلّم الآلة في الزراعة، تحت إشراف م. محمود بسطامي وم. ريوان هشام."),
+    "ammar-lifemedical-device": ("A patient monitor at Life Medical Equipment", "جهاز مراقبة مرضى في Life Medical Equipment"),
+    "ammar-lifemedical-board": ("Opening up a device for maintenance", "أفتح جهاز عسب أصونه"),
     "ammar-raktech-ministry": ("Ministry of Youth & Sports incubation", "احتضان وزارة الشباب والرياضة"),
     "ammar-raktech": ("RakTech Sports", "RakTech Sports"),
     "actvex-trophy": ("The Startup Power trophy", "كأس Startup Power"),
@@ -482,7 +507,7 @@ DROP = {
     "ammar-we-judging-day": dict(ph=[L+"exp09-ceremony", L+"exp10-certificate"]),
     "ammar-orange-corners": dict(ph=[L+"exp12-embassy-of-the-netherlands-certificate", L+"exp13-super-hero"], link=("/projects/dg-collar/", "Read the DG Collar dossier →", "اقرا ملف DG Collar ←")),
     "ammar-raktech-founders": dict(ph=["ammar-raktech-ministry"], link=("/projects/raktech-sports/", "Open the RakTech Sports dossier →", "افتح ملف RakTech Sports ←")),
-    "ammar-isef-stem-fair": dict(ph=[L+"exp14-isef-certificates", L+"exp16-board-meeting", "isef-01", "isef-02"]),
+    "ammar-isef-stem-fair": dict(ph=[L+"exp14-isef-certificates", "isef-01", "isef-02"]),
     "ammar-hult-hall-of-fame": dict(ph=[L+"exp24-hall-of-fame", L+"exp25-innovation-incubation-day", L+"exp26-egypt-summit-qualification-to-the-global"]),
     "ammar-nafees-eduvation": dict(ph=[L+"exp00-gen-ai-hackthon", L+"exp01-ui-ux-team", L+"exp02-iti-smart-village", L+"exp03-winner-of-the-edafa-vc-competition", L+"exp04-edventures-incubation-program-2024", L+"exp05-edtech-startup-of-the-year-gesr-exxonmob", L+"exp06-eduvation-catalyst-first-place-winner", L+"exp07-honored-by-the-faculty-of-engineering-s-", L+"exp08-feps-business-incubator"], link=("/projects/nafees-ai/", "Open the NaFees AI dossier →", "افتح ملف NaFees AI ←")),
     "actvex-abuhashima": dict(ph=["actvex-trophy", "actvex-wall"], link=("#actvex-story", "Read the full story →", "اقرا القصة كاملة ←")),
@@ -495,7 +520,7 @@ def _desc(n, lang):
     return (c[2] if lang == "en" else c[3]) if len(c) > 2 else ""
 
 def drop(j, lang):
-    d = DROP.get(j.get("img"), {})
+    d = j.get("drop") or DROP.get(j.get("img"), {})
     if not (j["b"][1:] or d):
         return ""
     more = "More" if lang == "en" else "المزيد"
@@ -510,11 +535,65 @@ def drop(j, lang):
 def timeline_html(jobs, lang, short=False):
     ph = "Photo slot" if lang == "en" else "مكان صورة"
     return "".join(f"""<article class="card timeline-item">
-  <div><p class="when">{e(j['w'])}</p><h3>{e(j['t'])}</h3><span class="org">{e(j['o'])}</span></div>
+  <div>{f'<img class="tl-logo" src="{img_v(j["logo"])}" alt="" loading="lazy">' if j.get("logo") else ""}<p class="when">{e(j['w'])}</p><h3>{e(j['t'])}</h3><span class="org">{e(j['o'])}</span></div>
   <p class="desc">{e(j["b"][0] if not short else " ".join(j["b"]))}</p>
-  {slot(ph, j['ph'], "timeline-photo", j.get('img'))}
+  {slot(ph, j['ph'], "timeline-photo", j.get('img')) if j.get('img') else ""}
   {"" if short else drop(j, lang)}
 </article>""" for j in jobs)
+
+# ---- Internships and the Abu Dhabi card (same drop-card idea as the work timeline), EN + AR ----
+INTERN = [
+    dict(logo="logo-amcham", img=L+"exp17-diva-members",
+         en=dict(w="Sep 2023", t="Project Management Trainee", o="AmCham Egypt · On-site", ph="DIVA Members",
+                 b=["Practical training in project planning, risk management and stakeholder analysis, with Dr. Sherif G. Hafez.", "We built DIVA, a wedding-planning app with VR, and learned marketing, partnerships, licensing and team management along the way."]),
+         ar=dict(w="سبتمبر 2023", t="متدرّب إدارة مشاريع", o="AmCham مصر · حضوري", ph="أعضاء DIVA",
+                 b=["تدريب عملي في تخطيط المشاريع وإدارة المخاطر وتحليل أصحاب المصلحة، ويّا د. شريف حافظ.", "وسوّينا DIVA، تطبيق لتنظيم الأعراس فيه VR، وتعلّمنا التسويق والشراكات والتراخيص وإدارة الفريق."]),
+         drop=dict(ph=[L+"exp17-diva-members", L+"exp18-dr-sherif-g-hafez"])),
+    dict(logo="logo-huawei", img=L+"exp22-honoured-by-the-faculty-dean-and-the-hua",
+         en=dict(w="Aug 2023", t="Artificial Intelligence Trainee", o="Huawei ICT Academy Egypt · Mansoura · On-site", ph="Honoured by the Faculty dean and the Huawei representative",
+                 b=["Scored 900/1000 on the HCIA-AI V3.0 mock exam and was honoured by the Faculty dean and the Huawei representative."]),
+         ar=dict(w="أغسطس 2023", t="متدرّب ذكاء اصطناعي", o="أكاديمية Huawei ICT مصر · المنصورة · حضوري", ph="تكريم من عميد الكلية وممثل Huawei",
+                 b=["جبت 900 من 1000 في الامتحان التجريبي HCIA-AI V3.0، وتكرّمت من عميد الكلية وممثل Huawei."]),
+         drop=dict(ph=[L+"exp22-honoured-by-the-faculty-dean-and-the-hua", L+"exp23-hcia-ai-v3-0"])),
+    dict(logo="logo-iti",
+         en=dict(w="Aug – Sep 2023", t="Business Intelligence Trainee", o="Information Technology Institute (ITI)",
+                 b=["Built end-to-end BI solutions with SQL, ETL and Power BI, and wrote and optimised advanced SQL queries for analysis and reporting."]),
+         ar=dict(w="أغسطس – سبتمبر 2023", t="متدرّب ذكاء أعمال", o="معهد تكنولوجيا المعلومات (ITI)",
+                 b=["سوّيت حلول BI كاملة بـSQL وETL وPower BI، وكتبت استعلامات SQL متقدمة وحسّنتها حق التحليل والتقارير."])),
+    dict(logo="logo-instant", img=L+"exp19-eng-ahmed-hafez",
+         en=dict(w="Jul – Sep 2023", t="AI Engineer Trainee", o="Instant Software Solutions · Remote", ph="Eng. Ahmed Hafez",
+                 b=["AI, computer vision and NLP projects: fire detection on NASA data, face detection, facial-expression recognition, a movie recommender and Twitter sentiment analysis."]),
+         ar=dict(w="يوليو – سبتمبر 2023", t="متدرّب مهندس ذكاء اصطناعي", o="Instant Software Solutions · عن بُعد", ph="م. أحمد حافظ",
+                 b=["مشاريع ذكاء اصطناعي ورؤية حاسوبية وNLP: كشف الحرايق على بيانات NASA، وكشف الوجوه، والتعرّف على تعابير الوجه، ونظام ترشيح أفلام، وتحليل المشاعر في تويتر."]),
+         drop=dict(ph=[L+"exp19-eng-ahmed-hafez", L+"exp20-training-certificate", L+"exp21-diploma-certificate"])),
+    dict(logo="logo-odc", img=L+"exp27-final-day",
+         en=dict(w="Sep – Oct 2022", t="Data Scientist Trainee", o="Orange Digital Center Egypt · The GrEEK Campus, Cairo", ph="Final Day",
+                 b=["One of 60 trainees accepted out of 3,000+ applicants.", "Our team, BanGaea, built a machine-learning crop recommendation system and took 2nd place in the final project."]),
+         ar=dict(w="سبتمبر – أكتوبر 2022", t="متدرّب علم بيانات", o="مركز Orange الرقمي مصر · The GrEEK Campus، القاهرة", ph="اليوم الأخير",
+                 b=["واحد من 60 متدرّب انقبلوا من بين أكثر من 3,000 متقدّم.", "وفريقنا BanGaea سوّى نظام ترشيح محاصيل بتعلّم الآلة، وخذنا المركز الثاني في المشروع النهائي."]),
+         drop=dict(ph=[L+"exp27-final-day", L+"exp28-bangaea-team"])),
+]
+ABU = dict(logo="logo-lifemedical", img="ammar-lifemedical-device",
+    en=dict(w="Jul – Aug 2022", t="Hardware Maintenance Trainee", o="Life Medical Equipment · Abu Dhabi", ph="Life Medical Equipment, Abu Dhabi",
+            b=["Learned how real medical systems are run and maintained, not the brochure version.", "Studied the operation and maintenance of DVT-2600, DTS-3000 and radiofrequency ablation systems, and worked with colleagues and clients from the UAE, India and the Philippines."]),
+    ar=dict(w="يوليو – أغسطس 2022", t="متدرّب صيانة هاردوير", o="Life Medical Equipment · أبوظبي", ph="Life Medical Equipment، أبوظبي",
+            b=["تعلّمت كيف الأجهزة الطبية الحقيقية تشتغل وتنصان، مب نسخة البروشور.", "درست تشغيل وصيانة أجهزة DVT-2600 وDTS-3000 وأنظمة الكيّ بالترددات الراديوية، واشتغلت ويّا زملاء وعملاء من الإمارات والهند والفلبين."]),
+    drop=dict(ph=["ammar-lifemedical-device", "ammar-lifemedical-board"]))
+def _card(x, lang):
+    d = dict(x[lang]); d.update(logo=x.get("logo"), img=x.get("img"), drop=x.get("drop"))
+    return d
+def internships_html(lang):
+    h, sub = ("Internships.", "Where I trained before the real arenas.") if lang == "en" else ("التدريبات.", "وين تدرّبت قبل الميادين الحقيقية.")
+    return f"""<section id="internships" class="section">
+  <div class="section-heading"><h2>{h}</h2><p class="sub arena-sub">{sub}</p></div>
+  <div class="timeline">{timeline_html([_card(x, lang) for x in INTERN], lang)}</div>
+</section>"""
+def abu_dhabi_html(lang):
+    h, sub = ("My work in the capital.", "Abu Dhabi, where I cut my teeth on hardware.") if lang == "en" else ("شغلي في العاصمة.", "أبوظبي، وين تعلّمت الهاردوير صح.")
+    return f"""<section id="abu-dhabi" class="section">
+  <div class="section-heading"><h2>{h}</h2><p class="sub arena-sub">{sub}</p></div>
+  <div class="timeline">{timeline_html([_card(ABU, lang)], lang)}</div>
+</section>"""
 
 def story_media(lang):
     return lambda n: _media(n, _GBY[n][0 if lang == "en" else 1])
@@ -718,27 +797,15 @@ def experience():
     tl = timeline_html(order_jobs(JOBS), "en")
     tr = "".join(f'<div class="card train-card"><span class="when">{e(w)}</span><h3>{e(t)}</h3><span class="label-sm">{e(o)}</span><p>{e(d)}</p></div>' for w, t, o, d in TRAIN)
     body = WORK_HADITH + work_quote("en") + head("Experience", "What I bring when the chips are down.",
-                "Founding RakTech Sports, building NaFees AI, judging, incubation and teaching, plus six internships that made 2023 very busy.") + f"""
+                "Founding RakTech Sports, building NaFees AI, judging, incubation and teaching, plus the internships that trained me.") + f"""
 <section class="section" style="padding-top:2rem"><div class="timeline">{tl}</div></section>
 {actvex_story.BLOCK["en"]}
 <section id="projects" class="section" style="padding-top:0">
   <div class="section-heading"><h2>Side projects that snowballed into legacy.</h2></div>
   <div class="project-grid">{"".join(project_card(p) for p in PROJECTS)}</div>
 </section>
-<section class="section">
-  <div class="feature-grid">
-    <div class="feature-copy">
-      <h2>I cut my teeth on hardware in Abu Dhabi.</h2>
-      <p class="body-copy">July to August 2022 at Life Medical Equipment, learning how real medical systems are run and maintained, not the brochure version.</p>
-      <p class="body-copy">I studied the operation and maintenance of DVT-2600, DTS-3000 and radiofrequency ablation systems, and worked with colleagues and clients from the UAE, India and the Philippines.</p>
-    </div>
-    <div class="feature-photos">{slot("Photo slot", "Life Medical Equipment, Abu Dhabi", "", "ammar-lifemedical-device")}{slot("Photo slot", "On the equipment", "", "ammar-lifemedical-board")}</div>
-  </div>
-</section>
-<section class="section">
-  <div class="section-heading"><h2>Six trainee badges: 2023 was a whirlwind.</h2></div>
-  <div class="train-grid">{tr}</div>
-</section>"""
+{abu_dhabi_html("en")}
+{internships_html("en")}"""
     write("experience", page("experience", "Experience | Ammar Rakha", body))
 
 def project_card(p):

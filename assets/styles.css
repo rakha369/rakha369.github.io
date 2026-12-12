@@ -1196,3 +1196,18 @@ body.chain-lock{overflow:hidden}
 .dq-orn svg{width:100%;height:100%;display:block}
 @media(max-width:760px){.dq-hadith-block{padding:1.3rem .8rem 2rem}}
 .dq-hadith-block{order:-2}
+
+/* ---------- phone polish ---------- */
+@media(max-width:900px){
+ .sc-row{grid-template-columns:1fr;gap:2.4rem}
+ .sc-copy h3,.sc-excerpt{min-height:0}
+}
+@media(max-width:560px){
+ .st-ch,.st-block{padding:1.3rem 1rem}
+ .st-road::before,.st-road::after,html[dir=rtl] .st-road::before,html[dir=rtl] .st-road::after{left:1.2rem}
+ .st-stop,.st-stop:nth-child(2n),html[dir=rtl] .st-stop,html[dir=rtl] .st-stop:nth-child(2n){padding:0 0 1.5rem 3.1rem}
+ .st-pin,.st-stop:nth-child(2n) .st-pin,html[dir=rtl] .st-pin,html[dir=rtl] .st-stop:nth-child(2n) .st-pin{width:2.5rem;height:2.5rem;font-size:1.15rem;left:0}
+ .st-stop-card{padding:.85rem .9rem}
+ .lantern-art{transform:scale(.72);transform-origin:50% 40%}
+ .lantern-glow{width:14rem;height:14rem;margin:-7rem 0 0 -7rem}
+}

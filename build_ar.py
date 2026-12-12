@@ -5,6 +5,7 @@ import actvex_story
 import nafees_story
 import volunteer
 import school
+import college
 STORIES = {"dg-collar": dg_story, "nafees-ai": nafees_story}
 
 NAV = [("about", "نبذة عنّي"), ("education", "دراستي"), ("experience", "خبراتي"),
@@ -265,19 +266,19 @@ def home_sections():
 
 <section id="campus" class="section">
   <div class="section-heading"><h2>الجزء اللي الجامعة ما حطّت عليه درجات.</h2></div>
-  <p class="campus-lede body-copy">في جامعة المنصورة لعبت ويّا فريق كرة السلة حق الكلية، وخذت المركز الأول في IEEE Victoris 2.0، وتكرّمت من عميد الكلية وممثل Huawei في مسابقة Huawei ICT، وخذت جايزة Campus Director من Hult Prize.</p>
+  <p class="campus-lede body-copy">في جامعة المنصورة لعبت ويّا فريق كرة السلة حق الكلية، وخذت المركز الأول في IEEE Victoris 2.0، وتكرّمت من عميد الكلية وممثل Huawei في مسابقة Huawei ICT.</p>
   <div class="campus-photos">{slot("مكان صورة", "فريق كرة السلة حق الكلية", "", "vol-league-team")}{slot("مكان صورة", "IEEE Victoris 2.0", "", "ibdaa-mansoura")}{slot("مكان صورة", "تكريم من عميد الكلية وممثل Huawei", "", "ammar-huawei-ict-honour")}</div>
   <div class="campus-stats">
     <div class="card campus-stat"><span>كرة السلة في الكلية</span><strong>بطل 3 مرات</strong><p>فريق الكلية في جامعة المنصورة: 2019 و2021 و2022.</p></div>
     <div class="card campus-stat"><span>IEEE Victoris 2.0</span><strong>المركز الأول</strong><p>وفوقها Victoris Best Design وIoT Best Design (NTRA).</p></div>
-    <div class="card campus-stat"><span>Hult Prize 2022</span><strong>من أفضل 5 عالمياً</strong><p>وفوقها جايزة Campus Director.</p></div>
+    <div class="card campus-stat"><span>Huawei HCIA-AI V3.0</span><strong>900 من 1000</strong><p>اجتزت الاختبار التجريبي لشهادة HCIA-AI V3.0 بنجاح.</p></div>
   </div>
 </section>
 
 <section id="life" class="section">
   <div class="section-heading"><h2>بعيد عن الدوام: أنقل الخبرة.</h2></div>
   <div class="life-grid">
-    <article class="card life-card"><span class="label-sm">نقل الخبرة</span><h3>أنقل الخبرة للأجيال الجاية.</h3><p>ضيف في بودكاست MEGast، الحلقة 1: مشاريع التخرّج. <a class="text-link" href="https://www.youtube.com/watch?v=Uu553EFht8Q" target="_blank" rel="noopener">شوف الحلقة ←</a></p>{slot("مكان صورة", "ضيف في بودكاست MEGast", "", "ammar-megast-podcast")}</article>
+    <article class="card life-card"><span class="label-sm">نقل الخبرة</span><h3>أنقل الخبرة للأجيال الجاية.</h3><p>ضيف في بودكاست MEGast، الحلقة 1: مشاريع التخرّج.</p><a class="ep-btn" href="https://www.youtube.com/watch?v=Uu553EFht8Q" target="_blank" rel="noopener">شوف الحلقة ←</a><a class="ep-play" href="https://www.youtube.com/watch?v=Uu553EFht8Q" target="_blank" rel="noopener" aria-label="شغّل حلقة MEGast على يوتيوب">{slot("مكان صورة", "ضيف في بودكاست MEGast", "", "ammar-megast-podcast")}<span class="ep-play-icon" aria-hidden="true"></span></a></article>
     <article class="card life-card"><span class="label-sm">التدريس</span><h3><span dir="ltr">100+</span> طالب والعدد يزيد.</h3><p>Scratch وApp Inventor وArduino وPython وتحليل البيانات.</p>{slot("مكان صورة", "ويّا طلابي", "", "isef-01")}</article>
   </div>
 </section>
@@ -482,11 +483,8 @@ def education():
     </article>
   </div>
 </section>
-<section class="section">
-  <div class="section-heading"><h2>وين يروح بالي يوم محد معطيني مهمة.</h2></div>
-  <div class="campus-stats">{rs}</div>
-</section>"""
-    body += volunteer.BLOCK["ar"]
+"""
+    body += college.BLOCK["ar"] + volunteer.BLOCK["ar"]
     w("education", "دراستي" + SUFFIX, body)
 
 def contact():

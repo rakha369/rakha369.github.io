@@ -8,6 +8,7 @@ import actvex_story
 import nafees_story
 import volunteer
 import school
+import college
 STORIES = {"dg-collar": dg_story, "nafees-ai": nafees_story}
 
 ROOT = Path(__file__).parent
@@ -118,14 +119,13 @@ CHIP_SVG = """<svg viewBox="0 0 400 500" role="img" aria-label="Illustration of 
 MAP_TXT = {
     "en": dict(ARIA="Illustrated map of the United Arab Emirates with a pin on Dubai", TITLE="UNITED ARAB EMIRATES",
                ABU="ABU DHABI", SHJ="SHARJAH", RAK="RAS AL KHAIMAH", FUJ="FUJAIRAH", AIN="AL AIN", TAG="Dubai · I’m here", TAGW="96", TAGX="48", DXB="Dubai", CABU="Abu Dhabi", CAIN="Al Ain",
-               CAP="Dubai", ARQ="Argoub Al Sedirah, 1968",
+               CAP="Dubai, home of the living", ARQ="Argoub Al Sedirah, 1968",
                ARQALT="The late Sheikh Zayed bin Sultan Al Nahyan and the late Sheikh Rashid bin Saeed Al Maktoum, may their souls rest in peace, 1968"),
     "ar": dict(ARIA="خريطة مرسومة للإمارات العربية المتحدة وعليها دبوس في دبي", TITLE="الإمارات العربية المتحدة",
                ABU="أبوظبي", SHJ="الشارقة", RAK="رأس الخيمة", FUJ="الفجيرة", AIN="العين", TAG="دبي · أنا هني", TAGW="84", TAGX="42", DXB="دبي", CABU="أبوظبي", CAIN="العين",
-               CAP="دبي", ARQ="عرقوب السديرة، 1968",
+               CAP="دبي دار الحي", ARQ="عرقوب السديرة، 1968",
                ARQALT="المغفور لهما الشيخ زايد بن سلطان آل نهيان والشيخ راشد بن سعيد آل مكتوم، طيّب الله ثراهما، 1968"),
 }
-SAYING = {"en": "Dubai, home of the living.", "ar": "دبي دار الحي"}
 
 FOOT_TXT = {
     "en": ("Based in the Emirate of Dubai, United Arab Emirates", "Valid UAE visa · open to work across the Emirates.", "© Ammar Yasser Rakha"),
@@ -152,9 +152,8 @@ def site_footer(lang, nav_html, with_map=False):
     return f"""<footer class="site-footer{' has-map' if with_map else ''}">
   <div class="foot-copy">
     <p class="section-kicker">{e(a)}</p>
-    <p class="foot-saying">{e(SAYING[lang])}</p>
     <p class="foot-line">{e(b)}</p>
-    <p class="foot-astro">{"I’m an astronaut going on a journey." if lang == "en" else "أنا رائد فضاء رايح في رحلة."} 🧑‍🚀</p>
+    <p class="foot-astro">{"Seek help from Allah, and do not give up." if lang == "en" else "استعن بالله ولا تعجز."}</p>
     <p class="foot-copyright">{e(c)}</p>
   </div>
   {f'<div class="footer-map">{dubai_map(lang)}</div>' if with_map else ''}
@@ -533,19 +532,19 @@ def home_sections():
 
 <section id="campus" class="section">
   <div class="section-heading"><h2>The part university didn’t grade.</h2></div>
-  <p class="campus-lede body-copy">Outside the lecture hall at Mansoura University, I balled for the faculty basketball team, took 1st place at IEEE Victoris 2.0, was honoured by the Faculty dean and the Huawei representative at the Huawei ICT Competition, and walked away with the Hult Prize Campus Director Award.</p>
+  <p class="campus-lede body-copy">Outside the lecture hall at Mansoura University, I balled for the faculty basketball team, took 1st place at IEEE Victoris 2.0, and was honoured by the Faculty dean and the Huawei representative at the Huawei ICT Competition.</p>
   <div class="campus-photos">{slot("Photo slot", "Faculty basketball team", "", "vol-league-team")}{slot("Photo slot", "IEEE Victoris 2.0", "", "ibdaa-mansoura")}{slot("Photo slot", "Honoured by the Faculty dean and the Huawei representative", "", "ammar-huawei-ict-honour")}</div>
   <div class="campus-stats">
     <div class="card campus-stat"><span>Faculty basketball</span><strong>3× champions</strong><p>Mansoura University faculty team: 2019, 2021 and 2022.</p></div>
     <div class="card campus-stat"><span>IEEE Victoris 2.0</span><strong>1st place</strong><p>Plus Victoris Best Design and IoT Best Design (NTRA).</p></div>
-    <div class="card campus-stat"><span>Hult Prize 2022</span><strong>Global top 5</strong><p>Plus the Campus Director Award.</p></div>
+    <div class="card campus-stat"><span>Huawei HCIA-AI V3.0</span><strong>900 / 1000</strong><p>Successfully passed the HCIA-AI V3.0 mock exam.</p></div>
   </div>
 </section>
 
 <section id="life" class="section">
   <div class="section-heading"><h2>Off the clock: passing it on.</h2></div>
   <div class="life-grid">
-    <article class="card life-card"><span class="label-sm">Passing it on</span><h3>Handing the experience to the next generation.</h3><p>Guest on the MEGast podcast, Episode 1: graduation projects. <a class="text-link" href="https://www.youtube.com/watch?v=Uu553EFht8Q" target="_blank" rel="noopener">Watch the episode →</a></p>{slot("Photo slot", "Guest on the MEGast podcast", "", "ammar-megast-podcast")}</article>
+    <article class="card life-card"><span class="label-sm">Passing it on</span><h3>Handing the experience to the next generation.</h3><p>Guest on the MEGast podcast, Episode 1: graduation projects.</p><a class="ep-btn" href="https://www.youtube.com/watch?v=Uu553EFht8Q" target="_blank" rel="noopener">Watch the episode →</a><a class="ep-play" href="https://www.youtube.com/watch?v=Uu553EFht8Q" target="_blank" rel="noopener" aria-label="Play the MEGast episode on YouTube">{slot("Photo slot", "Guest on the MEGast podcast", "", "ammar-megast-podcast")}<span class="ep-play-icon" aria-hidden="true"></span></a></article>
     <article class="card life-card"><span class="label-sm">Teaching</span><h3>100+ students and counting.</h3><p>Scratch, App Inventor, Arduino, Python and data analysis.</p>{slot("Photo slot", "With my students", "", "isef-01")}</article>
   </div>
 </section>
@@ -779,11 +778,8 @@ def education():
     </article>
   </div>
 </section>
-<section class="section">
-  <div class="section-heading"><h2>Where my head goes when nobody assigns a task.</h2></div>
-  <div class="campus-stats">{rs}</div>
-</section>"""
-    body += volunteer.BLOCK["en"]
+"""
+    body += college.BLOCK["en"] + volunteer.BLOCK["en"]
     write("education", page("education", "Education | Ammar Rakha", body))
 
 def contact():

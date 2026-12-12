@@ -227,7 +227,7 @@ def project_card(p):
             f'<span class="kind">{e(p["kind"])}</span><h3>{e(p["name"])}</h3><p>{e(p["lede"])}</p><span class="cta">افتح الملف ←</span></a>')
 
 def home_sections():
-    tl = timeline_html(order_jobs(JOBS)[:3], "ar")
+    tl = timeline_html([j for k in ("math1-cover", "ammar-raktech-founders", "actvex-abuhashima") for j in JOBS if j.get("img") == k], "ar")
     cards = "".join(project_card(p) for p in PROJECTS)
     chips = "".join(f"<span>{e(x)}</span>" for x in HOME_STACK)
     return f"""

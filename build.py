@@ -656,7 +656,7 @@ def modes_section(lang):
 HOME_STACK = ["Python", "HTML", "CSS", "SQL", "MySQL", "PostgreSQL", "GCP", "Jupyter Notebook", "ETL"]
 
 def home_sections():
-    tl = timeline_html(order_jobs(JOBS)[:3], "en")
+    tl = timeline_html([j for k in ("math1-cover", "ammar-raktech-founders", "actvex-abuhashima") for j in JOBS if j.get("img") == k], "en")
     cards = "".join(project_card(p) for p in PROJECTS)
     chips = "".join(f"<span>{e(x)}</span>" for x in HOME_STACK)
     return f"""

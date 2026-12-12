@@ -207,12 +207,21 @@ def work_quote(lang):
   {DUNES_SVG}
 </section>"""
 
-def lantern_quote(lang):
+def lantern_quote(lang, with_verse=False):
     t = LANTERN_TXT[lang]
     art = (ROOT / "partials/lantern.svg").read_text()
-    return f"""<section class="lantern-sec" aria-label="{e(t['who'])}">
+    v = "﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنْكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾"
+    verse = f"""<div class="lq-verse-block" lang="ar" dir="rtl">
+      <p class="lq-intro">قال الله تعالى</p>
+      <p class="lq-verse"><span class="lq-dim">{v}</span><span class="lq-lit" aria-hidden="true">{v}</span></p>
+      <p class="lq-ref">سورة المجادلة · الآية 11</p>
+      <span class="lq-orn" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 2l5 8 9-2-2 9 8 5-8 5 2 9-9-2-5 8-5-8-9 2 2-9-8-5 8-5-2-9 9 2z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="4" fill="currentColor"/></svg></span>
+    </div>""" if with_verse else ""
+    return f"""<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<section class="lantern-sec{' has-verse' if with_verse else ''}" aria-label="{e(t['who'])}">
   {(ROOT / "partials/alley.svg").read_text()}
   <div class="lantern-inner">
+    {verse}
     <blockquote class="lq">
       <p class="lq-text"><span class="lq-dim">{e(t['q'])}</span><span class="lq-lit" aria-hidden="true">{e(t['q'])}</span></p>
       <footer class="lq-who">{e(t['who'])}</footer>
@@ -899,7 +908,7 @@ TP_SECTION_EN = """<section id="turning-point" class="section">
 
 def education():
     rs = "".join(f'<div class="card campus-stat"><span>{e(s)}</span><strong>{e(t)}</strong></div>' for t, s in RESEARCH)
-    body = EDU_VERSE + lantern_quote("en") + head("Education & research", "Two degrees from Mansoura. One thesis I can’t stop talking about.") + TP_SECTION_EN + f"""
+    body = lantern_quote("en", True) + head("Education & research", "Two degrees from Mansoura. One thesis I can’t stop talking about.") + TP_SECTION_EN + f"""
 <section class="section" style="padding-top:2rem">
   <div class="degree-grid">
     <article class="card degree">

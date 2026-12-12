@@ -107,7 +107,9 @@
       let progress = 0, pointer = null;
       ls.classList.add('lantern-on');
       const place = () => {
-        const s = ls.getBoundingClientRect(), r = text.getBoundingClientRect();
+        const s = ls.getBoundingClientRect(), r0 = text.getBoundingClientRect();
+        const vb = ls.querySelector('.lq-verse'), vr = vb ? vb.getBoundingClientRect() : null;
+        const r = vr ? { left: Math.min(vr.left, r0.left), top: vr.top, width: Math.max(vr.right, r0.right) - Math.min(vr.left, r0.left), height: r0.bottom - vr.top } : r0;
         let x, y, rad;
         if (pointer) { x = pointer.x - s.left; y = pointer.y - s.top; rad = 150; }
         else {
@@ -119,9 +121,10 @@
         }
         x = Math.max(44, Math.min(s.width - 44, x));
         lamp.style.transform = `translate(${x}px, ${y}px) rotate(${Math.sin(progress * 12) * 4}deg)`;
-        text.style.setProperty('--lx', (x - (r.left - s.left)) + 'px');
-        text.style.setProperty('--ly', (y - (r.top - s.top) + 30) + 'px');
-        text.style.setProperty('--lr', rad + 'px');
+        [text, vb].forEach(el => { if (!el) return; const q = el.getBoundingClientRect();
+          el.style.setProperty('--lx', (x - (q.left - s.left)) + 'px');
+          el.style.setProperty('--ly', (y - (q.top - s.top) + 30) + 'px');
+          el.style.setProperty('--lr', rad + 'px'); });
       };
       const st = ScrollTrigger.create({ trigger: ls, start: 'top 75%', end: 'center 38%', scrub: true,
         onUpdate: self => { progress = self.progress; place(); }, onRefresh: place });

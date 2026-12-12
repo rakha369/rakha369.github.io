@@ -544,7 +544,7 @@ def home_sections():
 <section id="life" class="section">
   <div class="section-heading"><h2>Off the clock: passing it on.</h2></div>
   <div class="life-grid">
-    <article class="card life-card"><span class="label-sm">Passing it on</span><h3>Handing the experience to the next generation.</h3><p>Guest on the MEGast podcast, Episode 1: graduation projects.</p><a class="ep-btn" href="https://www.youtube.com/watch?v=Uu553EFht8Q" target="_blank" rel="noopener">Watch the episode →</a><a class="ep-play" href="https://www.youtube.com/watch?v=Uu553EFht8Q" target="_blank" rel="noopener" aria-label="Play the MEGast episode on YouTube">{slot("Photo slot", "Guest on the MEGast podcast", "", "ammar-megast-podcast")}<span class="ep-play-icon" aria-hidden="true"></span></a></article>
+    <article class="card life-card ep-card"><span class="label-sm">Passing it on</span><h3>Handing the experience to the next generation.</h3><p>Guest on the MEGast podcast, Episode 1: graduation projects.</p><a class="ep-btn" href="https://www.youtube.com/watch?v=Uu553EFht8Q" target="_blank" rel="noopener">Watch the episode →</a><a class="ep-play" href="https://www.youtube.com/watch?v=Uu553EFht8Q" target="_blank" rel="noopener" aria-label="Play the MEGast episode on YouTube">{slot("Photo slot", "Guest on the MEGast podcast", "", "ammar-megast-podcast")}<span class="ep-play-icon" aria-hidden="true"></span></a></article>
     <article class="card life-card"><span class="label-sm">Teaching</span><h3>100+ students and counting.</h3><p>Scratch, App Inventor, Arduino, Python and data analysis.</p>{slot("Photo slot", "With my students", "", "isef-01")}</article>
   </div>
 </section>

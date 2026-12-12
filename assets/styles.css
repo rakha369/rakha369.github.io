@@ -1083,15 +1083,6 @@ html[dir=rtl] .char-fun::before,html[dir=rtl] .char-fun::after{font-size:1.4rem;
 .doc-bubble.doc-ar{font-family:"IBM Plex Sans Arabic","Noto Kufi Arabic",sans-serif;font-size:1.5rem;letter-spacing:0;transform:rotate(-6deg)}
 html[dir=rtl] .doc-bubble::after{left:auto;right:1.6rem;transform:skewX(30deg) rotate(-35deg);border-right:0;border-left:3px solid #3b1d1a}
 
-/* MEGast: yellow "watch" button + play badge on the photo */
-.ep-btn{align-self:flex-start;display:inline-flex;align-items:center;margin-top:.3rem;padding:.6rem 1rem;background:#f2b544;color:#10213b;border:2px solid #10213b;box-shadow:4px 4px 0 #10213b;font-weight:800;transform:rotate(-1.5deg);transition:transform .2s,box-shadow .2s}
-.ep-btn:hover{transform:rotate(0) translate(-2px,-2px);box-shadow:6px 6px 0 #10213b}
-.ep-play{position:relative;display:block;color:inherit}
-.ep-play .media-slot{margin-top:.6rem}
-.ep-play-icon{position:absolute;left:50%;top:calc(50% + .3rem);width:4.6rem;height:4.6rem;transform:translate(-50%,-50%);background:#f2b544;border:3px solid #10213b;border-radius:50%;box-shadow:4px 4px 0 #10213b;transition:transform .2s}
-.ep-play-icon::after{content:"";position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border-style:solid;border-width:.85rem 0 .85rem 1.35rem;border-color:transparent transparent transparent #10213b}
-.ep-play:hover .ep-play-icon{transform:translate(-50%,-50%) scale(1.1)}
-
 /* College activities: 4 across */
 .sc-row.college-row{grid-template-columns:repeat(4,1fr);gap:1.6rem}
 .college-row .sc-fig img,.college-row .sc-col:nth-child(2) .sc-fig img{height:14rem}
@@ -1103,9 +1094,25 @@ html[dir=rtl] .doc-bubble::after{left:auto;right:1.6rem;transform:skewX(30deg) r
 /* Dubai polaroid carries the saying now */
 .dxb-dubai figcaption{white-space:normal;line-height:1.15}
 html[dir=rtl] .dxb-dubai figcaption{font-family:"Aref Ruqaa",serif;font-size:clamp(.85rem,1.6vw,1.2rem);line-height:1.3}
-.life-card:has(.ep-play){grid-template-rows:auto auto auto 1fr}
-.life-card .ep-play{grid-column:1;grid-row:1/5;align-self:stretch;height:100%;border-inline-end:3px solid var(--line)}
-.life-card .ep-play .media-slot{height:100%;border-inline-end:0}
-.life-card p:has(+ .ep-btn){margin-bottom:1rem}
-.life-card .ep-btn{grid-column:2;justify-self:start;align-self:start;margin:0 2rem 2rem}
-@media(max-width:800px){.life-card .ep-play{grid-row:auto;border-inline-end:0;border-bottom:3px solid var(--line)}.life-card .ep-play .media-slot{border-bottom:0}.life-card .ep-btn{grid-column:1;margin:0 1.3rem 1.5rem}}
+
+/* MEGast: compact yellow "watch" button + clean play badge on the photo */
+.ep-btn{display:inline-flex;align-items:center;gap:.4rem;max-width:max-content;padding:.55rem .95rem;background:#f2b544;color:#10213b;border:2px solid #10213b;box-shadow:3px 3px 0 #10213b;font-weight:800;font-size:.95rem;line-height:1.2;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.ep-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #10213b}
+.ep-play{position:relative;display:block;color:inherit;overflow:hidden}
+.ep-play-icon{position:absolute;left:50%;top:50%;width:4rem;height:4rem;transform:translate(-50%,-50%);background:rgba(16,33,59,.72);border:2px solid rgba(255,255,255,.9);border-radius:50%;backdrop-filter:blur(3px);transition:transform .2s,background .2s}
+.ep-play-icon::after{content:"";position:absolute;left:55%;top:50%;transform:translate(-50%,-50%);border-style:solid;border-width:.7rem 0 .7rem 1.1rem;border-color:transparent transparent transparent #fff}
+.ep-play:hover .ep-play-icon{transform:translate(-50%,-50%) scale(1.08);background:#e62117}
+.ep-play img{transition:filter .2s}.ep-play:hover img{filter:brightness(.9)}
+/* podcast card grid: photo in one column, label, title, text and button stacked in the other */
+.life-card.ep-card{grid-template-columns:1.15fr 1fr;grid-template-rows:auto auto auto 1fr}
+.ep-card .ep-play{grid-column:1;grid-row:1/5;align-self:stretch;min-height:20rem;border-inline-end:3px solid var(--line)}
+.ep-card .ep-play .media-slot{position:absolute;inset:0;height:100%;min-height:0;border:0}
+.ep-card .label-sm{grid-row:1}.ep-card h3{grid-row:2}
+.ep-card p{grid-row:3;margin-bottom:1.1rem}
+.ep-card .ep-btn{grid-column:2;grid-row:4;justify-self:start;align-self:start;margin:0 2rem 2rem}
+@media(max-width:800px){
+ .life-card.ep-card{grid-template-columns:1fr;grid-template-rows:auto}
+ .ep-card .ep-play{grid-row:auto;min-height:14rem;border-inline-end:0;border-bottom:3px solid var(--line)}
+ .ep-card .label-sm,.ep-card h3,.ep-card p,.ep-card .ep-btn{grid-row:auto;grid-column:1}
+ .ep-card .ep-btn{margin:0 1.3rem 1.5rem}
+}

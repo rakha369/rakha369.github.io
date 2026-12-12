@@ -278,7 +278,7 @@ def home_sections():
 <section id="life" class="section">
   <div class="section-heading"><h2>بعيد عن الدوام: أنقل الخبرة.</h2></div>
   <div class="life-grid">
-    <article class="card life-card"><span class="label-sm">نقل الخبرة</span><h3>أنقل الخبرة للأجيال الجاية.</h3><p>ضيف في بودكاست MEGast، الحلقة 1: مشاريع التخرّج.</p><a class="ep-btn" href="https://www.youtube.com/watch?v=Uu553EFht8Q" target="_blank" rel="noopener">شوف الحلقة ←</a><a class="ep-play" href="https://www.youtube.com/watch?v=Uu553EFht8Q" target="_blank" rel="noopener" aria-label="شغّل حلقة MEGast على يوتيوب">{slot("مكان صورة", "ضيف في بودكاست MEGast", "", "ammar-megast-podcast")}<span class="ep-play-icon" aria-hidden="true"></span></a></article>
+    <article class="card life-card ep-card"><span class="label-sm">نقل الخبرة</span><h3>أنقل الخبرة للأجيال الجاية.</h3><p>ضيف في بودكاست MEGast، الحلقة 1: مشاريع التخرّج.</p><a class="ep-btn" href="https://www.youtube.com/watch?v=Uu553EFht8Q" target="_blank" rel="noopener">شوف الحلقة ←</a><a class="ep-play" href="https://www.youtube.com/watch?v=Uu553EFht8Q" target="_blank" rel="noopener" aria-label="شغّل حلقة MEGast على يوتيوب">{slot("مكان صورة", "ضيف في بودكاست MEGast", "", "ammar-megast-podcast")}<span class="ep-play-icon" aria-hidden="true"></span></a></article>
     <article class="card life-card"><span class="label-sm">التدريس</span><h3><span dir="ltr">100+</span> طالب والعدد يزيد.</h3><p>Scratch وApp Inventor وArduino وPython وتحليل البيانات.</p>{slot("مكان صورة", "ويّا طلابي", "", "isef-01")}</article>
   </div>
 </section>

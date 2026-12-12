@@ -357,6 +357,8 @@ def about():
     </div>
   </div>
 </section>"""
+    import letter
+    body += letter.block("ar")
     w("about", "نبذة عنّي" + SUFFIX, body)
 
 def experience():

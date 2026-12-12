@@ -810,6 +810,8 @@ def about():
     </div>
   </div>
 </section>"""
+    import letter
+    body += letter.block("en")
     write("about", page("about", "About | Ammar Rakha", body))
 
 def experience():

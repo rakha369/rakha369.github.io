@@ -1211,3 +1211,23 @@ body.chain-lock{overflow:hidden}
  .lantern-art{transform:scale(.72);transform-origin:50% 40%}
  .lantern-glow{width:14rem;height:14rem;margin:-7rem 0 0 -7rem}
 }
+
+/* About: letter to employers and recruiters */
+.hire-sec{padding-block:1rem 4rem}
+.hire-letter{max-width:52rem;margin:0 auto;padding:clamp(1.6rem,4vw,3.2rem);background:#fffaf1;position:relative;
+ background-image:repeating-linear-gradient(transparent 0 2.05rem,rgba(16,33,59,.05) 2.05rem calc(2.05rem + 1px))}
+.hire-letter::before{content:"";position:absolute;top:-12px;left:50%;width:7rem;height:22px;margin-left:-3.5rem;background:rgba(242,181,68,.9);border:1.5px solid rgba(16,33,59,.35);transform:rotate(-2deg)}
+.hire-kicker{font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#b5542b;margin:0 0 .4rem}
+html[dir=rtl] .hire-kicker{letter-spacing:0}
+.hire-letter h2{font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.1;margin:0 0 1.2rem}
+html[dir=rtl] .hire-letter h2{line-height:1.35}
+.hire-letter h3{font-size:1.3rem;font-weight:800;margin:1.8rem 0 .6rem}
+.hire-letter p{font-size:1.06rem;line-height:1.85;color:#2d3646;margin:0 0 .9rem}
+.hire-lead{font-size:1.2rem!important;color:var(--ink)!important;background:linear-gradient(transparent 58%,rgba(242,181,68,.55) 58%);display:inline;padding:0 .15rem}
+.hire-lead+p{margin-top:1.2rem}
+.hire-q{margin:1.8rem 0;padding:1.1rem 1.3rem;background:#f2b544;border:3px solid var(--line);box-shadow:6px 6px 0 var(--line);transform:rotate(-.6deg);font-size:1.15rem;line-height:1.6;color:var(--ink)}
+.hire-dua{text-align:center;font-style:italic;color:#10213b!important;border-top:1.5px dashed rgba(16,33,59,.35);padding-top:1rem;margin-top:1.6rem!important}
+html[dir=rtl] .hire-dua{font-style:normal;font-family:Amiri,serif;font-size:1.25rem!important}
+.hire-sign{text-align:end;font-family:"Aref Ruqaa",Amiri,serif;font-size:1.5rem!important;color:var(--ink)!important;margin:1rem 0 0!important}
+@media(max-width:560px){.hire-letter p{font-size:1rem}.hire-q{font-size:1.05rem}}
+html:not([dir=rtl]) .hire-sign{font-family:var(--display);font-weight:800;font-size:1.25rem!important;letter-spacing:-.01em}

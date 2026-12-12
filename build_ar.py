@@ -200,7 +200,7 @@ AWARDS = [
     ("1", "Intel ISEF", "المسابقة الإقليمية لمحافظة الغربية"),
     ("1", "روبوت Momentum لتنظيف المياه", "دعمت الفريق الفايز في مسابقة Dassault Systèmes العالمية 2021، وDragon Summit Camp 2021، والنسخة الخاصة الـ14 من UGRF"),
     ("1", "IEEE Victoris 2.0", "وفوقها Victoris Best Design وIoT Best Design (NTRA)"),
-    ("1", "إبداع، جامعة المنصورة", "مسار ريادة الأعمال"),
+    ("1", "إبداع، جامعة المنصورة", "DG Collar · مسار ريادة الأعمال"),
     ("1", "كرة السلة، جامعة المنصورة", "فريق الكلية · 2019 و2021 و2022"),
     ("2", "هاكاثون EUI للذكاء الاصطناعي التوليدي في التعليم 2026", "مسار الشركات الناشئة · NaFees AI · 32 متأهل من 228 فريق"),
     ("2", "مركز Orange الرقمي مصر", "مشروع تدريب تعلّم الآلة النهائي، حالة زراعية · 2022"),
@@ -265,8 +265,8 @@ def home_sections():
 
 <section id="campus" class="section">
   <div class="section-heading"><h2>الجزء اللي الجامعة ما حطّت عليه درجات.</h2></div>
-  <p class="campus-lede body-copy">في جامعة المنصورة لعبت ويّا فريق كرة السلة حق الكلية، وخذت المركز الأول في IEEE Victoris 2.0، وشاركت في مسار ريادة الأعمال في إبداع، وخذت جايزة Campus Director من Hult Prize.</p>
-  <div class="campus-photos">{slot("مكان صورة", "فريق كرة السلة حق الكلية", "", "vol-league-team")}{slot("مكان صورة", "IEEE Victoris 2.0", "", "ibdaa-mansoura")}{slot("مكان صورة", "Hult Prize، جامعة المنصورة", "", "ammar-hult-innovation-day")}</div>
+  <p class="campus-lede body-copy">في جامعة المنصورة لعبت ويّا فريق كرة السلة حق الكلية، وخذت المركز الأول في IEEE Victoris 2.0، وتكرّمت من عميد الكلية وممثل Huawei في مسابقة Huawei ICT، وخذت جايزة Campus Director من Hult Prize.</p>
+  <div class="campus-photos">{slot("مكان صورة", "فريق كرة السلة حق الكلية", "", "vol-league-team")}{slot("مكان صورة", "IEEE Victoris 2.0", "", "ibdaa-mansoura")}{slot("مكان صورة", "تكريم من عميد الكلية وممثل Huawei", "", "ammar-huawei-ict-honour")}</div>
   <div class="campus-stats">
     <div class="card campus-stat"><span>كرة السلة في الكلية</span><strong>بطل 3 مرات</strong><p>فريق الكلية في جامعة المنصورة: 2019 و2021 و2022.</p></div>
     <div class="card campus-stat"><span>IEEE Victoris 2.0</span><strong>المركز الأول</strong><p>وفوقها Victoris Best Design وIoT Best Design (NTRA).</p></div>

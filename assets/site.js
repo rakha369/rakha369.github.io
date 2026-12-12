@@ -168,14 +168,35 @@
         const dx = -Math.sin(a) * dir, dy = Math.cos(a) * dir;           // direction of travel
         const face = dx >= 0 ? 1 : -1;
         const tilt = Math.max(-28, Math.min(28, Math.atan2(dy * ry, Math.abs(dx) * rx) * 57.3)) * face;
-        bird.style.transform = `translate(${x}px, ${y}px) scaleX(${face}) rotate(${tilt}deg)`;
+        path = { x, y, face, tilt };
+        if (!cur) { cur = { x, y, face, tilt }; draw(); }
       };
+      // On desktop the falcon flies after the mouse inside the scene, then returns to its circle when the mouse leaves.
+      let path = null, cur = null, ptr = null;
+      const draw = () => { bird.style.transform = `translate(${cur.x}px, ${cur.y}px) scaleX(${cur.face}) rotate(${cur.tilt}deg)`; };
+      const tick = () => {
+        if (!path || !cur) return;
+        const tx = ptr ? ptr.x : path.x, ty = ptr ? ptr.y : path.y;
+        const vx = (tx - cur.x) * (ptr ? 0.07 : 0.18), vy = (ty - cur.y) * (ptr ? 0.07 : 0.18);
+        cur.x += vx; cur.y += vy;
+        if (ptr) {
+          if (Math.abs(vx) > 0.4) cur.face = vx > 0 ? 1 : -1;
+          const want = Math.max(-28, Math.min(28, Math.atan2(vy, Math.abs(vx) + 0.001) * 57.3)) * cur.face;
+          cur.tilt += (want - cur.tilt) * 0.15;
+        } else { cur.face = path.face; cur.tilt += (path.tilt - cur.tilt) * 0.25; }
+        draw();
+      };
+      gsap.ticker.add(tick);
+      const fine = matchMedia('(pointer: fine)').matches;
+      const pmove = ev => { const s = ds.getBoundingClientRect(); ptr = { x: ev.clientX - s.left - 40, y: ev.clientY - s.top - 30 }; };
+      const pleave = () => { ptr = null; };
+      if (fine) { ds.addEventListener('pointermove', pmove); ds.addEventListener('pointerleave', pleave); }
       const tl = gsap.timeline({ scrollTrigger: { trigger: ds, start: 'top 85%', end: 'bottom 30%', scrub: 0.8, onRefresh: fly } });
       tl.fromTo(words, { opacity: 0.1, y: '0.45em' }, { opacity: 1, y: 0, stagger: 0.035, ease: 'power2.out', duration: 0.35 }, 0)
         .fromTo(ds.querySelector('.falcon-card'), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out' }, 0)
         .fromTo(state, { p: 0 }, { p: 1, ease: 'none', duration: Math.max(1.6, words.length * 0.06 + 0.6), onUpdate: fly }, 0);
       fly();
-      return () => { flap.kill(); tl.scrollTrigger && tl.scrollTrigger.kill(); tl.kill(); document.documentElement.classList.remove('gs'); };
+      return () => { flap.kill(); gsap.ticker.remove(tick); ds.removeEventListener('pointermove', pmove); ds.removeEventListener('pointerleave', pleave); tl.scrollTrigger && tl.scrollTrigger.kill(); tl.kill(); document.documentElement.classList.remove('gs'); };
     });
   }
   // Page transitions fallback: browsers with cross-page view transitions use the CSS above.

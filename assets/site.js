@@ -143,7 +143,7 @@
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       document.documentElement.classList.add('gs');
       const rtl = document.documentElement.dir === 'rtl';
-      const words = ds.querySelectorAll('.dq-text .w');
+      const words = ds.querySelectorAll('.dq-hadith .w, .dq-text .w');
       const quote = ds.querySelector('.dq');
       const bird = ds.querySelector('.dune-falcon');
       const near = bird.querySelector('.f-wing-near'), far = bird.querySelector('.f-wing-far');

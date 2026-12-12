@@ -362,7 +362,7 @@ def about():
 def experience():
     tl = timeline_html(order_jobs(JOBS), "ar")
     tr = "".join(f'<div class="card train-card"><span class="when">{e(a)}</span><h3>{e(t)}</h3><span class="label-sm">{e(o)}</span><p>{e(d)}</p></div>' for a, t, o, d in TRAIN)
-    body = WORK_HADITH + work_quote("ar") + head("خبراتي", "شو أسوّي يوم حد معتمد عليّ.",
+    body = work_quote("ar", True) + head("خبراتي", "شو أسوّي يوم حد معتمد عليّ.",
                 "تحكيم، واحتضان مشاريع، وتطوير أعمال، وتدريس، وفوقهم التدريبات اللي صقلتني.") + f"""
 <section class="section" style="padding-top:2rem"><div class="timeline">{tl}</div></section>
 {actvex_story.BLOCK["ar"]}

@@ -192,12 +192,21 @@ WORK_TXT = {
 
 DUNES_SVG = """<svg class="dunes" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C160 70 300 70 470 110S820 160 1000 100 1200 90 1200 90V220H0Z" fill="#f4dcc1"/><path d="M0 160C200 120 360 130 560 160S900 190 1200 140V220H0Z" fill="#19b8ff" opacity=".55"/><path d="M0 190C260 170 520 178 760 196S1060 206 1200 186V220H0Z" fill="#e7b15a"/><path d="M0 120C160 70 300 70 470 110S820 160 1000 100 1200 90 1200 90" fill="none" stroke="#171411" stroke-width="3"/></svg>"""
 
-def work_quote(lang):
+def work_quote(lang, with_hadith=False):
     t = WORK_TXT[lang]
     words = "".join(f'<span class="w">{e(x)}</span> ' for x in t["q"].split())
-    return f"""<section class="dune-sec" aria-label="{e(t['who'])}">
+    hw = "".join(f'<span class="w">{x}</span> ' for x in "«إنَّ اللهَ يُحِبُّ إذا عَمِلَ أحَدُكُم عَمَلًا أنْ يُتقِنَهُ»".split())
+    hadith = f"""<div class="dq-hadith-block" lang="ar" dir="rtl">
+      <p class="dq-intro">عن عائشة رضي الله عنها، قال رسول الله صلى الله عليه وسلم</p>
+      <p class="dq-hadith">{hw}</p>
+      <p class="dq-ref">رواه الطبراني في الأوسط، وصححه الألباني</p>
+      <span class="dq-orn" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 2l5 8 9-2-2 9 8 5-8 5 2 9-9-2-5 8-5-8-9 2 2-9-8-5 8-5-2-9 9 2z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="4" fill="currentColor"/></svg></span>
+    </div>""" if with_hadith else ""
+    return f"""<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<section class="dune-sec{' has-hadith' if with_hadith else ''}" aria-label="{e(t['who'])}">
   {(ROOT / "partials/falcon.svg").read_text()}
   <div class="dune-inner">
+    {hadith}
     <figure class="zayed-card falcon-card"><img src="/assets/zayed/zayed-falcon.jpg" alt="{e(t['alt'])}" width="788" height="1178" loading="lazy"></figure>
     <blockquote class="dq">
       <p class="dq-text">{words}</p>
@@ -805,7 +814,7 @@ def about():
 def experience():
     tl = timeline_html(order_jobs(JOBS), "en")
     tr = "".join(f'<div class="card train-card"><span class="when">{e(w)}</span><h3>{e(t)}</h3><span class="label-sm">{e(o)}</span><p>{e(d)}</p></div>' for w, t, o, d in TRAIN)
-    body = WORK_HADITH + work_quote("en") + head("Experience", "What I bring when the chips are down.",
+    body = work_quote("en", True) + head("Experience", "What I bring when the chips are down.",
                 "Founding RakTech Sports, building NaFees AI, judging, incubation and teaching, plus the internships that trained me.") + f"""
 <section class="section" style="padding-top:2rem"><div class="timeline">{tl}</div></section>
 {actvex_story.BLOCK["en"]}

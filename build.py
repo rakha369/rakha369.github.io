@@ -481,7 +481,7 @@ CAP = {
 DROP = {
     "ammar-we-judging-day": dict(ph=[L+"exp09-ceremony", L+"exp10-certificate"]),
     "ammar-orange-corners": dict(ph=[L+"exp12-embassy-of-the-netherlands-certificate", L+"exp13-super-hero"], link=("/projects/dg-collar/", "Read the DG Collar dossier →", "اقرا ملف DG Collar ←")),
-    "ammar-raktech-founders": dict(ph=["ammar-raktech-ministry", "ammar-raktech"], link=("/projects/raktech-sports/", "Open the RakTech Sports dossier →", "افتح ملف RakTech Sports ←")),
+    "ammar-raktech-founders": dict(ph=["ammar-raktech-ministry"], link=("/projects/raktech-sports/", "Open the RakTech Sports dossier →", "افتح ملف RakTech Sports ←")),
     "ammar-isef-stem-fair": dict(ph=[L+"exp14-isef-certificates", L+"exp16-board-meeting", "isef-01", "isef-02"]),
     "ammar-hult-hall-of-fame": dict(ph=[L+"exp24-hall-of-fame", L+"exp25-innovation-incubation-day", L+"exp26-egypt-summit-qualification-to-the-global"]),
     "ammar-nafees-eduvation": dict(ph=[L+"exp00-gen-ai-hackthon", L+"exp01-ui-ux-team", L+"exp02-iti-smart-village", L+"exp03-winner-of-the-edafa-vc-competition", L+"exp04-edventures-incubation-program-2024", L+"exp05-edtech-startup-of-the-year-gesr-exxonmob", L+"exp06-eduvation-catalyst-first-place-winner", L+"exp07-honored-by-the-faculty-of-engineering-s-", L+"exp08-feps-business-incubator"], link=("/projects/nafees-ai/", "Open the NaFees AI dossier →", "افتح ملف NaFees AI ←")),

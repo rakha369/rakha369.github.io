@@ -463,18 +463,16 @@ def _cap(n, lang):
 
 def drop(j, lang):
     d = DROP.get(j.get("img"), {})
-    rest = j["b"][1:]
-    if not (rest or d):
+    if not (j["b"][1:] or d):
         return ""
     more = "More" if lang == "en" else "المزيد"
-    txt = "".join(f"<p>{e(b)}</p>" for b in rest)
+    txt = "".join(f"<p>{e(b)}</p>" for b in j["b"])
     if d.get("link"):
         href, le, la = d["link"]
         if lang == "ar" and href.startswith("/"): href = "/ar" + href
         txt += f'<p><a class="text-link" href="{href}">{e(le if lang == "en" else la)}</a></p>'
-    figs = "".join(f'<figure class="drop-frame" style="--i:{k}">{_media(n, _cap(n, lang))}<figcaption>{e(_cap(n, lang))}</figcaption></figure>' for k, n in enumerate(d.get("ph", [])))
-    strip = f'<div class="drop-strip">{figs}</div>' if figs else ""
-    return f'<details class="drop"><summary><span class="drop-btn">{more}</span></summary><div class="drop-body">{txt}{strip}</div></details>'
+    figs = "".join(f'<figure class="chain-frame">{_media(n, _cap(n, lang))}<figcaption>{e(_cap(n, lang))}</figcaption></figure>' for n in d.get("ph", []))
+    return f'<button class="drop-btn" type="button" aria-haspopup="dialog">{more}</button><template class="drop-tpl"><div class="chain-text">{txt}</div><div class="chain-frames">{figs}</div></template>'
 
 def timeline_html(jobs, lang, short=False):
     ph = "Photo slot" if lang == "en" else "مكان صورة"

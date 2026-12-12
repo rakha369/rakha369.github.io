@@ -373,3 +373,35 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=doc
     c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c);}});
   });
 })();
+
+/* Experience "More": pull-out chain pop-up */
+(function(){
+  document.querySelectorAll('.timeline-item .drop-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.closest('.timeline-item'),tpl=item.querySelector('.drop-tpl');
+      var ar=document.documentElement.dir==='rtl';
+      var pop=document.createElement('div');pop.className='chain-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','true');
+      var head=item.querySelector(':scope > div');
+      pop.innerHTML='<div class="chain"><div class="chain-sleeve"><button class="chain-x" type="button" aria-label="'+(ar?'إغلاق':'Close')+'">×</button>'+head.innerHTML+'</div></div>';
+      var sleeve=pop.querySelector('.chain-sleeve');
+      var frag=tpl.content.cloneNode(true);
+      var frames=frag.querySelector('.chain-frames');
+      sleeve.appendChild(frag.querySelector('.chain-text'));
+      if(frames.children.length){var tab=document.createElement('span');tab.className='chain-tab';tab.textContent=ar?'اسحب ↓':'Pull ↓';sleeve.appendChild(tab);}
+      var n=frames.children.length;
+      [].forEach.call(frames.children,function(f,i){f.style.setProperty('--i',i);f.style.setProperty('--n',n);});
+      pop.querySelector('.chain').appendChild(frames);
+      document.body.appendChild(pop);document.body.classList.add('chain-lock');
+      requestAnimationFrame(function(){requestAnimationFrame(function(){pop.classList.add('on');});});
+      pop.querySelector('.chain-x').focus({preventScroll:true});
+      function close(){
+        pop.classList.add('off');pop.classList.remove('on');
+        document.removeEventListener('keydown',esc);
+        setTimeout(function(){pop.remove();document.body.classList.remove('chain-lock');btn.focus({preventScroll:true});},Math.min(900,350+n*70));
+      }
+      function esc(e){if(e.key==='Escape')close();}
+      pop.addEventListener('click',function(e){if(e.target===pop||e.target.classList.contains('chain-x')||e.target.classList.contains('chain'))close();});
+      document.addEventListener('keydown',esc);
+    });
+  });
+})();

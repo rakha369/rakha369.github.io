@@ -438,28 +438,61 @@ JOB_ORDER = ["math1-cover", "ammar-we-judging-day", "ammar-orange-corners", "amm
 def order_jobs(jobs):
     return sorted(jobs, key=lambda j: JOB_ORDER.index(j["img"]) if j.get("img") in JOB_ORDER else 99)
 
-EXTRA_CAP = {
-    "ammar-dgcollar-orange-corners": ("DG Collar at Orange Corners Dakahlia", "DG Collar في Orange Corners الدقهلية"),
+L = "linkedin/"
+# Captions under each pop-up photo: the photo's LinkedIn title (and its LinkedIn description, where he wrote one).
+CAP = {
+    L+"exp09-ceremony": ("Ceremony", "الحفل"),
+    L+"exp10-certificate": ("Certificate", "الشهادة"),
+    L+"exp12-embassy-of-the-netherlands-certificate": ("Embassy of the Netherlands Certificate", "شهادة سفارة هولندا",
+        "Successfully completed and graduated from the Orange Corners Dakahlia Incubation Programme with DG Collar, an AgriTech startup developing an AI-powered smart collar for livestock health and activity monitoring. The programme is an initiative of the Kingdom of the Netherlands and the Embassy of the Netherlands in Egypt.",
+        "خلّصت وتخرّجت من برنامج احتضان Orange Corners الدقهلية ويّا DG Collar، شركة ناشئة في التكنولوجيا الزراعية تطوّر طوق ذكي بالذكاء الاصطناعي يراقب صحة المواشي ونشاطها. والبرنامج مبادرة من مملكة هولندا وسفارة هولندا في مصر."),
+    L+"exp13-super-hero": ("Super HERO", "Super HERO",
+        "With Abder Fikry, the Project Manager at Orange Corners Egypt. Abder played a key role in coordinating the incubation programme, managing its activities and workshops, and supporting participating entrepreneurs throughout their startup development journey.",
+        "ويّا عبدر فكري، مدير المشروع في Orange Corners مصر. عبدر كان له دور كبير في تنسيق برنامج الاحتضان، وإدارة أنشطته وورش العمل، ودعم روّاد الأعمال المشاركين طول رحلة تطوير شركاتهم."),
+    L+"exp14-isef-certificates": ("ISEF Certificates", "شهادات ISEF"),
+    L+"exp16-board-meeting": ("Board Meeting", "اجتماع المجلس"),
+    "isef-01": ("With my students, Intel ISEF regional training", "ويّا طلابي، تدريب Intel ISEF الإقليمي"),
+    "isef-02": ("Intel ISEF regional judging panel", "لجنة تحكيم Intel ISEF الإقليمية"),
+    L+"exp24-hall-of-fame": ("Hall of Fame", "Hall of Fame",
+        "As the Director of Business Development, I’m truly glad for what my friend Mostafa Nasser and I built together, and I deeply appreciate what our dean, Prof. Mohamed Abdel-Azim, did for us. It was a great experience being one of the Top 5 finalists globally in the on-campus manager competition at the Hult Prize. Seeing our pictures posted on the faculty walls is honestly mind-blowing. ✨🥇",
+        "كمدير تطوير الأعمال، فرحان وايد باللي بنيته ويّا ربيعي مصطفى ناصر، وأقدّر وايد اللي سوّاه لنا عميدنا أ.د. محمد عبد العظيم. كانت تجربة حلوة إني أكون من أفضل 5 متأهلين على مستوى العالم في مسابقة مديري الحرم الجامعي في Hult Prize. وإني أشوف صورنا معلّقة على جدران الكلية، صراحة شي ما يتصدّق. ✨🥇"),
+    L+"exp25-innovation-incubation-day": ("Innovation & Incubation Day", "يوم الابتكار والاحتضان",
+        "Led the committee and built the first version of Innovation & Incubation Day, bringing together seven of the most well-known incubators, starting with “ابدأ مبادرة” from the President’s Office. We were honoured to host Cultiv LLC, Nilepreneurs, TIEC, Information Technology Industry Development Agency, Nahdet El Mahrousa, and EITESAL NGO as part of this milestone event. Proud of what we built from the ground up, the first step of something bigger.",
+        "قدت اللجنة وبنيت أول نسخة من يوم الابتكار والاحتضان، وجمعت فيه سبع من أشهر الحاضنات، أوّلها «ابدأ مبادرة» من مكتب رئيس الجمهورية. وتشرّفنا باستضافة Cultiv LLC، وروّاد النيل، وTIEC، وهيئة تنمية صناعة تكنولوجيا المعلومات، ونهضة المحروسة، وجمعية اتصال. فخور باللي بنيناه من الصفر، أول خطوة في شي أكبر."),
+    L+"exp26-egypt-summit-qualification-to-the-global": ("Egypt Summit – Qualification to the Global Finals", "قمة مصر – التأهّل للنهائيات العالمية",
+        "Helped in preparing the “Egypt Summit for Community Investment Projects” in cooperation with the Innovators Support Fund and the Hult Prize Foundation, under the auspices of Ayman Ashour, Minister of Higher Education and Scientific Research. With Yana Dabaghie, Hult Prize MENA Director, we helped the qualified teams reach the global finals. Our judges were a group of experts and specialists, including Yasser El-Bendary, a serial entrepreneur and Angel Investor.",
+        "ساعدت في تجهيز «قمة مصر لمشاريع الاستثمار المجتمعي» بالتعاون ويّا صندوق رعاية المبتكرين ومؤسسة Hult Prize، تحت رعاية أيمن عاشور، وزير التعليم العالي والبحث العلمي. وويّا يانا دباغي، مديرة Hult Prize في الشرق الأوسط وشمال أفريقيا، ساعدنا الفرق المتأهّلة توصل للنهائيات العالمية. وكان المحكّمين نخبة من الخبراء، منهم ياسر البنداري، رائد أعمال ومستثمر ملاك."),
+    L+"exp00-gen-ai-hackthon": ("Gen AI Hackathon", "هاكاثون Gen AI"),
+    L+"exp01-ui-ux-team": ("UI & UX Team", "فريق UI & UX"),
+    L+"exp02-iti-smart-village": ("ITI Smart Village", "ITI Smart Village"),
+    L+"exp03-winner-of-the-edafa-vc-competition": ("Winner of the Edafa VC Competition", "الفوز في مسابقة Edafa VC"),
+    L+"exp04-edventures-incubation-program-2024": ("EdVentures Incubation Program 2024", "برنامج احتضان EdVentures 2024"),
+    L+"exp05-edtech-startup-of-the-year-gesr-exxonmob": ("EdTech Startup of the Year – GESR & ExxonMobil", "أفضل شركة ناشئة في التعليم – GESR وExxonMobil"),
+    L+"exp06-eduvation-catalyst-first-place-winner": ("Eduvation Catalyst First Place Winner", "المركز الأول في Eduvation Catalyst"),
+    L+"exp07-honored-by-the-faculty-of-engineering-s-": ("Honored by the Faculty of Engineering’s Dean", "تكريم من عميد كلية الهندسة"),
+    L+"exp08-feps-business-incubator": ("FEPS Business Incubator", "حاضنة أعمال FEPS",
+        "Honored by Dr. Heba Zaki, Ph.D., the CEO of the incubator, and Dr. Maha A. Khalil, Ph.D., the Programs Manager at FEPS (Faculty of Economics and Political Science).",
+        "تكرّمت من د. هبة زكي، الرئيس التنفيذي للحاضنة، ود. مها خليل، مديرة البرامج في FEPS (كلية الاقتصاد والعلوم السياسية)."),
     "ammar-raktech-ministry": ("Ministry of Youth & Sports incubation", "احتضان وزارة الشباب والرياضة"),
     "ammar-raktech": ("RakTech Sports", "RakTech Sports"),
-    "ammar-hult-hall-of-fame2": ("Hult Prize Hall of Fame", "Hall of Fame في Hult Prize"),
-    "ammar-hult-innovation-day": ("Innovation & Incubation Day", "يوم الابتكار والاحتضان"),
     "actvex-trophy": ("The Startup Power trophy", "كأس Startup Power"),
     "actvex-wall": ("At the winners’ wall", "عند جدار الفايزين"),
 }
 DROP = {
-    "ammar-we-judging-day": dict(ph=["gallery-13"]),
-    "ammar-orange-corners": dict(ph=["ammar-dgcollar-orange-corners"], link=("/projects/dg-collar/", "Read the DG Collar dossier →", "اقرا ملف DG Collar ←")),
+    "ammar-we-judging-day": dict(ph=[L+"exp09-ceremony", L+"exp10-certificate"]),
+    "ammar-orange-corners": dict(ph=[L+"exp12-embassy-of-the-netherlands-certificate", L+"exp13-super-hero"], link=("/projects/dg-collar/", "Read the DG Collar dossier →", "اقرا ملف DG Collar ←")),
     "ammar-raktech-founders": dict(ph=["ammar-raktech-ministry", "ammar-raktech"], link=("/projects/raktech-sports/", "Open the RakTech Sports dossier →", "افتح ملف RakTech Sports ←")),
-    "ammar-isef-stem-fair": dict(ph=["isef-01", "isef-02", "gallery-14"]),
-    "ammar-hult-hall-of-fame": dict(ph=["gallery-15", "gallery-16", "ammar-hult-innovation-day", "ammar-hult-hall-of-fame2"]),
-    "ammar-nafees-eduvation": dict(ph=["gallery-01", "gallery-04", "gallery-05", "gallery-06", "gallery-09", "gallery-10", "gallery-11", "gallery-12"], link=("/projects/nafees-ai/", "Open the NaFees AI dossier →", "افتح ملف NaFees AI ←")),
+    "ammar-isef-stem-fair": dict(ph=[L+"exp14-isef-certificates", L+"exp16-board-meeting", "isef-01", "isef-02"]),
+    "ammar-hult-hall-of-fame": dict(ph=[L+"exp24-hall-of-fame", L+"exp25-innovation-incubation-day", L+"exp26-egypt-summit-qualification-to-the-global"]),
+    "ammar-nafees-eduvation": dict(ph=[L+"exp00-gen-ai-hackthon", L+"exp01-ui-ux-team", L+"exp02-iti-smart-village", L+"exp03-winner-of-the-edafa-vc-competition", L+"exp04-edventures-incubation-program-2024", L+"exp05-edtech-startup-of-the-year-gesr-exxonmob", L+"exp06-eduvation-catalyst-first-place-winner", L+"exp07-honored-by-the-faculty-of-engineering-s-", L+"exp08-feps-business-incubator"], link=("/projects/nafees-ai/", "Open the NaFees AI dossier →", "افتح ملف NaFees AI ←")),
     "actvex-abuhashima": dict(ph=["actvex-trophy", "actvex-wall"], link=("#actvex-story", "Read the full story →", "اقرا القصة كاملة ←")),
 }
 def _cap(n, lang):
-    i = 0 if lang == "en" else 1
-    if n in EXTRA_CAP: return EXTRA_CAP[n][i]
-    return _GBY[n][i]
+    c = CAP[n]
+    return c[0] if lang == "en" else c[1]
+def _desc(n, lang):
+    c = CAP[n]
+    return (c[2] if lang == "en" else c[3]) if len(c) > 2 else ""
 
 def drop(j, lang):
     d = DROP.get(j.get("img"), {})
@@ -471,7 +504,7 @@ def drop(j, lang):
         href, le, la = d["link"]
         if lang == "ar" and href.startswith("/"): href = "/ar" + href
         txt += f'<p><a class="text-link" href="{href}">{e(le if lang == "en" else la)}</a></p>'
-    figs = "".join(f'<figure class="chain-frame">{_media(n, _cap(n, lang))}<figcaption>{e(_cap(n, lang))}</figcaption></figure>' for n in d.get("ph", []))
+    figs = "".join(f'<figure class="chain-frame"><div class="chain-img">{_media(n, _cap(n, lang))}</div><figcaption><strong>{e(_cap(n, lang))}</strong>{f"<span>{e(_desc(n, lang))}</span>" if _desc(n, lang) else ""}</figcaption></figure>' for n in d.get("ph", []))
     return f'<button class="drop-btn" type="button" aria-haspopup="dialog">{more}</button><template class="drop-tpl"><div class="chain-text">{txt}</div><div class="chain-frames">{figs}</div></template>'
 
 def timeline_html(jobs, lang, short=False):

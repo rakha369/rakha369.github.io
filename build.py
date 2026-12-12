@@ -23,7 +23,8 @@ PHONE = "+971 56 310 1572"
 PHONE_TEL = "+971563101572"
 LINKEDIN = "https://www.linkedin.com/in/ammar-rakha/"
 RAKTECH_LI = "https://www.linkedin.com/company/raktech1517/"
-RESUME = "/assets/Ammar_Rakha_CV.pdf"
+import hashlib as _h
+RESUME = "/assets/Ammar_Rakha_CV.pdf?v=" + _h.md5(open(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)),"assets/Ammar_Rakha_CV.pdf"),"rb").read()).hexdigest()[:8]
 BOOKING = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Z07f9KlRQvCGbkPbzP6X5hbBIoga4ektjltDZhV3RY22hpIMsdf7-obQiCbmGB7JIDT0TymBt"  # Google Calendar booking page: Coffee with Ammar
 
 NAV = [("about", "About"), ("education", "Education"), ("experience", "Experience"),

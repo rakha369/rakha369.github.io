@@ -782,7 +782,7 @@ def about():
 <section class="section intro-section">
   <div><h2>Circuits first. Then the model. Then the business case.</h2></div>
   <div class="intro-grid body-copy">
-    <p>I have 3+ years of hands-on project experience in product development. My projects span IoT, AI, machine learning, FPGA-based digital hardware design and data analysis with SQL and Power BI, including NASA Space Apps projects.</p>
+    <p>I have hands-on project experience in product development. My projects span IoT, AI, machine learning, FPGA-based digital hardware design and data analysis with SQL and Power BI, including NASA Space Apps projects.</p>
     <p>Building products across AgriTech, SportsTech and EdTech taught me to understand unfamiliar industries quickly, find the practical challenges, and turn engineering concepts into functional, cost-effective solutions.</p>
     <p>I’m driven by curiosity and a problem-solving mindset, and I tend to look beyond individual tasks to understand how a system works as a whole. The goal is always better system performance, operational efficiency and productivity, with technical effort that turns into real business value.</p>
   </div>

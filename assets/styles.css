@@ -1083,13 +1083,26 @@ html[dir=rtl] .char-fun::before,html[dir=rtl] .char-fun::after{font-size:1.4rem;
 .doc-bubble.doc-ar{font-family:"IBM Plex Sans Arabic","Noto Kufi Arabic",sans-serif;font-size:1.5rem;letter-spacing:0;transform:rotate(-6deg)}
 html[dir=rtl] .doc-bubble::after{left:auto;right:1.6rem;transform:skewX(30deg) rotate(-35deg);border-right:0;border-left:3px solid #3b1d1a}
 
-/* College activities: 4 across */
-.sc-row.college-row{grid-template-columns:repeat(4,1fr);gap:1.6rem}
-.college-row .sc-fig img,.college-row .sc-col:nth-child(2) .sc-fig img{height:14rem}
-.college-row .sc-col:nth-child(4n+1) .sc-fig{transform:rotate(-1.4deg)}.college-row .sc-col:nth-child(4n+2) .sc-fig{transform:rotate(1.6deg)}.college-row .sc-col:nth-child(4n+3) .sc-fig{transform:rotate(-.8deg)}.college-row .sc-col:nth-child(4n) .sc-fig{transform:rotate(1.1deg)}
-.college-row .sc-col:hover .sc-fig{transform:rotate(0) translateY(-6px)}
-@media(max-width:1100px){.sc-row.college-row{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.sc-row.college-row{grid-template-columns:1fr}}
+/* Student activities: LinkedIn-style groups */
+.org-list{display:grid;gap:1.8rem}
+.org-group{padding:1.6rem 1.8rem;background:var(--paper-strong);border:3px solid var(--line);box-shadow:7px 7px 0 var(--line)}
+.org-group:nth-child(odd){transform:rotate(-.4deg)}.org-group:nth-child(even){transform:rotate(.4deg)}
+.org-head{display:flex;align-items:center;gap:1rem;padding-bottom:1.1rem;margin-bottom:.4rem;border-bottom:2px dashed rgba(16,33,59,.25)}
+.org-logo{width:4rem;height:4rem;object-fit:cover;border:2px solid var(--line);border-radius:.6rem;background:#fff;flex:none}
+.org-head h3{font-size:1.35rem;font-weight:800;line-height:1.2;margin:0}
+.org-name{font-weight:600;color:var(--ink);margin:.1rem 0 0}
+.org-when{font-size:.9rem;color:#5b6474;margin:.1rem 0 0}
+.org-items{display:grid}
+.org-item{display:grid;grid-template-columns:11rem 1fr;gap:1.2rem;align-items:start;padding:1rem .4rem;border-radius:.4rem;cursor:pointer;transition:background .2s}
+.org-item+.org-item{border-top:1px solid rgba(16,33,59,.12)}
+.org-item:hover,.org-item:focus-visible{background:rgba(242,181,68,.16)}
+.org-thumb{margin:0;border:2px solid var(--line);box-shadow:3px 3px 0 var(--line);background:#fff;overflow:hidden;aspect-ratio:16/9}
+.org-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .3s}
+.org-item:hover .org-thumb img{transform:scale(1.05)}
+.org-copy h4{font-size:1.08rem;font-weight:800;line-height:1.3;margin:0 0 .3rem;color:var(--ink)}
+.org-copy p{font-size:.95rem;line-height:1.6;color:#3d4656;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.org-copy .sc-more{display:inline-block;margin-top:.35rem;font-size:.9rem}
+@media(max-width:640px){.org-group{padding:1.2rem 1rem;transform:none!important}.org-item{grid-template-columns:7.5rem 1fr;gap:.8rem}.org-logo{width:3.2rem;height:3.2rem}}
 
 /* Dubai polaroid carries the saying now */
 .dxb-dubai figcaption{white-space:normal;line-height:1.15}

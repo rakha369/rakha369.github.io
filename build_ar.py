@@ -484,7 +484,7 @@ def education():
   </div>
 </section>
 """
-    body += college.BLOCK["ar"] + volunteer.BLOCK["ar"]
+    body += college.BLOCK["ar"]
     w("education", "دراستي" + SUFFIX, body)
 
 def contact():

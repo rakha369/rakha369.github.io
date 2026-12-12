@@ -779,7 +779,7 @@ def education():
   </div>
 </section>
 """
-    body += college.BLOCK["en"] + volunteer.BLOCK["en"]
+    body += college.BLOCK["en"]
     write("education", page("education", "Education | Ammar Rakha", body))
 
 def contact():

@@ -357,7 +357,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=doc
 /* school cards: open full story in a popup */
 (function(){
   function open(col){
-    var img=col.querySelector('.sc-fig img'),full=col.querySelector('.sc-full');
+    var img=col.querySelector('.sc-fig img, .org-thumb img'),full=col.querySelector('.sc-full');
     var d=document.createElement('div');d.className='sc-pop';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
     d.innerHTML='<div class="sc-pop-card"><button class="sc-pop-x" type="button" aria-label="Close">×</button><div class="sc-pop-img"></div><div class="sc-pop-text"></div></div>';
     var im=document.createElement('img');im.src=img.src;im.alt=img.alt;d.querySelector('.sc-pop-img').appendChild(im);
@@ -368,7 +368,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=doc
     document.addEventListener('keydown',esc);
     document.body.appendChild(d);d.querySelector('.sc-pop-x').focus();
   }
-  document.querySelectorAll('.sc-col').forEach(function(c){
+  document.querySelectorAll('.sc-col, .org-item').forEach(function(c){
     c.addEventListener('click',function(){open(c);});
     c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c);}});
   });

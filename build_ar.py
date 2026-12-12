@@ -358,7 +358,7 @@ def about():
   </div>
 </section>"""
     import letter
-    body += letter.block("ar")
+    body = body.replace('<section class="section intro-section">', letter.block("ar") + '<section class="section intro-section">', 1)
     w("about", "نبذة عنّي" + SUFFIX, body)
 
 def experience():

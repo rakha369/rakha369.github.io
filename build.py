@@ -811,7 +811,7 @@ def about():
   </div>
 </section>"""
     import letter
-    body += letter.block("en")
+    body = body.replace('<section class="section intro-section">', letter.block("en") + '<section class="section intro-section">', 1)
     write("about", page("about", "About | Ammar Rakha", body))
 
 def experience():

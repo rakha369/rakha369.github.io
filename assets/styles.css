@@ -1213,7 +1213,7 @@ body.chain-lock{overflow:hidden}
 }
 
 /* About: letter to employers and recruiters */
-.hire-sec{padding-block:1rem 4rem}
+.hire-sec{padding-block:2.5rem 1rem}
 .hire-letter{max-width:52rem;margin:0 auto;padding:clamp(1.6rem,4vw,3.2rem);background:#fffaf1;position:relative;
  background-image:repeating-linear-gradient(transparent 0 2.05rem,rgba(16,33,59,.05) 2.05rem calc(2.05rem + 1px))}
 .hire-letter::before{content:"";position:absolute;top:-12px;left:50%;width:7rem;height:22px;margin-left:-3.5rem;background:rgba(242,181,68,.9);border:1.5px solid rgba(16,33,59,.35);transform:rotate(-2deg)}

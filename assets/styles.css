@@ -1103,3 +1103,9 @@ html[dir=rtl] .doc-bubble::after{left:auto;right:1.6rem;transform:skewX(30deg) r
 /* Dubai polaroid carries the saying now */
 .dxb-dubai figcaption{white-space:normal;line-height:1.15}
 html[dir=rtl] .dxb-dubai figcaption{font-family:"Aref Ruqaa",serif;font-size:clamp(.85rem,1.6vw,1.2rem);line-height:1.3}
+.life-card:has(.ep-play){grid-template-rows:auto auto auto 1fr}
+.life-card .ep-play{grid-column:1;grid-row:1/5;align-self:stretch;height:100%;border-inline-end:3px solid var(--line)}
+.life-card .ep-play .media-slot{height:100%;border-inline-end:0}
+.life-card p:has(+ .ep-btn){margin-bottom:1rem}
+.life-card .ep-btn{grid-column:2;justify-self:start;align-self:start;margin:0 2rem 2rem}
+@media(max-width:800px){.life-card .ep-play{grid-row:auto;border-inline-end:0;border-bottom:3px solid var(--line)}.life-card .ep-play .media-slot{border-bottom:0}.life-card .ep-btn{grid-column:1;margin:0 1.3rem 1.5rem}}

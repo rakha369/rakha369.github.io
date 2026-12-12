@@ -450,7 +450,7 @@ EXTRA_CAP = {
 DROP = {
     "ammar-we-judging-day": dict(ph=["gallery-13"]),
     "ammar-orange-corners": dict(ph=["ammar-dgcollar-orange-corners"], link=("/projects/dg-collar/", "Read the DG Collar dossier →", "اقرا ملف DG Collar ←")),
-    "ammar-raktech-founders": dict(ph=["ammar-raktech-ministry", "gallery-08", "ammar-raktech"], link=("/projects/raktech-sports/", "Open the RakTech Sports dossier →", "افتح ملف RakTech Sports ←")),
+    "ammar-raktech-founders": dict(ph=["ammar-raktech-ministry", "ammar-raktech"], link=("/projects/raktech-sports/", "Open the RakTech Sports dossier →", "افتح ملف RakTech Sports ←")),
     "ammar-isef-stem-fair": dict(ph=["isef-01", "isef-02", "gallery-14"]),
     "ammar-hult-hall-of-fame": dict(ph=["gallery-15", "gallery-16", "ammar-hult-innovation-day", "ammar-hult-hall-of-fame2"]),
     "ammar-nafees-eduvation": dict(ph=["gallery-01", "gallery-04", "gallery-05", "gallery-06", "gallery-09", "gallery-10", "gallery-11", "gallery-12"], link=("/projects/nafees-ai/", "Open the NaFees AI dossier →", "افتح ملف NaFees AI ←")),

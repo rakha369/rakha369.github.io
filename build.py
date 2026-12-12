@@ -421,7 +421,7 @@ PHOTO_HOME = {
     "nafees-ai": ["gallery-01", "vid:nf-vid-01", "vid:nf-vid-02", "nf-06", "nf-02", "nf-05", "nf-04", "nf-01", "nf-03", "gallery-04", "gallery-05", "gallery-06", "gallery-09", "gallery-10", "gallery-11", "gallery-12", "gallery-24"],
     "raktech-sports": ["gallery-08"],
     "dg-collar": ["dg-01", "dg-07", "vid:dg-vid-01", "dg-02", "dg-03", "vid:dg-vid-02", "dg-09", "dg-04", "dg-05", "dg-06", "dg-08"],
-    "experience": ["gallery-13", "gallery-14", "isef-01", "isef-02", "gallery-15", "gallery-16", "gallery-17", "gallery-18", "gallery-19"],
+    "experience": ["gallery-13", "gallery-14", "isef-01", "isef-02", "gallery-15", "gallery-16", "gallery-08"],
 }
 _PLACED = {g for v in PHOTO_HOME.values() for g in v}
 _GBY = {n: (en, ar) for n, en, ar in GALLERY}
@@ -431,6 +431,59 @@ def _media(n, cap):
         v = n[4:]
         return f'<video src="/assets/video/{v}.mp4" poster="/assets/video/{v}.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="{e(cap)}"></video>'
     return f'<img src="{img_v(n)}" alt="{e(cap)}" loading="lazy">'
+
+# ---- Experience "drop cards": collapsed = first line; "More" unfolds the rest + related photos ----
+JOB_ORDER = ["math1-cover", "ammar-we-judging-day", "ammar-orange-corners", "ammar-raktech-founders",
+             "ammar-isef-stem-fair", "ammar-hult-hall-of-fame", "ammar-nafees-eduvation", "actvex-abuhashima"]
+def order_jobs(jobs):
+    return sorted(jobs, key=lambda j: JOB_ORDER.index(j["img"]) if j.get("img") in JOB_ORDER else 99)
+
+EXTRA_CAP = {
+    "ammar-dgcollar-orange-corners": ("DG Collar at Orange Corners Dakahlia", "DG Collar في Orange Corners الدقهلية"),
+    "ammar-raktech-ministry": ("Ministry of Youth & Sports incubation", "احتضان وزارة الشباب والرياضة"),
+    "ammar-raktech": ("RakTech Sports", "RakTech Sports"),
+    "ammar-hult-hall-of-fame2": ("Hult Prize Hall of Fame", "Hall of Fame في Hult Prize"),
+    "ammar-hult-innovation-day": ("Innovation & Incubation Day", "يوم الابتكار والاحتضان"),
+    "actvex-trophy": ("The Startup Power trophy", "كأس Startup Power"),
+    "actvex-wall": ("At the winners’ wall", "عند جدار الفايزين"),
+}
+DROP = {
+    "ammar-we-judging-day": dict(ph=["gallery-13"]),
+    "ammar-orange-corners": dict(ph=["ammar-dgcollar-orange-corners"], link=("/projects/dg-collar/", "Read the DG Collar dossier →", "اقرا ملف DG Collar ←")),
+    "ammar-raktech-founders": dict(ph=["ammar-raktech-ministry", "gallery-08", "ammar-raktech"], link=("/projects/raktech-sports/", "Open the RakTech Sports dossier →", "افتح ملف RakTech Sports ←")),
+    "ammar-isef-stem-fair": dict(ph=["isef-01", "isef-02", "gallery-14"]),
+    "ammar-hult-hall-of-fame": dict(ph=["gallery-15", "gallery-16", "ammar-hult-innovation-day", "ammar-hult-hall-of-fame2"]),
+    "ammar-nafees-eduvation": dict(ph=["gallery-01", "gallery-04", "gallery-05", "gallery-06", "gallery-09", "gallery-10", "gallery-11", "gallery-12"], link=("/projects/nafees-ai/", "Open the NaFees AI dossier →", "افتح ملف NaFees AI ←")),
+    "actvex-abuhashima": dict(ph=["actvex-trophy", "actvex-wall"], link=("#actvex-story", "Read the full story →", "اقرا القصة كاملة ←")),
+}
+def _cap(n, lang):
+    i = 0 if lang == "en" else 1
+    if n in EXTRA_CAP: return EXTRA_CAP[n][i]
+    return _GBY[n][i]
+
+def drop(j, lang):
+    d = DROP.get(j.get("img"), {})
+    rest = j["b"][1:]
+    if not (rest or d):
+        return ""
+    more = "More" if lang == "en" else "المزيد"
+    txt = "".join(f"<p>{e(b)}</p>" for b in rest)
+    if d.get("link"):
+        href, le, la = d["link"]
+        if lang == "ar" and href.startswith("/"): href = "/ar" + href
+        txt += f'<p><a class="text-link" href="{href}">{e(le if lang == "en" else la)}</a></p>'
+    figs = "".join(f'<figure class="drop-frame" style="--i:{k}">{_media(n, _cap(n, lang))}<figcaption>{e(_cap(n, lang))}</figcaption></figure>' for k, n in enumerate(d.get("ph", [])))
+    strip = f'<div class="drop-strip">{figs}</div>' if figs else ""
+    return f'<details class="drop"><summary><span class="drop-btn">{more}</span></summary><div class="drop-body">{txt}{strip}</div></details>'
+
+def timeline_html(jobs, lang, short=False):
+    ph = "Photo slot" if lang == "en" else "مكان صورة"
+    return "".join(f"""<article class="card timeline-item">
+  <div><p class="when">{e(j['w'])}</p><h3>{e(j['t'])}</h3><span class="org">{e(j['o'])}</span></div>
+  <p class="desc">{e(j["b"][0] if not short else " ".join(j["b"]))}</p>
+  {slot(ph, j['ph'], "timeline-photo", j.get('img'))}
+  {"" if short else drop(j, lang)}
+</article>""" for j in jobs)
 
 def story_media(lang):
     return lambda n: _media(n, _GBY[n][0 if lang == "en" else 1])
@@ -493,11 +546,7 @@ def modes_section(lang):
 HOME_STACK = ["Python", "HTML", "CSS", "SQL", "MySQL", "PostgreSQL", "GCP", "Jupyter Notebook", "ETL"]
 
 def home_sections():
-    tl = "".join(f"""<article class="card timeline-item">
-  <div><p class="when">{e(j['w'])}</p><h3>{e(j['t'])}</h3><span class="org">{e(j['o'])}</span></div>
-  <p class="desc">{e(" ".join(j["b"]))}</p>
-  {slot("Photo slot", j['ph'], "timeline-photo", j.get('img'))}
-</article>""" for j in JOBS[:3])
+    tl = timeline_html(order_jobs(JOBS)[:3], "en")
     cards = "".join(project_card(p) for p in PROJECTS)
     chips = "".join(f"<span>{e(x)}</span>" for x in HOME_STACK)
     return f"""
@@ -635,17 +684,12 @@ def about():
     write("about", page("about", "About | Ammar Rakha", body))
 
 def experience():
-    tl = "".join(f"""<article class="card timeline-item">
-  <div><p class="when">{e(j['w'])}</p><h3>{e(j['t'])}</h3><span class="org">{e(j['o'])}</span></div>
-  <p class="desc">{e(" ".join(j["b"]))}</p>
-  {slot("Photo slot", j['ph'], "timeline-photo", j.get('img'))}
-</article>""" for j in JOBS)
+    tl = timeline_html(order_jobs(JOBS), "en")
     tr = "".join(f'<div class="card train-card"><span class="when">{e(w)}</span><h3>{e(t)}</h3><span class="label-sm">{e(o)}</span><p>{e(d)}</p></div>' for w, t, o, d in TRAIN)
     body = WORK_HADITH + work_quote("en") + head("Experience", "What I bring when the chips are down.",
                 "Founding RakTech Sports, building NaFees AI, judging, incubation and teaching, plus six internships that made 2023 very busy.") + f"""
 <section class="section" style="padding-top:2rem"><div class="timeline">{tl}</div></section>
 {actvex_story.BLOCK["en"]}
-{photo_wall("experience", "en")}
 <section id="projects" class="section" style="padding-top:0">
   <div class="section-heading"><h2>Side projects that snowballed into legacy.</h2></div>
   <div class="project-grid">{"".join(project_card(p) for p in PROJECTS)}</div>

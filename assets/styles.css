@@ -1129,3 +1129,31 @@ html[dir=rtl] .dxb-dubai figcaption{font-family:"Aref Ruqaa",serif;font-size:cla
  .ep-card .label-sm,.ep-card h3,.ep-card p,.ep-card .ep-btn{grid-row:auto;grid-column:1}
  .ep-card .ep-btn{margin:0 1.3rem 1.5rem}
 }
+
+/* Experience drop cards: "More" unfolds the rest of the story + a fold-out photo strip */
+.timeline-item .drop{grid-column:1/-1;margin-top:-.2rem}
+.drop>summary{list-style:none;cursor:pointer;display:inline-block}
+.drop>summary::-webkit-details-marker{display:none}
+.drop-btn{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .9rem;background:#f2b544;color:#10213b;border:2px solid #10213b;box-shadow:3px 3px 0 #10213b;font-weight:800;font-size:.92rem;transition:transform .2s,box-shadow .2s}
+.drop-btn::after{content:"";width:.5rem;height:.5rem;border-right:2.5px solid #10213b;border-bottom:2.5px solid #10213b;transform:translateY(-2px) rotate(45deg);transition:transform .25s}
+.drop[open] .drop-btn::after{transform:translateY(2px) rotate(-135deg)}
+.drop>summary:hover .drop-btn{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #10213b}
+.drop-body{padding-top:1rem}
+.drop-body>p{color:#3d4656;line-height:1.7;margin:0 0 .6rem;max-width:62ch}
+.drop-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:1rem;margin-top:.9rem;perspective:900px;padding:.3rem}
+.drop-frame{margin:0;background:#fff;border:2px solid #10213b;box-shadow:4px 4px 0 #10213b;padding:5px 5px 0;transform-origin:50% 0;animation:dropUnfold .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*90ms)}
+.drop-frame:nth-child(odd){rotate:-1.2deg}.drop-frame:nth-child(even){rotate:1.2deg}
+.drop-frame img,.drop-frame video{display:block;width:100%;height:8.5rem;object-fit:cover}
+.drop-frame figcaption{font-size:.78rem;font-weight:700;line-height:1.3;padding:.35rem .1rem .45rem;color:#10213b}
+@keyframes dropUnfold{from{opacity:0;transform:rotateX(-85deg)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.drop-frame{animation:none}}
+/* keep the polaroid pinned to the top of the card once it opens */
+.timeline-item:has(.drop[open]) .timeline-photo{top:1.4rem;transform:rotate(6deg)}
+.timeline-item:nth-child(2n):has(.drop[open]) .timeline-photo{transform:rotate(-7deg)}
+html[dir=rtl] .timeline-item:has(.drop[open]) .timeline-photo{transform:rotate(-6deg)}
+html[dir=rtl] .timeline-item:nth-child(2n):has(.drop[open]) .timeline-photo{transform:rotate(7deg)}
+@media(max-width:860px){
+ .timeline-item:has(.drop[open]) .timeline-photo,html[dir=rtl] .timeline-item:has(.drop[open]) .timeline-photo{top:auto}
+ .drop-strip{grid-template-columns:repeat(2,1fr)}
+ .drop-frame img,.drop-frame video{height:7rem}
+}

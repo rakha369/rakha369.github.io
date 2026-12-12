@@ -1,5 +1,5 @@
 """Arabic (Emirati dialect) version of the site, built under /ar/. Run via: python3 build.py"""
-from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery, mark_html, photo_wall, modes_section, EDU_VERSE, WORK_HADITH, story_media
+from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery, mark_html, photo_wall, modes_section, EDU_VERSE, WORK_HADITH, story_media, timeline_html, order_jobs
 import dg_story
 import actvex_story
 import nafees_story
@@ -227,11 +227,7 @@ def project_card(p):
             f'<span class="kind">{e(p["kind"])}</span><h3>{e(p["name"])}</h3><p>{e(p["lede"])}</p><span class="cta">افتح الملف ←</span></a>')
 
 def home_sections():
-    tl = "".join(f"""<article class="card timeline-item">
-  <div><p class="when">{e(j['w'])}</p><h3>{e(j['t'])}</h3><span class="org">{e(j['o'])}</span></div>
-  <p class="desc">{e(" ".join(j["b"]))}</p>
-  {slot("مكان صورة", j['ph'], "timeline-photo", j.get('img'))}
-</article>""" for j in JOBS[:3])
+    tl = timeline_html(order_jobs(JOBS)[:3], "ar")
     cards = "".join(project_card(p) for p in PROJECTS)
     chips = "".join(f"<span>{e(x)}</span>" for x in HOME_STACK)
     return f"""
@@ -364,17 +360,12 @@ def about():
     w("about", "نبذة عنّي" + SUFFIX, body)
 
 def experience():
-    tl = "".join(f"""<article class="card timeline-item">
-  <div><p class="when">{e(j['w'])}</p><h3>{e(j['t'])}</h3><span class="org">{e(j['o'])}</span></div>
-  <p class="desc">{e(" ".join(j["b"]))}</p>
-  {slot("مكان صورة", j['ph'], "timeline-photo", j.get('img'))}
-</article>""" for j in JOBS)
+    tl = timeline_html(order_jobs(JOBS), "ar")
     tr = "".join(f'<div class="card train-card"><span class="when">{e(a)}</span><h3>{e(t)}</h3><span class="label-sm">{e(o)}</span><p>{e(d)}</p></div>' for a, t, o, d in TRAIN)
     body = WORK_HADITH + work_quote("ar") + head("خبراتي", "شو أسوّي يوم حد معتمد عليّ.",
                 "تحكيم، واحتضان مشاريع، وتطوير أعمال، وتدريس، وفوقهم ست تدريبات خلّت 2023 سنة زحمة وايد.") + f"""
 <section class="section" style="padding-top:2rem"><div class="timeline">{tl}</div></section>
 {actvex_story.BLOCK["ar"]}
-{photo_wall("experience", "ar")}
 <section id="projects" class="section" style="padding-top:0">
   <div class="section-heading"><h2>مشاريع جانبية كبرت لين صارت إرث.</h2></div>
   <div class="project-grid">{"".join(project_card(p) for p in PROJECTS)}</div>

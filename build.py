@@ -925,8 +925,9 @@ TP_SECTION_EN = """<section id="turning-point" class="section">
 
 def education():
     rs = "".join(f'<div class="card campus-stat"><span>{e(s)}</span><strong>{e(t)}</strong></div>' for t, s in RESEARCH)
-    body = lantern_quote("en", True) + head("Education & research", "The first was so nice, I had to do it twice.", "Turning up the heat two degrees higher. (B.Eng &amp; M.Sc)") + TP_SECTION_EN + f"""
-<section class="section" style="padding-top:2rem">
+    body = lantern_quote("en", True) + TP_SECTION_EN + f"""
+<section id="degrees" class="section" style="padding-top:2rem">
+  <div class="section-heading"><h2>The first was so nice, I had to do it twice.</h2><p class="sub arena-sub">Turning up the heat two degrees higher. (B.Eng &amp; M.Sc)</p></div>
   <div class="degree-grid">
     <article class="card degree">
       <p class="when">2025 – Present</p>

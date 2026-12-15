@@ -129,7 +129,7 @@ MAP_TXT = {
 }
 
 FOOT_TXT = {
-    "en": ("Based in the Emirate of Dubai, United Arab Emirates", "Valid UAE visa · open to work across the Emirates.", "© Ammar Yasser Rakha"),
+    "en": ("Based in the Emirate of Dubai, United Arab Emirates", "Valid UAE visa · open to work across the Emirates.", "© Ammar Bin Yasser"),
     "ar": ("ساكن في إمارة دبي، الإمارات العربية المتحدة", "فيزا إماراتية سارية · جاهز أشتغل في أي إمارة.", "© عمّار بن ياسر"),
 }
 
@@ -152,9 +152,9 @@ def site_footer(lang, nav_html, with_map=False):
     a, b, c = FOOT_TXT[lang]
     return f"""<footer class="site-footer{' has-map' if with_map else ''}">
   <div class="foot-copy">
+    <p class="foot-astro">{"Seek help from Allah, and do not give up." if lang == "en" else "استعن بالله ولا تعجز."}</p>
     <p class="section-kicker">{e(a)}</p>
     <p class="foot-line">{e(b)}</p>
-    <p class="foot-astro">{"Seek help from Allah, and do not give up." if lang == "en" else "استعن بالله ولا تعجز."}</p>
     <p class="foot-copyright">{e(c)}</p>
   </div>
   {f'<div class="footer-map">{dubai_map(lang)}</div>' if with_map else ''}
@@ -517,6 +517,8 @@ CAP = {
         "«نظام زراعة يعيد كتابة قصتنا القديمة» هو الشعار اللي نعرض فيه مشروعنا، وهو نظام ترشيح محاصيل يطبّق تعلّم الآلة في الزراعة، تحت إشراف م. محمود بسطامي وم. ريوان هشام."),
     "ammar-lifemedical-device": ("A patient monitor at Life Medical Equipment", "جهاز مراقبة مرضى في Life Medical Equipment"),
     "ammar-lifemedical-board": ("Opening up a device for maintenance", "أفتح جهاز عسب أصونه"),
+    "ammar-studygate-booth": ("With Mr. Fadi Zain, Study Gate’s CEO, and Mahmoud Wageeh at our booth", "ويّا أ. فادي زين، الرئيس التنفيذي لـStudy Gate، ومحمود وجيه في جناحنا"),
+    "ammar-najah-badge": ("My exhibitor badge: Education Counselor, Najah Abu Dhabi", "بطاقتي كعارض: مستشار تعليمي، معرض نجاح أبوظبي"),
     "ammar-raktech-ministry": ("Ministry of Youth & Sports incubation", "احتضان وزارة الشباب والرياضة"),
     "ammar-raktech": ("RakTech Sports", "RakTech Sports"),
     "actvex-trophy": ("The Startup Power trophy", "كأس Startup Power"),
@@ -598,6 +600,16 @@ ABU = dict(logo="logo-lifemedical", img="ammar-lifemedical-device",
     ar=dict(w="يوليو – أغسطس 2022", t="متدرّب صيانة هاردوير", o="Life Medical Equipment · أبوظبي", ph="Life Medical Equipment، أبوظبي",
             b=["تعلّمت كيف الأجهزة الطبية الحقيقية تشتغل وتنصان، مب نسخة البروشور.", "درست تشغيل وصيانة أجهزة DVT-2600 وDTS-3000 وأنظمة الكيّ بالترددات الراديوية، واشتغلت ويّا زملاء وعملاء من الإمارات والهند والفلبين."]),
     drop=dict(ph=["ammar-lifemedical-device", "ammar-lifemedical-board"]))
+SG = dict(logo="logo-studygate", img="ammar-studygate-booth",
+    en=dict(w="Najah Abu Dhabi", t="Education Counselor", o="Study Gate Group · Abu Dhabi · Exhibitor", ph="With Mr. Fadi Zain, Study Gate’s CEO, and Mahmoud Wageeh",
+            b=["At the Najah Abu Dhabi education fair, I advised students and their parents on which universities, private and public, they could send their children to in Hungary, Spain, Germany and the UK.",
+               "I care about young people and helping them find the right path; families came to our booth from Morocco, Romania, the UAE, Palestine, India and more.",
+               "Study Gate is a study-abroad agency with 13+ years of experience, representing 40+ European universities."]),
+    ar=dict(w="معرض نجاح أبوظبي", t="مستشار تعليمي", o="Study Gate Group · أبوظبي · عارض", ph="ويّا أ. فادي زين، الرئيس التنفيذي لـStudy Gate، ومحمود وجيه",
+            b=["في معرض نجاح أبوظبي كنت أنصح الطلاب وأهاليهم بالجامعات اللي يقدرون يرسلون عيالهم لها في المجر وإسبانيا وألمانيا وبريطانيا، خاصة كانت أو حكومية.",
+               "أهتم بالشباب وأحب أساعدهم يلقون طريقهم الصح، وجانا أهالي من المغرب ورومانيا والإمارات وفلسطين والهند وغيرهم.",
+               "Study Gate شركة للدراسة في الخارج عندها أكثر من 13 سنة خبرة، وتمثّل أكثر من 40 جامعة أوروبية."]),
+    drop=dict(ph=["ammar-studygate-booth", "ammar-najah-badge"]))
 def _card(x, lang):
     d = dict(x[lang]); d.update(logo=x.get("logo"), img=x.get("img"), drop=x.get("drop"))
     return d
@@ -608,10 +620,10 @@ def internships_html(lang):
   <div class="timeline">{timeline_html([_card(x, lang) for x in INTERN], lang)}</div>
 </section>"""
 def abu_dhabi_html(lang):
-    h, sub = ("My work in the capital.", "Abu Dhabi, where I cut my teeth on hardware.") if lang == "en" else ("شغلي في العاصمة.", "أبوظبي، وين تعلّمت الهاردوير صح.")
+    h, sub = ("My work in the capital.", "Abu Dhabi, where trust is built.") if lang == "en" else ("شغلي في العاصمة.", "أبوظبي، وين تنبني الثقة.")
     return f"""<section id="abu-dhabi" class="section">
   <div class="section-heading"><h2>{h}</h2><p class="sub arena-sub">{sub}</p></div>
-  <div class="timeline">{timeline_html([_card(ABU, lang)], lang)}</div>
+  <div class="timeline">{timeline_html([_card(SG, lang), _card(ABU, lang)], lang)}</div>
 </section>"""
 
 def story_media(lang):
@@ -730,7 +742,7 @@ def home_sections():
 
 <section class="wrap">
   <div class="card character-section">
-    <div class="char-photo"><span class="doc-bubble" dir="ltr" aria-hidden="true">What’s up, Doc?</span>{slot("Photo slot", "Ammar Rakha", "", "ammar-howiroll")}<div class="char-sticker"><p class="char-fun">I add fun to learning, because I’m from the generation of tomorrow’s youth.</p><img class="st-sticker" src="/assets/photos/spacetoon-sticker.png" alt="Spacetoon" loading="lazy"></div></div>
+    <div class="char-photo"><span class="doc-bubble" dir="ltr" aria-hidden="true">What’s up, Doc?</span>{slot("Photo slot", "Ammar Bin Yasser", "", "ammar-howiroll")}<div class="char-sticker"><p class="char-fun">I add fun to learning, because I’m from the generation of tomorrow’s youth.</p><img class="st-sticker" src="/assets/photos/spacetoon-sticker.png" alt="Spacetoon" loading="lazy"></div></div>
     <div>
       <h2 class="stack-title">How I roll.</h2>
       <div class="principles">
@@ -773,7 +785,7 @@ def home():
   </div>
 </section>
 """ + home_sections() + coffee_section("en", False).replace('<section class="contact-section is-home">', '<section id="contact" class="contact-section is-home">')
-    write("", page("", "Ammar Rakha | Engineer", body, extra_head='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">'))
+    write("", page("", "Ammar Bin Yasser | Engineer", body, extra_head='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">'))
 
 def about():
     stack = "".join(f'<div><h3>{e(g)}</h3><div class="stack-list">{"".join(f"<span>{e(x)}</span>" for x in xs)}</div></div>' for g, xs in STACK)
@@ -798,7 +810,7 @@ def about():
     <div class="stack-groups">{stack}</div>
   </div>
   <div class="card character-section">
-    <div class="char-photo"><span class="doc-bubble" dir="ltr" aria-hidden="true">What’s up, Doc?</span>{slot("Photo slot", "Ammar Rakha", "", "ammar-howiroll")}<div class="char-sticker"><p class="char-fun">I add fun to learning, because I’m from the generation of tomorrow’s youth.</p><img class="st-sticker" src="/assets/photos/spacetoon-sticker.png" alt="Spacetoon" loading="lazy"></div></div>
+    <div class="char-photo"><span class="doc-bubble" dir="ltr" aria-hidden="true">What’s up, Doc?</span>{slot("Photo slot", "Ammar Bin Yasser", "", "ammar-howiroll")}<div class="char-sticker"><p class="char-fun">I add fun to learning, because I’m from the generation of tomorrow’s youth.</p><img class="st-sticker" src="/assets/photos/spacetoon-sticker.png" alt="Spacetoon" loading="lazy"></div></div>
     <div>
       <h2 style="font-size:clamp(2rem,3.6vw,3.2rem);line-height:1;font-weight:400">How I roll.</h2>
       <div class="principles">
@@ -812,7 +824,7 @@ def about():
 </section>"""
     import letter
     body = body.replace('<section class="section intro-section">', letter.block("en") + '<section class="section intro-section">', 1)
-    write("about", page("about", "About | Ammar Rakha", body))
+    write("about", page("about", "About | Ammar Bin Yasser", body))
 
 def experience():
     tl = timeline_html(order_jobs(JOBS), "en")
@@ -827,7 +839,7 @@ def experience():
 </section>
 {abu_dhabi_html("en")}
 {internships_html("en")}"""
-    write("experience", page("experience", "Experience | Ammar Rakha", body))
+    write("experience", page("experience", "Experience | Ammar Bin Yasser", body))
 
 def project_card(p):
     return f'<a class="card project-card{" is-featured" if p["slug"] in FEATURED else ""}" href="/projects/{p["slug"]}/">{mark_html(p)}<span class="kind">{e(p["kind"])}</span><h3>{e(p["name"])}</h3><p>{e(p["lede"])}</p><span class="cta">Open dossier →</span></a>'
@@ -837,7 +849,7 @@ def projects():
     body = head("Projects", "Engineering and research that snowballed into startups.",
                 "Every card opens a full dossier: the brief, what was built, and the results.") + f"""
 <section class="section" style="padding-top:2rem"><div class="project-grid">{cards}</div></section>"""
-    write("projects", '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Projects | Ammar Rakha</title><meta http-equiv="refresh" content="0; url=/experience/#projects"><link rel="canonical" href="/experience/#projects"></head><body><a href="/experience/#projects">Projects now live under Experience</a></body></html>')
+    write("projects", '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Projects | Ammar Bin Yasser</title><meta http-equiv="refresh" content="0; url=/experience/#projects"><link rel="canonical" href="/experience/#projects"></head><body><a href="/experience/#projects">Projects now live under Experience</a></body></html>')
     n = len(PROJECTS)
     for i, p in enumerate(PROJECTS):
         rail = "".join(f'<a href="#{cid}"><span>{k+1:02d}</span>{e(lab)}</a>' for k, (cid, lab, *_r) in enumerate(p["chapters"]))
@@ -862,7 +874,7 @@ def projects():
   {STORIES[p["slug"]].render("en", story_media("en"), e) if p["slug"] in STORIES else f'<div class="dossier-body"><nav class="dossier-rail" aria-label="Dossier chapters">{rail}</nav><div class="dossier-chapters">{ch}</div></div>{photo_wall(p["slug"], "en")}'}
   <nav class="dossier-pager" aria-label="More projects">{pl}<a class="dossier-pager-home" href="/experience/#projects">All projects</a>{nl}</nav>
 </article>"""
-        write(f"projects/{p['slug']}", page(f"projects/{p['slug']}", f"{p['name']} | Ammar Rakha", body, p["lede"]))
+        write(f"projects/{p['slug']}", page(f"projects/{p['slug']}", f"{p['name']} | Ammar Bin Yasser", body, p["lede"]))
 
 def awards():
     def medal(k):
@@ -885,7 +897,7 @@ def awards():
   </div>
   <div class="award-grid">{cards}</div>
 </section>"""
-    write("awards", '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Ammar Rakha</title><meta http-equiv="refresh" content="0; url=/"><link rel="canonical" href="/"></head><body><a href="/">Home</a></body></html>')
+    write("awards", '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Ammar Bin Yasser</title><meta http-equiv="refresh" content="0; url=/"><link rel="canonical" href="/"></head><body><a href="/">Home</a></body></html>')
 
 
 WORK_HADITH = '''<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -943,14 +955,14 @@ def education():
 </section>
 """
     body += college.BLOCK["en"]
-    write("education", page("education", "Education | Ammar Rakha", body))
+    write("education", page("education", "Education | Ammar Bin Yasser", body))
 
 def contact():
-    write("contact", page("contact", "Contact | Ammar Rakha", coffee_section("en", True)))
+    write("contact", page("contact", "Contact | Ammar Bin Yasser", coffee_section("en", True)))
 
 def not_found():
     body = head("404", "This page shorted out.", 'Try the <a class="text-link" href="/">home page</a> instead.')
-    (ROOT / "404.html").write_text(page("404", "Not found | Ammar Rakha", body), encoding="utf-8")
+    (ROOT / "404.html").write_text(page("404", "Not found | Ammar Bin Yasser", body), encoding="utf-8")
 
 if __name__ == "__main__":
     home(); about(); experience(); projects(); awards(); education(); contact(); not_found()

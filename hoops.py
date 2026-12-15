@@ -30,7 +30,7 @@ T = {
    kind="Data pipeline", lede="An end-to-end data pipeline: 126,314 rows of basketball results turned into a validated DuckDB warehouse and analytics marts, with a quality gate that stops bad data.",
    meta=["Data Engineering", "Python · SQL · DuckDB", "Tests + CI", "Dec 2026"],
    stack=["Python", "SQL", "DuckDB", "Parquet", "pytest", "GitHub Actions", "ETL"],
-   brief=("Brief", "Make raw game data trustworthy.",
+   brief=("Data", "The data backbone: Hoops Data Pipeline.",
           "<p>At RakTech Sports we analyse basketball for clubs and players. Analysis is only as good as the data under it, so I built the data side properly: a pipeline that takes 69 seasons of public professional basketball results (1946–2015), checks them, models them and serves them as clean tables any analyst or dashboard can use.</p>"),
    flow=("Pipeline", "Five steps, each one testable.", [
           ("Extract", "Download once, write atomically, record size and SHA-256."),
@@ -41,7 +41,7 @@ T = {
    quality=("Quality", "Bad data never reaches a chart.",
           "<p>Every check is a SQL query that must return nothing: no null keys, exactly two mirrored rows per game, both copies agree on the score, the result matches the score, probabilities sit between 0 and 1, ratings stay in range, every venue and date is valid.</p>"
           "<p><b>A real bug, caught on the first run:</b> 530 rows had a comma inside a quoted note (“at Hartford, CT”), which breaks naive CSV parsing. I fixed the loader and added a test so it stays fixed. Seven tests now cover the loader, the gate (clean data plus four kinds of broken data) and a full end-to-end run.</p>"),
-   ins=("Insights", "What the marts show.", "Home teams’ win rate by decade", "Average total points per game, by season",
+   ins=("Insights", "What the data shows.", "Home teams’ win rate by decade", "Average total points per game, by season",
         "Home court is worth less than it used to be: home teams won 64.8% of games in the 1980s and 59.5% in the 2010s.",
         "Scoring peaked at 237.5 points a game in 1962, bottomed out in the late 1990s, and was back to 200 by 2015.",
         "Biggest upsets (pre-game win probability)", ["Date", "Winner", "Loser", "Score", "Chance"]),
@@ -53,7 +53,7 @@ T = {
    kind="Data pipeline", lede="Pipeline بيانات كامل: 126,314 صف من نتايج مباريات كرة السلة تتحوّل لمستودع DuckDB متحقَّق منه وجداول تحليلية، وفيه بوابة جودة توقف أي داتا غلط.",
    meta=["هندسة بيانات", "Python · SQL · DuckDB", "اختبارات + CI", "ديسمبر 2026"],
    stack=["Python", "SQL", "DuckDB", "Parquet", "pytest", "GitHub Actions", "ETL"],
-   brief=("الفكرة", "نخلّي داتا المباريات الخام شي نعتمد عليه.",
+   brief=("الداتا", "العمود الفقري للداتا: Hoops Data Pipeline.",
           "<p>في RakTech Sports نحلّل كرة السلة حق الأندية واللاعبين، والتحليل قوّته من قوّة الداتا اللي تحته. فبنيت جانب الداتا صح: pipeline ياخذ نتايج 69 موسم من كرة السلة الاحترافية (1946–2015) من مصدر مفتوح، يتحقق منها، ويرتّبها في نموذج بيانات، ويقدّمها كجداول نظيفة لأي محلّل أو داشبورد.</p>"),
    flow=("الـPipeline", "خمس خطوات، وكل وحدة لها اختبار.", [
           ("Extract", "تحميل مرة وحدة، كتابة آمنة، وتسجيل الحجم والـSHA-256."),
@@ -88,7 +88,7 @@ def project(lang):
     hidden = lambda rows, a, b, f: "<table class='hd-table'>" + "".join(f"<tr><td>{r[a]}</td><td>{f(r[b])}</td></tr>" for r in rows) + "</table>"
     more = "Data table" if lang == "en" else "جدول الداتا"
     chapters = [
-        ("brief", t["brief"][0], t["brief"][1], f'<div class="hd-nums">{nums}</div>' + t["brief"][2]),
+        ("data", t["brief"][0], t["brief"][1], f'<div class="hd-nums">{nums}</div>' + t["brief"][2]),
         ("pipeline", t["flow"][0], t["flow"][1], f'<ol class="hd-flow">{flow}</ol>'),
         ("quality", t["quality"][0], t["quality"][1], t["quality"][2]),
         ("insights", t["ins"][0], t["ins"][1],
@@ -99,5 +99,8 @@ def project(lang):
         ("code", t["code"][0], t["code"][1],
          f'<p>{e(t["code"][3])}</p><a class="primary-action hd-repo" href="{REPO}" target="_blank" rel="noopener">{e(t["code"][2])} →</a>'),
     ]
-    return dict(slug="hoops-data", name="Hoops Data Pipeline", mark="HD", kind=t["kind"], lede=t["lede"],
-                meta=t["meta"], stack=t["stack"], chapters=chapters)
+    return chapters
+
+
+def chapters(lang):
+    return project(lang)

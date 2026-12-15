@@ -316,8 +316,8 @@ TRAIN = [
      "Studied operation and maintenance of DVT-2600, DTS-3000 and radiofrequency ablation systems."),
 ]
 
-COVERS = {"hoops-data": "proj-hoops-data", "nafees-ai": "proj-nafees-ai", "raktech-sports": "proj-raktech-sports", "dg-collar": "proj-dg-collar", "sheblanga": "proj-sheblanga"}
-COVER_CONTAIN = {"hoops-data", "nafees-ai", "raktech-sports", "dg-collar", "sheblanga"}
+COVERS = {"nafees-ai": "proj-nafees-ai", "raktech-sports": "proj-raktech-sports", "dg-collar": "proj-dg-collar", "sheblanga": "proj-sheblanga"}
+COVER_CONTAIN = {"nafees-ai", "raktech-sports", "dg-collar", "sheblanga"}
 def mark_html(p):
     # YG-style project mark: small rounded square with the project's initials
     return f'<span class="project-mark has-icon"><img src="{img_v("mark-"+p["slug"])}" alt="{e(p["name"])} logo" loading="lazy"></span>'
@@ -331,7 +331,6 @@ PROJECTS = [
              ("results", "Results", "The track record.",
               bullets(["<b>1st Place</b>, Ministry of Youth and Sports Incubator, among 90+ startups."])),
          ]),
-    __import__("hoops").project("en"),
     dict(slug="nafees-ai", name="NaFees AI", mark="NF", kind="AI for education",
          lede="A medical LLM that helps students. It started as Anatomy Lab, a VR surgery trainer for medical students.",
          meta=["EdTech", "Startup", "Formerly Anatomy Lab"],
@@ -403,6 +402,8 @@ PROJECTS = [
               + '<div class="dossier-figs n3"><figure><img src="/assets/photos/sheb-wireless-relay.jpg" alt="Transmitting antenna, relay, rectenna" loading="lazy"><figcaption>Transmitting antenna, relay, rectenna</figcaption></figure><figure><img src="/assets/photos/sheb-wireless-circuit.jpg" alt="Wireless power: transmitter and receiver" loading="lazy"><figcaption>Wireless power: transmitter and receiver</figcaption></figure><figure><img src="/assets/photos/sheb-iot.jpg" alt="IoT across solar units" loading="lazy"><figcaption>IoT across solar units</figcaption></figure></div>'),
          ]),
 ]
+PROJECTS[0]["chapters"] = PROJECTS[0]["chapters"] + __import__("hoops").chapters("en")
+PROJECTS[0]["stack"] = PROJECTS[0]["stack"] + __import__("hoops").T["en"]["stack"]
 
 AWARDS = [
     ("1", "NASA Space Apps 2021, Mansoura", "Local competition · Sheblanga project"),
@@ -855,7 +856,6 @@ def experience():
 
 CARD_STAT = {
     "raktech-sports": ("1st of 90+", "startups, Ministry of Youth and Sports Incubator", "الأول من 90+", "شركة ناشئة، حاضنة وزارة الشباب والرياضة"),
-    "hoops-data": ("126,314 rows", "validated by 10 checks in ~2.3 s", "126,314 صف", "تتفحص بـ10 فحوصات في ~2.3 ثانية"),
     "nafees-ai": ("1st of 40+", "MENA startups, Eduvation Catalyst 2024", "الأول من 40+", "شركة ناشئة في المنطقة، Eduvation Catalyst 2024"),
     "dg-collar": ("Top of 600+", "teams, Egyptian Engineers Syndicate", "الأفضل من 600+", "فريق، نقابة المهندسين المصرية"),
     "sheblanga": ("1st place", "NASA Space Apps Mansoura 2021", "المركز الأول", "NASA Space Apps المنصورة 2021"),
@@ -901,6 +901,12 @@ def projects():
   <nav class="dossier-pager" aria-label="More projects">{pl}<a class="dossier-pager-home" href="/experience/#projects">All projects</a>{nl}</nav>
 </article>"""
         write(f"projects/{p['slug']}", page(f"projects/{p['slug']}", f"{p['name']} | Ammar Yasser Rakha", body, p["lede"]))
+
+def hoops_redirects():
+    for pre in ("", "ar/"):
+        d = ROOT / f"{pre}projects/hoops-data"; d.mkdir(parents=True, exist_ok=True)
+        to = f"/{pre}projects/raktech-sports/#data"
+        (d / "index.html").write_text(f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>Hoops Data Pipeline</title><meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{to}"></head><body><a href="{to}">RakTech Sports: data</a></body></html>', encoding="utf-8")
 
 def awards():
     def medal(k):
@@ -992,7 +998,7 @@ def not_found():
     (ROOT / "404.html").write_text(page("404", "Not found | Ammar Yasser Rakha", body), encoding="utf-8")
 
 if __name__ == "__main__":
-    home(); about(); experience(); projects(); awards(); education(); contact(); not_found()
+    home(); about(); experience(); projects(); awards(); education(); contact(); not_found(); hoops_redirects()
     import build_ar
     build_ar.build_all()
     print("built")

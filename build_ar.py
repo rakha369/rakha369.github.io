@@ -1,5 +1,5 @@
 """Arabic (Emirati dialect) version of the site, built under /ar/. Run via: python3 build.py"""
-from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery, mark_html, photo_wall, modes_section, EDU_VERSE, WORK_HADITH, story_media, timeline_html, order_jobs, internships_html, abu_dhabi_html, impact_html
+from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery, mark_html, photo_wall, modes_section, EDU_VERSE, WORK_HADITH, story_media, timeline_html, order_jobs, internships_html, abu_dhabi_html, card_stat
 import dg_story
 import actvex_story
 import nafees_story
@@ -122,6 +122,7 @@ PROJECTS = [
              ("results", "النتايج", "السجل.",
               bullets(["<b>المركز الأول</b>، حاضنة وزارة الشباب والرياضة، من بين أكثر من 90 شركة ناشئة."])),
          ]),
+    __import__("hoops").project("ar"),
     dict(slug="nafees-ai", name="NaFees AI", mark="NF", kind="ذكاء اصطناعي للتعليم",
          lede="نموذج لغوي طبي (LLM) يساعد الطلاب. بدا باسم Anatomy Lab، لتدريب طلاب الطب على الجراحة بالواقع الافتراضي.",
          meta=["EdTech", "شركة ناشئة", "اسمها السابق Anatomy Lab"],
@@ -226,7 +227,7 @@ RESEARCH = [("التوائم الرقمية", "اهتمام"), ("Agentic AI", "�
 # ---------------------------------------------------------------- pages
 def project_card(p):
     return (f'<a class="card project-card{" is-featured" if p["slug"] in FEATURED else ""}" href="/ar/projects/{p["slug"]}/">{mark_html(p)}'
-            f'<span class="kind">{e(p["kind"])}</span><h3>{e(p["name"])}</h3><p>{e(p["lede"])}</p><span class="cta">افتح الملف ←</span></a>')
+            f'<span class="kind">{e(p["kind"])}</span><h3>{e(p["name"])}</h3>{card_stat(p["slug"], "ar")}<p>{e(p["lede"])}</p><span class="cta">افتح الملف ←</span></a>')
 
 def home_sections():
     tl = timeline_html([j for k in ("math1-cover", "ammar-raktech-founders", "actvex-abuhashima") for j in JOBS if j.get("img") == k], "ar")
@@ -320,7 +321,7 @@ def home():
     <div class="status-note"><span>هدفي الحين</span><strong>أدوّر أترك بصمات استثنائية في العالم.</strong></div>
   </div>
 </section>
-""" + impact_html("ar") + home_sections() + coffee_section("ar", False)
+""" + home_sections() + coffee_section("ar", False)
     w("", "عمّار ياسر رخا | مهندس بيانات ومحاضر", body)
 
 def about():

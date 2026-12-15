@@ -316,8 +316,8 @@ TRAIN = [
      "Studied operation and maintenance of DVT-2600, DTS-3000 and radiofrequency ablation systems."),
 ]
 
-COVERS = {"nafees-ai": "proj-nafees-ai", "raktech-sports": "proj-raktech-sports", "dg-collar": "proj-dg-collar", "sheblanga": "proj-sheblanga"}
-COVER_CONTAIN = {"nafees-ai", "raktech-sports", "dg-collar", "sheblanga"}
+COVERS = {"hoops-data": "proj-hoops-data", "nafees-ai": "proj-nafees-ai", "raktech-sports": "proj-raktech-sports", "dg-collar": "proj-dg-collar", "sheblanga": "proj-sheblanga"}
+COVER_CONTAIN = {"hoops-data", "nafees-ai", "raktech-sports", "dg-collar", "sheblanga"}
 def mark_html(p):
     # YG-style project mark: small rounded square with the project's initials
     return f'<span class="project-mark has-icon"><img src="{img_v("mark-"+p["slug"])}" alt="{e(p["name"])} logo" loading="lazy"></span>'
@@ -331,6 +331,7 @@ PROJECTS = [
              ("results", "Results", "The track record.",
               bullets(["<b>1st Place</b>, Ministry of Youth and Sports Incubator, among 90+ startups."])),
          ]),
+    __import__("hoops").project("en"),
     dict(slug="nafees-ai", name="NaFees AI", mark="NF", kind="AI for education",
          lede="A medical LLM that helps students. It started as Anatomy Lab, a VR surgery trainer for medical students.",
          meta=["EdTech", "Startup", "Formerly Anatomy Lab"],
@@ -814,7 +815,7 @@ def home():
     <div class="status-note"><span>Current goal</span><strong>Seeking extraordinary fingerprints on the world.</strong></div>
   </div>
 </section>
-""" + impact_html("en") + home_sections() + coffee_section("en", False).replace('<section class="contact-section is-home">', '<section id="contact" class="contact-section is-home">')
+""" + home_sections() + coffee_section("en", False).replace('<section class="contact-section is-home">', '<section id="contact" class="contact-section is-home">')
     write("", page("", "Ammar Yasser Rakha | Data Engineer & Lecturer", body, extra_head='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">'))
 
 def about():
@@ -852,8 +853,22 @@ def experience():
 {internships_html("en")}"""
     write("experience", page("experience", "Experience | Ammar Yasser Rakha", body))
 
+CARD_STAT = {
+    "raktech-sports": ("1st of 90+", "startups, Ministry of Youth and Sports Incubator", "الأول من 90+", "شركة ناشئة، حاضنة وزارة الشباب والرياضة"),
+    "hoops-data": ("126,314 rows", "validated by 10 checks in ~2.3 s", "126,314 صف", "تتفحص بـ10 فحوصات في ~2.3 ثانية"),
+    "nafees-ai": ("1st of 40+", "MENA startups, Eduvation Catalyst 2024", "الأول من 40+", "شركة ناشئة في المنطقة، Eduvation Catalyst 2024"),
+    "dg-collar": ("Top of 600+", "teams, Egyptian Engineers Syndicate", "الأفضل من 600+", "فريق، نقابة المهندسين المصرية"),
+    "sheblanga": ("1st place", "NASA Space Apps Mansoura 2021", "المركز الأول", "NASA Space Apps المنصورة 2021"),
+}
+
+def card_stat(slug, lang):
+    if slug not in CARD_STAT: return ""
+    b, s, ab, as_ = CARD_STAT[slug]
+    ar = lang == "ar"
+    return f'<span class="card-stat"><b>{e(ab if ar else b)}</b><small>{e(as_ if ar else s)}</small></span>'
+
 def project_card(p):
-    return f'<a class="card project-card{" is-featured" if p["slug"] in FEATURED else ""}" href="/projects/{p["slug"]}/">{mark_html(p)}<span class="kind">{e(p["kind"])}</span><h3>{e(p["name"])}</h3><p>{e(p["lede"])}</p><span class="cta">Open dossier →</span></a>'
+    return f'<a class="card project-card{" is-featured" if p["slug"] in FEATURED else ""}" href="/projects/{p["slug"]}/">{mark_html(p)}<span class="kind">{e(p["kind"])}</span><h3>{e(p["name"])}</h3>{card_stat(p["slug"], "en")}<p>{e(p["lede"])}</p><span class="cta">Open dossier →</span></a>'
 
 def projects():
     cards = "".join(project_card(p) for p in PROJECTS)

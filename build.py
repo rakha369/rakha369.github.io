@@ -518,6 +518,9 @@ CAP = {
     "ammar-lifemedical-device": ("A patient monitor at Life Medical Equipment", "جهاز مراقبة مرضى في Life Medical Equipment"),
     "ammar-lifemedical-board": ("Opening up a device for maintenance", "أفتح جهاز عسب أصونه"),
     "ammar-studygate-booth": ("With Mr. Fadi Zain, Study Gate’s CEO, and Mahmoud Wageeh at our booth", "ويّا أ. فادي زين، الرئيس التنفيذي لـStudy Gate، ومحمود وجيه في جناحنا"),
+    "ammar-adipec-welcome": ("At the entrance of ADIPEC 2026", "عند مدخل أديبك 2026"),
+    "ammar-adipec-adnoc": ("At the ADNOC stand", "عند جناح أدنوك"),
+    "ammar-adipec-iss": ("At the ISS International stand", "عند جناح ISS International"),
     "ammar-najah-badge": ("My exhibitor badge: Education Counselor, Najah Abu Dhabi", "بطاقتي كعارض: مستشار تعليمي، معرض نجاح أبوظبي"),
     "ammar-raktech-ministry": ("Ministry of Youth & Sports incubation", "احتضان وزارة الشباب والرياضة"),
     "ammar-raktech": ("RakTech Sports", "RakTech Sports"),
@@ -601,15 +604,23 @@ ABU = dict(logo="logo-lifemedical", img="ammar-lifemedical-device",
             b=["تعلّمت كيف الأجهزة الطبية الحقيقية تشتغل وتنصان، مب نسخة البروشور.", "درست تشغيل وصيانة أجهزة DVT-2600 وDTS-3000 وأنظمة الكيّ بالترددات الراديوية، واشتغلت ويّا زملاء وعملاء من الإمارات والهند والفلبين."]),
     drop=dict(ph=["ammar-lifemedical-device", "ammar-lifemedical-board"]))
 SG = dict(logo="logo-studygate", img="ammar-studygate-booth",
-    en=dict(w="Oct 2026", t="Education Counselor", o="Study Gate Group · Najah Abu Dhabi, ADNEC · Exhibitor", ph="With Mr. Fadi Zain, Study Gate’s CEO, and Mahmoud Wageeh",
-            b=["At the Najah Abu Dhabi education fair at ADNEC (18–21 October 2026), I advised students and their parents on which universities, private and public, they could send their children to in Hungary, Spain, Germany and the UK.",
+    en=dict(w="Oct 2026", t="Education Counselor", o="Study Gate Group · Najah Abu Dhabi, ADNEC Centre Abu Dhabi · Exhibitor", ph="With Mr. Fadi Zain, Study Gate’s CEO, and Mahmoud Wageeh",
+            b=["At the Najah Abu Dhabi education fair at ADNEC Centre Abu Dhabi (18–21 October 2026), I advised students and their parents on which universities, private and public, they could send their children to in Hungary, Spain, Germany and the UK.",
                "I care about young people and helping them find the right path; families came to our booth from Morocco, Romania, the UAE, Palestine, India and more.",
                "Study Gate is a study-abroad agency with 13+ years of experience, representing 40+ European universities."]),
-    ar=dict(w="أكتوبر 2026", t="مستشار تعليمي", o="Study Gate Group · معرض نجاح أبوظبي، أدنيك · عارض", ph="ويّا أ. فادي زين، الرئيس التنفيذي لـStudy Gate، ومحمود وجيه",
+    ar=dict(w="أكتوبر 2026", t="مستشار تعليمي", o="Study Gate Group · معرض نجاح أبوظبي، مركز أدنيك أبوظبي · عارض", ph="ويّا أ. فادي زين، الرئيس التنفيذي لـStudy Gate، ومحمود وجيه",
             b=["في معرض نجاح أبوظبي في أدنيك (18–21 أكتوبر 2026) كنت أنصح الطلاب وأهاليهم بالجامعات اللي يقدرون يرسلون عيالهم لها في المجر وإسبانيا وألمانيا وبريطانيا، خاصة كانت أو حكومية.",
                "أهتم بالشباب وأحب أساعدهم يلقون طريقهم الصح، وجانا أهالي من المغرب ورومانيا والإمارات وفلسطين والهند وغيرهم.",
                "Study Gate شركة للدراسة في الخارج عندها أكثر من 13 سنة خبرة، وتمثّل أكثر من 40 جامعة أوروبية."]),
     drop=dict(ph=["ammar-studygate-booth", "ammar-najah-badge"]))
+ADIPEC = dict(logo="logo-adipec", img="ammar-adipec-welcome",
+    en=dict(w="Nov 2026", t="ADIPEC 2026", o="ADNEC Centre Abu Dhabi · Visitor", ph="At the entrance of ADIPEC 2026",
+            b=["I make a point of attending industry events like ADIPEC, the global energy exhibition and conference, to see where the industry is heading and meet the people behind it.",
+               "There I met teams from companies such as NMDC, ADNOC and Fugro."]),
+    ar=dict(w="نوفمبر 2026", t="أديبك 2026", o="مركز أدنيك أبوظبي · زائر", ph="عند مدخل أديبك 2026",
+            b=["أحرص أحضر فعاليات مثل أديبك، المعرض والمؤتمر العالمي للطاقة، عسب أشوف وين رايحة الصناعة وأتعرّف على الناس اللي وراها.",
+               "وهناك قابلت فرق من شركات مثل NMDC وأدنوك وFugro."]),
+    drop=dict(ph=["ammar-adipec-welcome", "ammar-adipec-adnoc", "ammar-adipec-iss"]))
 def _card(x, lang):
     d = dict(x[lang]); d.update(logo=x.get("logo"), img=x.get("img"), drop=x.get("drop"))
     return d
@@ -623,7 +634,7 @@ def abu_dhabi_html(lang):
     h, sub = ("My work in the capital.", "Abu Dhabi, where trust is built.") if lang == "en" else ("شغلي في العاصمة.", "أبوظبي، وين تنبني الثقة.")
     return f"""<section id="abu-dhabi" class="section">
   <div class="section-heading"><h2>{h}</h2><p class="sub arena-sub">{sub}</p></div>
-  <div class="timeline">{timeline_html([_card(SG, lang), _card(ABU, lang)], lang)}</div>
+  <div class="timeline">{timeline_html([_card(ADIPEC, lang), _card(SG, lang), _card(ABU, lang)], lang)}</div>
 </section>"""
 
 def story_media(lang):

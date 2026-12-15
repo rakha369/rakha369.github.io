@@ -10,10 +10,10 @@ STORIES = {"dg-collar": dg_story, "nafees-ai": nafees_story}
 
 NAV = [("about", "نبذة عنّي"), ("education", "دراستي"), ("experience", "خبراتي"),
        ("contact", "تواصل")]
-SUFFIX = " | عمّار بن ياسر"
+SUFFIX = " | عمّار ياسر رخا"
 FONTS = '<link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>'
 
-def page(slug, title, body, desc="عمّار بن ياسر: مهندس بيانات ومحاضر جامعي ورائد أعمال، مقيم في الإمارات."):
+def page(slug, title, body, desc="عمّار ياسر رخا: مهندس بيانات ومحاضر جامعي ورائد أعمال، مقيم في الإمارات."):
     links = "".join(f'<a href="/ar/{s}/"{" aria-current=page" if slug.split("/")[0] == s or (s == "experience" and slug.startswith("projects")) else ""}>{n}</a>' for s, n in NAV)
     foot = "".join(f'<a href="/ar/{s}/">{n}</a>' for s, n in NAV)
     en = "/" if slug in ("", "404") else f"/{slug}/"
@@ -35,7 +35,7 @@ def page(slug, title, body, desc="عمّار بن ياسر: مهندس بيان�
 <div class="shell">
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand-mark" href="/ar/" aria-label="الرئيسية">AB</a>
+    <a class="brand-mark" href="/ar/" aria-label="الرئيسية">AR</a>
     <nav aria-label="القائمة الرئيسية">{links}</nav>
     <div class="header-actions">
       <a class="lang-switch" href="{en}" lang="en" hreflang="en">slang</a>
@@ -283,7 +283,7 @@ def home_sections():
 
 <section class="wrap">
   <div class="card character-section">
-    <div class="char-photo"><span class="doc-bubble doc-ar" aria-hidden="true">مرحبا الساع!</span>{slot("مكان صورة", "عمّار بن ياسر", "", "ammar-howiroll")}<div class="char-sticker"><p class="char-fun">أضيف المرح للتعلّم، لأني من جيل شباب المستقبل.</p><img class="st-sticker" src="/assets/photos/spacetoon-sticker.png" alt="Spacetoon" loading="lazy"></div></div>
+    <div class="char-photo"><span class="doc-bubble doc-ar" aria-hidden="true">مرحبا الساع!</span>{slot("مكان صورة", "عمّار ياسر رخا", "", "ammar-howiroll")}<div class="char-sticker"><p class="char-fun">أضيف المرح للتعلّم، لأني من جيل شباب المستقبل.</p><img class="st-sticker" src="/assets/photos/spacetoon-sticker.png" alt="Spacetoon" loading="lazy"></div></div>
     <div>
       <h2 class="stack-title">كيف أشتغل صدق.</h2>
       <div class="principles">
@@ -315,22 +315,19 @@ def home():
     <div class="hero-actions"><a class="primary-action" href="#work">شوف شغلي</a><a class="secondary-action" href="{RESUME}" target="_blank" rel="noopener">السيرة الذاتية</a></div>
   </div>
   <div class="hero-card">
-    <img class="hero-photo" src="/assets/ammar.jpg" alt="صورة عمّار بن ياسر" width="900" height="1350">
+    <img class="hero-photo" src="/assets/ammar.jpg" alt="صورة عمّار ياسر رخا" width="900" height="1350">
     <div class="status-note"><span>هدفي الحين</span><strong>أدوّر أترك بصمات استثنائية في العالم.</strong></div>
   </div>
 </section>
 """ + home_sections() + coffee_section("ar", False)
-    w("", "عمّار بن ياسر | مهندس بيانات ومحاضر", body)
+    w("", "عمّار ياسر رخا | مهندس بيانات ومحاضر", body)
 
 def about():
     stack = "".join(f'<div><h3>{e(g)}</h3><div class="stack-list">{"".join(f"<span>{e(x)}</span>" for x in xs)}</div></div>' for g, xs in STACK)
     h2s = 'style="font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.25;font-weight:400"'
     body = head("نبذة عنّي", "هاردوير بالدراسة، ذكاء اصطناعي بالرسالة، وبزنس بالشخصية.",
                 "مهندس إلكترونيات واتصالات (بكالوريوس) وباحث ماجستير في هندسة الحاسبات. واليوم مهندس بيانات ومحاضر رياضيات في الجامعة، أحوّل البيانات والبحث لمنتجات يستخدمها الناس.") + f"""
-<section class="section intro-section">
-  <div><h2>الدوائر أول، بعدين الموديل، وبعدين دراسة الجدوى.</h2></div>
-  {__import__("venn").block("ar")}
-</section>
+{__import__("venn").section("ar")}
 <section class="stats-section wrap" style="padding-top:0">
   <div class="card stat-card"><div class="stat-card-copy"><strong>3 مجالات</strong><span>منتجات في AgriTech وSportsTech وEdTech</span></div><div class="stat-card-foot">التنوّع</div></div>
   <div class="card stat-card"><div class="stat-card-copy"><strong>+100 طالب</strong><span>درّبتهم على Scratch وApp Inventor وArduino وPython وتحليل البيانات</span></div><div class="stat-card-foot">التدريس</div></div>
@@ -341,21 +338,9 @@ def about():
     <div><h2 {h2s}>الأدوات اللي أستخدمها يوم المشكلة ترفض تنحل.</h2></div>
     <div class="stack-groups">{stack}</div>
   </div>
-  <div class="card character-section">
-    <div class="char-photo"><span class="doc-bubble doc-ar" aria-hidden="true">مرحبا الساع!</span>{slot("مكان صورة", "عمّار بن ياسر", "", "ammar-howiroll")}<div class="char-sticker"><p class="char-fun">أضيف المرح للتعلّم، لأني من جيل شباب المستقبل.</p><img class="st-sticker" src="/assets/photos/spacetoon-sticker.png" alt="Spacetoon" loading="lazy"></div></div>
-    <div>
-      <h2 {h2s}>كيف أشتغل صدق.</h2>
-      <div class="principles">
-        <p>الفضول أول، وحل المشاكل وراه على طول.</p>
-        <p>أشوف أبعد من المهمة اللي قدامي عسب أفهم كيف يشتغل النظام كامل.</p>
-        <p>مجال جديد؟ أتعلّمه بسرعة وأدوّر على التحدي العملي فيه.</p>
-        <p>الشغل التقني لازم يطلع بنتيجة لها معنى وقيمة حقيقية للبزنس.</p>
-      </div>
-    </div>
-  </div>
 </section>"""
     import letter
-    body = body.replace('<section class="section intro-section">', letter.block("ar") + '<section class="section intro-section">', 1)
+    body = body.replace('<section class="section manage-section"', letter.block("ar") + '<section class="section manage-section"', 1)
     w("about", "نبذة عنّي" + SUFFIX, body)
 
 def experience():
@@ -378,7 +363,7 @@ def projects():
     body = head("مشاريعي", "هندسة، وبحث، والشركات الناشئة اللي طلعت منهم.",
                 "كل كرت يفتح ملف كامل: الفكرة، وشو انبنى، والنتايج.") + f"""
 <section class="section" style="padding-top:2rem"><div class="project-grid">{cards}</div></section>"""
-    write("ar/projects", '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>مشاريعي | عمّار بن ياسر</title><meta http-equiv="refresh" content="0; url=/ar/experience/#projects"></head><body><a href="/ar/experience/#projects">المشاريع صارت تحت خبراتي</a></body></html>')
+    write("ar/projects", '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>مشاريعي | عمّار ياسر رخا</title><meta http-equiv="refresh" content="0; url=/ar/experience/#projects"></head><body><a href="/ar/experience/#projects">المشاريع صارت تحت خبراتي</a></body></html>')
     n = len(PROJECTS)
     for i, p in enumerate(PROJECTS):
         rail = "".join(f'<a href="#{cid}"><span>{k+1:02d}</span>{e(lab)}</a>' for k, (cid, lab, *_r) in enumerate(p["chapters"]))
@@ -425,7 +410,7 @@ def awards():
   </div>
   <div class="award-grid">{cards}</div>
 </section>"""
-    import os; os.makedirs("ar/awards", exist_ok=True); open("ar/awards/index.html","w").write('<!DOCTYPE html><html lang="ar"><head><meta charset="utf-8"><title>عمّار بن ياسر</title><meta http-equiv="refresh" content="0; url=/ar/"><link rel="canonical" href="/ar/"></head><body><a href="/ar/">الرئيسية</a></body></html>')
+    import os; os.makedirs("ar/awards", exist_ok=True); open("ar/awards/index.html","w").write('<!DOCTYPE html><html lang="ar"><head><meta charset="utf-8"><title>عمّار ياسر رخا</title><meta http-equiv="refresh" content="0; url=/ar/"><link rel="canonical" href="/ar/"></head><body><a href="/ar/">الرئيسية</a></body></html>')
 
 TP_SECTION_AR = """<section id="turning-point" class="section">
   <div class="section-heading"><h2>نقطة التحوّل.</h2><p class="sub arena-sub">قبل المنصورة.</p></div>

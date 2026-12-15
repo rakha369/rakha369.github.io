@@ -31,7 +31,7 @@ NAV = [("about", "About"), ("education", "Education"), ("experience", "Experienc
        ("contact", "Contact")]
 
 # ---------------------------------------------------------------- layout
-def page(slug, title, body, desc="Ammar Bin Yasser: Data Engineer, university lecturer and entrepreneur based in the UAE.", extra_head=""):
+def page(slug, title, body, desc="Ammar Yasser Rakha: Data Engineer, university lecturer and entrepreneur based in the UAE.", extra_head=""):
     links = "".join(
         f'<a href="/{s}/"{" aria-current=page" if slug.split("/")[0] == s or (s == "experience" and slug.startswith("projects")) else ""}>{n}</a>' for s, n in NAV)
     foot = "".join(f'<a href="/{s}/">{n}</a>' for s, n in NAV)
@@ -52,7 +52,7 @@ def page(slug, title, body, desc="Ammar Bin Yasser: Data Engineer, university le
 <div class="shell">
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand-mark" href="/" aria-label="Home">AB</a>
+    <a class="brand-mark" href="/" aria-label="Home">AR</a>
     <nav aria-label="Main">{links}</nav>
     <div class="header-actions">
       <a class="lang-switch" href="/ar/{'' if slug in ('', '404') else slug + '/'}" lang="ar" hreflang="ar">رمسة</a>
@@ -129,8 +129,8 @@ MAP_TXT = {
 }
 
 FOOT_TXT = {
-    "en": ("Based in the Emirate of Dubai, United Arab Emirates", "Valid UAE visa · open to work across the Emirates.", "© Ammar Bin Yasser"),
-    "ar": ("ساكن في إمارة دبي، الإمارات العربية المتحدة", "فيزا إماراتية سارية · جاهز أشتغل في أي إمارة.", "© عمّار بن ياسر"),
+    "en": ("Based in the Emirate of Dubai, United Arab Emirates", "Valid UAE visa · open to work across the Emirates.", "© Ammar Yasser Rakha"),
+    "ar": ("ساكن في إمارة دبي، الإمارات العربية المتحدة", "فيزا إماراتية سارية · جاهز أشتغل في أي إمارة.", "© عمّار ياسر رخا"),
 }
 
 def uae_map(lang):
@@ -434,7 +434,7 @@ RESEARCH = [
 ]
 
 
-GALLERY = [('gallery-01', 'Eduvation Catalyst 2024, 1st place', 'Eduvation Catalyst 2024، المركز الأول'), ('gallery-02', '1st place at the 14th UGRF with Momentum Team', 'المركز الأول في UGRF الـ14 ويّا فريق Momentum'), ('gallery-03', 'Startup Power Competition win with Actvex', 'الفوز في Startup Power ويّا Actvex'), ('gallery-04', 'EdTech Startup of the Year, GESR & ExxonMobil', 'أفضل شركة ناشئة في التعليم، GESR وExxonMobil'), ('gallery-05', 'Mastercard Foundation EdTech Fellowship Demo Day', 'Demo Day زمالة Mastercard Foundation للتعليم'), ('gallery-06', 'Winner of the Edafa VC Competition', 'الفوز في مسابقة Edafa VC'), ('gallery-07', 'Exhibiting at Techne Summit Alexandria', 'عارض في Techne Summit الإسكندرية'), ('gallery-08', 'Ministry of Youth & Sports incubation', 'احتضان وزارة الشباب والرياضة'), ('gallery-09', 'Honoured by the Faculty of Engineering’s dean', 'تكريم من عميد كلية الهندسة'), ('gallery-10', 'FEPS Business Incubator', 'حاضنة أعمال FEPS'), ('gallery-11', 'Gen AI Hackathon', 'هاكاثون Gen AI'), ('gallery-12', 'ITI Smart Village', 'ITI Smart Village'), ('gallery-13', 'WE Schools judging ceremony', 'حفل التحكيم في مدارس WE'), ('gallery-14', 'Intel ISEF board meeting', 'اجتماع مجلس Intel ISEF'), ('gallery-15', 'Hult Prize Egypt Summit', 'قمة مصر في Hult Prize'), ('gallery-16', 'Hult Prize at Mansoura University', 'Hult Prize في جامعة المنصورة'), ('gallery-17', 'Honoured by the dean and Huawei', 'تكريم من العميد وHuawei'), ('gallery-18', 'DIVA team, AmCham Egypt', 'فريق DIVA، AmCham مصر'), ('gallery-19', 'AI internship, Instant Software Solutions', 'تدريب الذكاء الاصطناعي، Instant Software Solutions'), ('gallery-20', 'Presenting at Orange Digital Center', 'عرض في مركز Orange الرقمي'), ('gallery-21', 'Orange Digital Center final day', 'اليوم الأخير في مركز Orange الرقمي'), ('gallery-22', 'BanGaea team, crop recommendation system', 'فريق BanGaea، نظام ترشيح المحاصيل'), ('gallery-23', 'Podcast: graduation projects to startups', 'بودكاست: من مشروع التخرّج لشركة ناشئة'), ('gallery-24', 'NaFees AI UI & UX team', 'فريق UI & UX في NaFees AI'), ('dg-01', 'Field-testing the collar on a cow', 'نجرّب الطوق على بقرة في المزرعة'), ('dg-02', 'Best Output Winner, IEEE Victoris & NTRA: EGP 20,000', 'Best Output Winner في IEEE Victoris وNTRA: 20,000 جنيه'), ('dg-03', 'Best Business Model award at MIE (Made in Egypt), IEEE', 'جايزة أفضل نموذج عمل في MIE (صُنع في مصر)، IEEE'), ('dg-04', 'Innovation and Graduation Projects Forum', 'ملتقى الابتكار ومشاريع التخرّج'), ('dg-05', 'DG Collar team for smart farm management, Mansoura Engineering', 'فريق DG Collar لإدارة المزارع الذكية، هندسة المنصورة'), ('dg-06', 'The DG Collar team', 'فريق DG Collar'), ('dg-07', 'The 3D-printed collar and the app at our booth', 'الطوق المطبوع 3D والتطبيق في جناحنا'), ('dg-08', 'A video call about DG Collar', 'اجتماع أونلاين عن DG Collar'), ('vid:dg-vid-01', 'Celebrating with the team on stage', 'نحتفل ويّا الفريق على المسرح'), ('vid:dg-vid-02', 'On stage at MIE, Egyptian Chinese University', 'على المسرح في MIE، الجامعة المصرية الصينية'), ('dg-09', 'MEGast podcast, Episode 1: Graduation projects, guest Ammar Rakha', 'بودكاست MEGast، الحلقة 1: مشاريع التخرّج، والضيف عمّار بن ياسر'), ('nf-01', 'With the cohort at Career 180', 'ويّا الدفعة في Career 180'), ('nf-02', 'Presenting the hardware to a full hall', 'أعرض الهاردوير قدّام قاعة مليانة'), ('nf-03', 'With the cohort', 'ويّا الدفعة'), ('nf-04', 'At NilePreneurs', 'في NilePreneurs (روّاد النيل)'), ('nf-05', 'Award night at Business Lobby', 'ليلة التكريم في Business Lobby'), ('nf-06', 'Selected for EdVentures EdTech Incubate, first cohort 2024', 'انختارت في EdVentures EdTech Incubate، الدفعة الأولى 2024'), ('vid:nf-vid-01', 'Eduvation Catalyst 2024', 'Eduvation Catalyst 2024'), ('vid:nf-vid-02', 'Celebrating with the prize cheque', 'نحتفل بشيك الجايزة'), ('isef-01', 'With my students, Intel ISEF regional training', 'ويّا طلابي، تدريب Intel ISEF الإقليمي'), ('isef-02', 'Intel ISEF regional judging panel', 'لجنة تحكيم Intel ISEF الإقليمية')]
+GALLERY = [('gallery-01', 'Eduvation Catalyst 2024, 1st place', 'Eduvation Catalyst 2024، المركز الأول'), ('gallery-02', '1st place at the 14th UGRF with Momentum Team', 'المركز الأول في UGRF الـ14 ويّا فريق Momentum'), ('gallery-03', 'Startup Power Competition win with Actvex', 'الفوز في Startup Power ويّا Actvex'), ('gallery-04', 'EdTech Startup of the Year, GESR & ExxonMobil', 'أفضل شركة ناشئة في التعليم، GESR وExxonMobil'), ('gallery-05', 'Mastercard Foundation EdTech Fellowship Demo Day', 'Demo Day زمالة Mastercard Foundation للتعليم'), ('gallery-06', 'Winner of the Edafa VC Competition', 'الفوز في مسابقة Edafa VC'), ('gallery-07', 'Exhibiting at Techne Summit Alexandria', 'عارض في Techne Summit الإسكندرية'), ('gallery-08', 'Ministry of Youth & Sports incubation', 'احتضان وزارة الشباب والرياضة'), ('gallery-09', 'Honoured by the Faculty of Engineering’s dean', 'تكريم من عميد كلية الهندسة'), ('gallery-10', 'FEPS Business Incubator', 'حاضنة أعمال FEPS'), ('gallery-11', 'Gen AI Hackathon', 'هاكاثون Gen AI'), ('gallery-12', 'ITI Smart Village', 'ITI Smart Village'), ('gallery-13', 'WE Schools judging ceremony', 'حفل التحكيم في مدارس WE'), ('gallery-14', 'Intel ISEF board meeting', 'اجتماع مجلس Intel ISEF'), ('gallery-15', 'Hult Prize Egypt Summit', 'قمة مصر في Hult Prize'), ('gallery-16', 'Hult Prize at Mansoura University', 'Hult Prize في جامعة المنصورة'), ('gallery-17', 'Honoured by the dean and Huawei', 'تكريم من العميد وHuawei'), ('gallery-18', 'DIVA team, AmCham Egypt', 'فريق DIVA، AmCham مصر'), ('gallery-19', 'AI internship, Instant Software Solutions', 'تدريب الذكاء الاصطناعي، Instant Software Solutions'), ('gallery-20', 'Presenting at Orange Digital Center', 'عرض في مركز Orange الرقمي'), ('gallery-21', 'Orange Digital Center final day', 'اليوم الأخير في مركز Orange الرقمي'), ('gallery-22', 'BanGaea team, crop recommendation system', 'فريق BanGaea، نظام ترشيح المحاصيل'), ('gallery-23', 'Podcast: graduation projects to startups', 'بودكاست: من مشروع التخرّج لشركة ناشئة'), ('gallery-24', 'NaFees AI UI & UX team', 'فريق UI & UX في NaFees AI'), ('dg-01', 'Field-testing the collar on a cow', 'نجرّب الطوق على بقرة في المزرعة'), ('dg-02', 'Best Output Winner, IEEE Victoris & NTRA: EGP 20,000', 'Best Output Winner في IEEE Victoris وNTRA: 20,000 جنيه'), ('dg-03', 'Best Business Model award at MIE (Made in Egypt), IEEE', 'جايزة أفضل نموذج عمل في MIE (صُنع في مصر)، IEEE'), ('dg-04', 'Innovation and Graduation Projects Forum', 'ملتقى الابتكار ومشاريع التخرّج'), ('dg-05', 'DG Collar team for smart farm management, Mansoura Engineering', 'فريق DG Collar لإدارة المزارع الذكية، هندسة المنصورة'), ('dg-06', 'The DG Collar team', 'فريق DG Collar'), ('dg-07', 'The 3D-printed collar and the app at our booth', 'الطوق المطبوع 3D والتطبيق في جناحنا'), ('dg-08', 'A video call about DG Collar', 'اجتماع أونلاين عن DG Collar'), ('vid:dg-vid-01', 'Celebrating with the team on stage', 'نحتفل ويّا الفريق على المسرح'), ('vid:dg-vid-02', 'On stage at MIE, Egyptian Chinese University', 'على المسرح في MIE، الجامعة المصرية الصينية'), ('dg-09', 'MEGast podcast, Episode 1: Graduation projects, guest Ammar Rakha', 'بودكاست MEGast، الحلقة 1: مشاريع التخرّج، والضيف عمّار ياسر رخا'), ('nf-01', 'With the cohort at Career 180', 'ويّا الدفعة في Career 180'), ('nf-02', 'Presenting the hardware to a full hall', 'أعرض الهاردوير قدّام قاعة مليانة'), ('nf-03', 'With the cohort', 'ويّا الدفعة'), ('nf-04', 'At NilePreneurs', 'في NilePreneurs (روّاد النيل)'), ('nf-05', 'Award night at Business Lobby', 'ليلة التكريم في Business Lobby'), ('nf-06', 'Selected for EdVentures EdTech Incubate, first cohort 2024', 'انختارت في EdVentures EdTech Incubate، الدفعة الأولى 2024'), ('vid:nf-vid-01', 'Eduvation Catalyst 2024', 'Eduvation Catalyst 2024'), ('vid:nf-vid-02', 'Celebrating with the prize cheque', 'نحتفل بشيك الجايزة'), ('isef-01', 'With my students, Intel ISEF regional training', 'ويّا طلابي، تدريب Intel ISEF الإقليمي'), ('isef-02', 'Intel ISEF regional judging panel', 'لجنة تحكيم Intel ISEF الإقليمية')]
 
 # where each LinkedIn photo lives: a project dossier, the experience page, or (unlisted) the home wall
 PHOTO_HOME = {
@@ -754,7 +754,7 @@ def home_sections():
 
 <section class="wrap">
   <div class="card character-section">
-    <div class="char-photo"><span class="doc-bubble" dir="ltr" aria-hidden="true">What’s up, Doc?</span>{slot("Photo slot", "Ammar Bin Yasser", "", "ammar-howiroll")}<div class="char-sticker"><p class="char-fun">I add fun to learning, because I’m from the generation of tomorrow’s youth.</p><img class="st-sticker" src="/assets/photos/spacetoon-sticker.png" alt="Spacetoon" loading="lazy"></div></div>
+    <div class="char-photo"><span class="doc-bubble" dir="ltr" aria-hidden="true">What’s up, Doc?</span>{slot("Photo slot", "Ammar Yasser Rakha", "", "ammar-howiroll")}<div class="char-sticker"><p class="char-fun">I add fun to learning, because I’m from the generation of tomorrow’s youth.</p><img class="st-sticker" src="/assets/photos/spacetoon-sticker.png" alt="Spacetoon" loading="lazy"></div></div>
     <div>
       <h2 class="stack-title">How I roll.</h2>
       <div class="principles">
@@ -792,21 +792,18 @@ def home():
     <div class="hero-actions"><a class="primary-action" href="#work">See the work</a><a class="secondary-action" href="{RESUME}" target="_blank" rel="noopener">Resume</a></div>
   </div>
   <div class="hero-card">
-    <img class="hero-photo" src="/assets/ammar.jpg" alt="Portrait of Ammar Bin Yasser" width="900" height="1350">
+    <img class="hero-photo" src="/assets/ammar.jpg" alt="Portrait of Ammar Yasser Rakha" width="900" height="1350">
     <div class="status-note"><span>Current goal</span><strong>Seeking extraordinary fingerprints on the world.</strong></div>
   </div>
 </section>
 """ + home_sections() + coffee_section("en", False).replace('<section class="contact-section is-home">', '<section id="contact" class="contact-section is-home">')
-    write("", page("", "Ammar Bin Yasser | Data Engineer & Lecturer", body, extra_head='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">'))
+    write("", page("", "Ammar Yasser Rakha | Data Engineer & Lecturer", body, extra_head='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">'))
 
 def about():
     stack = "".join(f'<div><h3>{e(g)}</h3><div class="stack-list">{"".join(f"<span>{e(x)}</span>" for x in xs)}</div></div>' for g, xs in STACK)
     body = head("About", "Hardware by Study. AI by thesis. Business by Character.",
                 "Electronics and Communications Engineer (BEng) and MSc researcher in Computer Engineering. Today a Data Engineer and university math lecturer who turns data and research into products people use.") + f"""
-<section class="section intro-section">
-  <div><h2>Circuits first. Then the model. Then the business case.</h2></div>
-  {__import__("venn").block("en")}
-</section>
+{__import__("venn").section("en")}
 <section class="stats-section wrap" style="padding-top:0">
   <div class="card stat-card"><div class="stat-card-copy"><strong>3 industries</strong><span>AgriTech, SportsTech and EdTech products</span></div><div class="stat-card-foot">Range</div></div>
   <div class="card stat-card"><div class="stat-card-copy"><strong>100+ students</strong><span>trained in Scratch, App Inventor, Arduino, Python and data analysis</span></div><div class="stat-card-foot">Teaching</div></div>
@@ -817,22 +814,10 @@ def about():
     <div><h2 style="font-size:clamp(2rem,3.6vw,3.2rem);line-height:1;font-weight:400">My go-to toolkit when a problem won’t play ball.</h2></div>
     <div class="stack-groups">{stack}</div>
   </div>
-  <div class="card character-section">
-    <div class="char-photo"><span class="doc-bubble" dir="ltr" aria-hidden="true">What’s up, Doc?</span>{slot("Photo slot", "Ammar Bin Yasser", "", "ammar-howiroll")}<div class="char-sticker"><p class="char-fun">I add fun to learning, because I’m from the generation of tomorrow’s youth.</p><img class="st-sticker" src="/assets/photos/spacetoon-sticker.png" alt="Spacetoon" loading="lazy"></div></div>
-    <div>
-      <h2 style="font-size:clamp(2rem,3.6vw,3.2rem);line-height:1;font-weight:400">How I roll.</h2>
-      <div class="principles">
-        <p>Curiosity first, problem-solving right after.</p>
-        <p>I don’t miss the forest for the trees: I zoom out to see how the whole system works.</p>
-        <p>New industry? I hit the ground running and go straight for the real-world snag.</p>
-        <p>Tech for tech’s sake doesn’t cut it: the work has to land real business value.</p>
-      </div>
-    </div>
-  </div>
 </section>"""
     import letter
-    body = body.replace('<section class="section intro-section">', letter.block("en") + '<section class="section intro-section">', 1)
-    write("about", page("about", "About | Ammar Bin Yasser", body))
+    body = body.replace('<section class="section manage-section"', letter.block("en") + '<section class="section manage-section"', 1)
+    write("about", page("about", "About | Ammar Yasser Rakha", body))
 
 def experience():
     tl = timeline_html(order_jobs(JOBS), "en")
@@ -847,7 +832,7 @@ def experience():
 </section>
 {abu_dhabi_html("en")}
 {internships_html("en")}"""
-    write("experience", page("experience", "Experience | Ammar Bin Yasser", body))
+    write("experience", page("experience", "Experience | Ammar Yasser Rakha", body))
 
 def project_card(p):
     return f'<a class="card project-card{" is-featured" if p["slug"] in FEATURED else ""}" href="/projects/{p["slug"]}/">{mark_html(p)}<span class="kind">{e(p["kind"])}</span><h3>{e(p["name"])}</h3><p>{e(p["lede"])}</p><span class="cta">Open dossier →</span></a>'
@@ -857,7 +842,7 @@ def projects():
     body = head("Projects", "Engineering and research that snowballed into startups.",
                 "Every card opens a full dossier: the brief, what was built, and the results.") + f"""
 <section class="section" style="padding-top:2rem"><div class="project-grid">{cards}</div></section>"""
-    write("projects", '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Projects | Ammar Bin Yasser</title><meta http-equiv="refresh" content="0; url=/experience/#projects"><link rel="canonical" href="/experience/#projects"></head><body><a href="/experience/#projects">Projects now live under Experience</a></body></html>')
+    write("projects", '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Projects | Ammar Yasser Rakha</title><meta http-equiv="refresh" content="0; url=/experience/#projects"><link rel="canonical" href="/experience/#projects"></head><body><a href="/experience/#projects">Projects now live under Experience</a></body></html>')
     n = len(PROJECTS)
     for i, p in enumerate(PROJECTS):
         rail = "".join(f'<a href="#{cid}"><span>{k+1:02d}</span>{e(lab)}</a>' for k, (cid, lab, *_r) in enumerate(p["chapters"]))
@@ -882,7 +867,7 @@ def projects():
   {STORIES[p["slug"]].render("en", story_media("en"), e) if p["slug"] in STORIES else f'<div class="dossier-body"><nav class="dossier-rail" aria-label="Dossier chapters">{rail}</nav><div class="dossier-chapters">{ch}</div></div>{photo_wall(p["slug"], "en")}'}
   <nav class="dossier-pager" aria-label="More projects">{pl}<a class="dossier-pager-home" href="/experience/#projects">All projects</a>{nl}</nav>
 </article>"""
-        write(f"projects/{p['slug']}", page(f"projects/{p['slug']}", f"{p['name']} | Ammar Bin Yasser", body, p["lede"]))
+        write(f"projects/{p['slug']}", page(f"projects/{p['slug']}", f"{p['name']} | Ammar Yasser Rakha", body, p["lede"]))
 
 def awards():
     def medal(k):
@@ -905,7 +890,7 @@ def awards():
   </div>
   <div class="award-grid">{cards}</div>
 </section>"""
-    write("awards", '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Ammar Bin Yasser</title><meta http-equiv="refresh" content="0; url=/"><link rel="canonical" href="/"></head><body><a href="/">Home</a></body></html>')
+    write("awards", '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Ammar Yasser Rakha</title><meta http-equiv="refresh" content="0; url=/"><link rel="canonical" href="/"></head><body><a href="/">Home</a></body></html>')
 
 
 WORK_HADITH = '''<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -963,14 +948,14 @@ def education():
 </section>
 """
     body += college.BLOCK["en"]
-    write("education", page("education", "Education | Ammar Bin Yasser", body))
+    write("education", page("education", "Education | Ammar Yasser Rakha", body))
 
 def contact():
-    write("contact", page("contact", "Contact | Ammar Bin Yasser", coffee_section("en", True)))
+    write("contact", page("contact", "Contact | Ammar Yasser Rakha", coffee_section("en", True)))
 
 def not_found():
     body = head("404", "This page shorted out.", 'Try the <a class="text-link" href="/">home page</a> instead.')
-    (ROOT / "404.html").write_text(page("404", "Not found | Ammar Bin Yasser", body), encoding="utf-8")
+    (ROOT / "404.html").write_text(page("404", "Not found | Ammar Yasser Rakha", body), encoding="utf-8")
 
 if __name__ == "__main__":
     home(); about(); experience(); projects(); awards(); education(); contact(); not_found()

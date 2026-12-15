@@ -442,3 +442,23 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=doc
     io.observe(sec.querySelector('.env'));
   } else open();
 })();
+
+/* How I manage the Cards: deal the cards in, light up the matching circle */
+(function(){
+  var sec=document.querySelector('.manage-section'); if(!sec) return;
+  var cards=sec.querySelectorAll('.mc'), circles=sec.querySelectorAll('.vc');
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    sec.classList.add('js-mc');
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){cards.forEach(function(c){c.classList.add('in')});io.disconnect();}})},{threshold:.25});
+    io.observe(sec.querySelector('.mc-deck'));
+  }
+  function on(k){
+    sec.classList.add('focus'); sec.classList.toggle('focus-s',k==='s');
+    circles.forEach(function(c){c.classList.toggle('on',k==='s'||c.getAttribute('data-c')===k)});
+  }
+  function off(){sec.classList.remove('focus','focus-s');circles.forEach(function(c){c.classList.remove('on')})}
+  cards.forEach(function(c){var k=c.getAttribute('data-c');
+    c.addEventListener('mouseenter',function(){on(k)});c.addEventListener('mouseleave',off);
+    c.addEventListener('focus',function(){on(k)});c.addEventListener('blur',off);
+    c.addEventListener('click',function(){on(k)});});
+})();

@@ -1,7 +1,7 @@
 # "To employers and recruiters" letter on the About page (EN + AR). AR text is Ammar's own, verbatim.
 from html import escape as e
 
-AR = dict(title="إلى أصحاب العمل ومسؤولي التوظيف", kicker="رسالة", sign="عمّار بن ياسر", parts=[
+AR = dict(title="إلى أصحاب العمل ومسؤولي التوظيف", kicker="رسالة", sign="عمّار ياسر رخا", parts=[
  ("lead", "وضوح المسار، وتنوع الخبرات، والالتزام بالمسؤولية."),
  ("p", "تتمثل توجهاتي المهنية الأساسية في العمل كمهندس بيانات (Data Engineer)، أو محاضر في أحد فروع الرياضيات، وهما المجالان اللذان أسعى إلى توظيف معارفي وقدراتي فيهما لتحقيق قيمة حقيقية ومستدامة."),
  ("p", "قد يلفت انتباهك أثناء تصفح موقعي تنوع مشروعاتي وإنجازاتي وتجربتي في مجالات متعددة. وما تحقق من ذلك هو أولًا فضل من الله، ثم ثمرة لشخصية تؤمن بالتعلم المستمر والمبادرة والاستكشاف وتحويل الأفكار إلى واقع ملموس."),
@@ -18,7 +18,7 @@ AR = dict(title="إلى أصحاب العمل ومسؤولي التوظيف", ki
  ("dua", "وأسأل الله أن يرزقني وإياك بالأصلح، وأن يبارك لنا في أعمالنا ومساعينا."),
 ])
 
-EN = dict(title="To employers and recruiters", kicker="A letter", sign="Ammar Bin Yasser", parts=[
+EN = dict(title="To employers and recruiters", kicker="A letter", sign="Ammar Yasser Rakha", parts=[
  ("lead", "A clear path, a range of experience, and a commitment to responsibility."),
  ("p", "My core career direction is to work as a Data Engineer, or as a lecturer in a branch of mathematics. These are the two fields where I aim to put my knowledge and abilities to work and create real, lasting value."),
  ("p", "As you browse my site, you may notice how varied my projects, achievements and experience are. Whatever I have achieved is first a blessing from Allah, then the result of a character that believes in continuous learning, taking initiative, exploring, and turning ideas into something real."),
@@ -55,7 +55,7 @@ def block(lang):
     <span class="env-back"></span>
     <span class="env-flap"></span>
     <span class="env-front"><span class="env-to">{e(to)}</span><span class="env-hint">{e(hint)}</span></span>
-    <span class="env-seal" aria-hidden="true">{"AB" if lang == "en" else "ع"}</span>
+    <span class="env-seal" aria-hidden="true">{"AR" if lang == "en" else "ع"}</span>
   </button>
   <article class="card hire-letter">
     <p class="hire-kicker" style="--i:0">{e(d["kicker"])}</p>

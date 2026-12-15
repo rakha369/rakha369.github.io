@@ -31,7 +31,7 @@ NAV = [("about", "About"), ("education", "Education"), ("experience", "Experienc
        ("contact", "Contact")]
 
 # ---------------------------------------------------------------- layout
-def page(slug, title, body, desc="Ammar Rakha — engineer, researcher and product builder.", extra_head=""):
+def page(slug, title, body, desc="Ammar Bin Yasser: Data Engineer, university lecturer and entrepreneur based in the UAE.", extra_head=""):
     links = "".join(
         f'<a href="/{s}/"{" aria-current=page" if slug.split("/")[0] == s or (s == "experience" and slug.startswith("projects")) else ""}>{n}</a>' for s, n in NAV)
     foot = "".join(f'<a href="/{s}/">{n}</a>' for s, n in NAV)
@@ -52,7 +52,7 @@ def page(slug, title, body, desc="Ammar Rakha — engineer, researcher and produ
 <div class="shell">
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand-mark" href="/" aria-label="Home">AR</a>
+    <a class="brand-mark" href="/" aria-label="Home">AB</a>
     <nav aria-label="Main">{links}</nav>
     <div class="header-actions">
       <a class="lang-switch" href="/ar/{'' if slug in ('', '404') else slug + '/'}" lang="ar" hreflang="ar">رمسة</a>
@@ -785,24 +785,24 @@ def home():
     feat = "".join(project_card(p) for p in PROJECTS[:4])
     body = f"""<section class="hero-section">
   <div class="hero-copy">
-    <p class="hero-role">Data Engineer &amp; Entrepreneur Based in the UAE.</p>
+    <p class="hero-role">Data Engineer, Lecturer &amp; Entrepreneur. Based in the UAE.</p>
     <h1>I build solutions by asking “How?” and “Why?”</h1>
     <p class="hero-lede">Sometimes they become side businesses or lessons that shape my personality. But it always ends up with things I never imagined I would create. Through it all, I keep asking Allah for one thing: barakah in my life and for my family, so I would be grateful if you would make dua for my parents.</p>
     <p class="dua-verse" lang="ar" dir="rtl">﴿رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾</p>
     <div class="hero-actions"><a class="primary-action" href="#work">See the work</a><a class="secondary-action" href="{RESUME}" target="_blank" rel="noopener">Resume</a></div>
   </div>
   <div class="hero-card">
-    <img class="hero-photo" src="/assets/ammar.jpg" alt="Portrait of Ammar Rakha" width="900" height="1350">
+    <img class="hero-photo" src="/assets/ammar.jpg" alt="Portrait of Ammar Bin Yasser" width="900" height="1350">
     <div class="status-note"><span>Current goal</span><strong>Seeking extraordinary fingerprints on the world.</strong></div>
   </div>
 </section>
 """ + home_sections() + coffee_section("en", False).replace('<section class="contact-section is-home">', '<section id="contact" class="contact-section is-home">')
-    write("", page("", "Ammar Bin Yasser | Engineer", body, extra_head='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">'))
+    write("", page("", "Ammar Bin Yasser | Data Engineer & Lecturer", body, extra_head='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">'))
 
 def about():
     stack = "".join(f'<div><h3>{e(g)}</h3><div class="stack-list">{"".join(f"<span>{e(x)}</span>" for x in xs)}</div></div>' for g, xs in STACK)
     body = head("About", "Hardware by Study. AI by thesis. Business by Character.",
-                "Electronics and Communications Engineer (BEng) and MSc researcher in Computer Engineering, connecting engineering and applied R&D with real-world business needs.") + f"""
+                "Electronics and Communications Engineer (BEng) and MSc researcher in Computer Engineering. Today a Data Engineer and university math lecturer who turns data and research into products people use.") + f"""
 <section class="section intro-section">
   <div><h2>Circuits first. Then the model. Then the business case.</h2></div>
   {__import__("venn").block("en")}
@@ -838,7 +838,7 @@ def experience():
     tl = timeline_html(order_jobs(JOBS), "en")
     tr = "".join(f'<div class="card train-card"><span class="when">{e(w)}</span><h3>{e(t)}</h3><span class="label-sm">{e(o)}</span><p>{e(d)}</p></div>' for w, t, o, d in TRAIN)
     body = work_quote("en", True) + head("Experience", "What I bring when the chips are down.",
-                "Founding RakTech Sports, building NaFees AI, judging, incubation and teaching, plus the internships that trained me.") + f"""
+                "Data, teaching and building products: from the lecture hall to RakTech Sports and NaFees AI, plus the internships that trained me.") + f"""
 <section class="section" style="padding-top:2rem"><div class="timeline">{tl}</div></section>
 {actvex_story.BLOCK["en"]}
 <section id="projects" class="section" style="padding-top:0">

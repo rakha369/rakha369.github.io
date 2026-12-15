@@ -13,7 +13,7 @@ NAV = [("about", "نبذة عنّي"), ("education", "دراستي"), ("experien
 SUFFIX = " | عمّار بن ياسر"
 FONTS = '<link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>'
 
-def page(slug, title, body, desc="عمّار بن ياسر: مهندس وباحث ويسوّي منتجات."):
+def page(slug, title, body, desc="عمّار بن ياسر: مهندس بيانات ومحاضر جامعي ورائد أعمال، مقيم في الإمارات."):
     links = "".join(f'<a href="/ar/{s}/"{" aria-current=page" if slug.split("/")[0] == s or (s == "experience" and slug.startswith("projects")) else ""}>{n}</a>' for s, n in NAV)
     foot = "".join(f'<a href="/ar/{s}/">{n}</a>' for s, n in NAV)
     en = "/" if slug in ("", "404") else f"/{slug}/"
@@ -35,7 +35,7 @@ def page(slug, title, body, desc="عمّار بن ياسر: مهندس وباح�
 <div class="shell">
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand-mark" href="/ar/" aria-label="الرئيسية">AR</a>
+    <a class="brand-mark" href="/ar/" aria-label="الرئيسية">AB</a>
     <nav aria-label="القائمة الرئيسية">{links}</nav>
     <div class="header-actions">
       <a class="lang-switch" href="{en}" lang="en" hreflang="en">slang</a>
@@ -308,7 +308,7 @@ def home():
     feat = "".join(project_card(p) for p in PROJECTS[:4])
     body = f"""<section class="hero-section">
   <div class="hero-copy">
-    <p class="hero-role">مهندس ورائد أعمال مصري. مقيم في الإمارات.</p>
+    <p class="hero-role">مهندس بيانات ومحاضر ورائد أعمال. مقيم في الإمارات.</p>
     <h1>أبني الحلول وأنا أسأل «كيف؟» و«ليش؟»</h1>
     <p class="hero-lede">أحياناً تصير مشاريع جانبية، أو دروس تشكّل شخصيتي. بس دايماً تنتهي بأشياء ما تخيّلت يوم إني بسوّيها. وفي كل هذا، أسأل الله شي واحد: البركة في حياتي وحق أهلي، فبكون ممنون لو تدعي لوالديّ.</p>
     <p class="dua-verse">﴿رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾</p>
@@ -320,13 +320,13 @@ def home():
   </div>
 </section>
 """ + home_sections() + coffee_section("ar", False)
-    w("", "عمّار بن ياسر | مهندس", body)
+    w("", "عمّار بن ياسر | مهندس بيانات ومحاضر", body)
 
 def about():
     stack = "".join(f'<div><h3>{e(g)}</h3><div class="stack-list">{"".join(f"<span>{e(x)}</span>" for x in xs)}</div></div>' for g, xs in STACK)
     h2s = 'style="font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.25;font-weight:400"'
     body = head("نبذة عنّي", "هاردوير بالدراسة، ذكاء اصطناعي بالرسالة، وبزنس بالشخصية.",
-                "مهندس إلكترونيات واتصالات (بكالوريوس) وباحث ماجستير في هندسة الحاسبات، أربط الهندسة والبحث التطبيقي باحتياجات البزنس الحقيقية.") + f"""
+                "مهندس إلكترونيات واتصالات (بكالوريوس) وباحث ماجستير في هندسة الحاسبات. واليوم مهندس بيانات ومحاضر رياضيات في الجامعة، أحوّل البيانات والبحث لمنتجات يستخدمها الناس.") + f"""
 <section class="section intro-section">
   <div><h2>الدوائر أول، بعدين الموديل، وبعدين دراسة الجدوى.</h2></div>
   {__import__("venn").block("ar")}
@@ -362,7 +362,7 @@ def experience():
     tl = timeline_html(order_jobs(JOBS), "ar")
     tr = "".join(f'<div class="card train-card"><span class="when">{e(a)}</span><h3>{e(t)}</h3><span class="label-sm">{e(o)}</span><p>{e(d)}</p></div>' for a, t, o, d in TRAIN)
     body = work_quote("ar", True) + head("خبراتي", "شو أسوّي يوم حد معتمد عليّ.",
-                "تحكيم، واحتضان مشاريع، وتطوير أعمال، وتدريس، وفوقهم التدريبات اللي صقلتني.") + f"""
+                "بيانات وتدريس وبناء منتجات: من قاعة المحاضرات لين RakTech Sports وNaFees AI، وفوقهم التدريبات اللي صقلتني.") + f"""
 <section class="section" style="padding-top:2rem"><div class="timeline">{tl}</div></section>
 {actvex_story.BLOCK["ar"]}
 <section id="projects" class="section" style="padding-top:0">

@@ -180,6 +180,7 @@ PROJECTS = [
                        "البيانات تحتاج سيرفرات قوية، فطبّقناها على مواقع محددة عسب نثبت الفكرة."])),
              ("results", "النتيجة", "كيف خلصت.",
               '<p class="dossier-pull">المركز الأول، NASA Space Apps 2021، المنصورة.</p>'
+              '<div class="dossier-figs n1"><figure><img src="/assets/photos/sheb-nasa-certificate.jpg" alt="شهادة NASA Space Apps Challenge: Galactic Problem-Solver، 2–3 أكتوبر 2021" loading="lazy"><figcaption>شهادة NASA Space Apps Challenge: Galactic Problem-Solver، 2–3 أكتوبر 2021</figcaption></figure></div>'
               + bullets(["يعرف عن بُعد إذا الموقع يصلح للطاقة الشمسية، بمعلومات بسيطة وسهلة.",
                          "يعطي الباحثين بيانات جيوفيزيائية لدراساتهم وتجاربهم.",
                          "يبسّط البيانات للمستخدم العادي."])
@@ -324,15 +325,11 @@ def home():
 def about():
     stack = "".join(f'<div><h3>{e(g)}</h3><div class="stack-list">{"".join(f"<span>{e(x)}</span>" for x in xs)}</div></div>' for g, xs in STACK)
     h2s = 'style="font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.25;font-weight:400"'
-    body = head("نبذة عنّي", "هاردوير بالدراسة، ذكاء اصطناعي بالرسالة، وبزنس بالعادة.",
+    body = head("نبذة عنّي", "هاردوير بالدراسة، ذكاء اصطناعي بالرسالة، وبزنس بالشخصية.",
                 "مهندس إلكترونيات واتصالات (بكالوريوس) وباحث ماجستير في هندسة الحاسبات، أربط الهندسة والبحث التطبيقي باحتياجات البزنس الحقيقية.") + f"""
 <section class="section intro-section">
   <div><h2>الدوائر أول، بعدين الموديل، وبعدين دراسة الجدوى.</h2></div>
-  <div class="intro-grid body-copy">
-    <p>عندي خبرة عملية في مشاريع تطوير المنتجات. مشاريعي تغطي الـIoT، والذكاء الاصطناعي، وتعلّم الآلة، وتصميم الهاردوير الرقمي على الـFPGA، وتحليل البيانات بـSQL وPower BI، ومنها مشاريع في NASA Space Apps.</p>
-    <p>يوم اشتغلت على منتجات في AgriTech وSportsTech وEdTech، تعلّمت أفهم أي مجال جديد بسرعة، وأحدد التحديات العملية فيه، وأحوّل الأفكار الهندسية لحلول تشتغل وتكلفتها معقولة.</p>
-    <p>اللي يحرّكني الفضول وحب حل المشاكل، ودايماً أشوف أبعد من المهمة اللي قدامي عسب أفهم كيف يشتغل النظام كامل. الهدف دايماً أداء أحسن للنظام، وكفاءة تشغيلية وإنتاجية أعلى، وشغل تقني يطلع منه قيمة حقيقية للبزنس.</p>
-  </div>
+  {__import__("venn").block("ar")}
 </section>
 <section class="stats-section wrap" style="padding-top:0">
   <div class="card stat-card"><div class="stat-card-copy"><strong>3 مجالات</strong><span>منتجات في AgriTech وSportsTech وEdTech</span></div><div class="stat-card-foot">التنوّع</div></div>
@@ -443,7 +440,7 @@ TP_SECTION_AR = """<section id="turning-point" class="section">
 
 def education():
     rs = "".join(f'<div class="card campus-stat"><span>{e(s)}</span><strong>{e(t)}</strong></div>' for t, s in RESEARCH)
-    body = lantern_quote("ar", True) + head("الدراسة والبحث", "شهادتين من المنصورة، ورسالة ما أقدر أوقف سوالف عنها.") + TP_SECTION_AR + f"""
+    body = lantern_quote("ar", True) + head("الدراسة والبحث", "الأولى كانت حلوة، فسوّيتها مرّتين.", "رفعت الحرارة درجتين زيادة. (بكالوريوس وماجستير)") + TP_SECTION_AR + f"""
 <section class="section" style="padding-top:2rem">
   <div class="degree-grid">
     <article class="card degree">

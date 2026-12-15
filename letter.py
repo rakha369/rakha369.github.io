@@ -45,12 +45,22 @@ def block(lang):
                     "h": f"<h3>{t}</h3>",
                     "q": f'<blockquote class="hire-q"><strong>{t}</strong></blockquote>',
                     "dua": f'<p class="hire-dua">{t}</p>'}[kind])
+    to = d["title"]
+    hint = "Tap to open" if lang == "en" else "اضغط عسب تفتحها"
+    out = [o.replace("<", f'<', 1) for o in out]
+    out = [o.replace(">", f' style="--i:{i + 2}">', 1) for i, o in enumerate(out)]
     return f"""
 <section class="wrap hire-sec" id="employers">
+  <button class="env" type="button" aria-label="{e(hint)}">
+    <span class="env-back"></span>
+    <span class="env-flap"></span>
+    <span class="env-front"><span class="env-to">{e(to)}</span><span class="env-hint">{e(hint)}</span></span>
+    <span class="env-seal" aria-hidden="true">{"AB" if lang == "en" else "ع"}</span>
+  </button>
   <article class="card hire-letter">
-    <p class="hire-kicker">{e(d["kicker"])}</p>
-    <h2>{e(d["title"])}</h2>
+    <p class="hire-kicker" style="--i:0">{e(d["kicker"])}</p>
+    <h2 style="--i:1">{e(d["title"])}</h2>
     {"".join(out)}
-    <p class="hire-sign">{e(d["sign"])}</p>
+    <p class="hire-sign" style="--i:{len(out) + 2}">{e(d["sign"])}</p>
   </article>
 </section>"""

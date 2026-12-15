@@ -1231,3 +1231,45 @@ html[dir=rtl] .hire-dua{font-style:normal;font-family:Amiri,serif;font-size:1.25
 .hire-sign{text-align:end;font-family:"Aref Ruqaa",Amiri,serif;font-size:1.5rem!important;color:var(--ink)!important;margin:1rem 0 0!important}
 @media(max-width:560px){.hire-letter p{font-size:1rem}.hire-q{font-size:1.05rem}}
 html:not([dir=rtl]) .hire-sign{font-family:var(--display);font-weight:800;font-size:1.25rem!important;letter-spacing:-.01em}
+
+/* About: three-circle product diagram */
+.venn-wrap{display:grid;gap:1rem;justify-items:center}
+.venn{width:100%;max-width:640px;height:auto;overflow:visible}
+.vc{stroke-width:3;mix-blend-mode:multiply;transform-box:fill-box;transform-origin:center;transition:transform .35s ease}
+.vf{fill:#bfe0ea;stroke:#0b3d6e}.vd{fill:#d3e6c6;stroke:#3f7a4a}.vv{fill:#f6d2b8;stroke:#b5542b}
+.venn:hover .vc{transform:scale(1.015)}
+.v-t{font-weight:800;font-size:22px;fill:#10213b;text-anchor:middle}
+.v-s{font-weight:600;font-size:14px;fill:#4a5568;text-anchor:middle}
+.v-q{font-size:14px;fill:#2d3646;text-anchor:middle}
+.v-star{fill:#f2b544;stroke:#10213b;stroke-width:2.5;stroke-linejoin:round}
+.v-st{font-weight:800;font-size:13px;fill:#10213b;text-anchor:middle}
+.v-e{font-style:italic;font-weight:700;font-size:15px;fill:#b5542b;text-anchor:middle}
+html[dir=rtl] .v-e{font-style:normal}
+.v-ar{stroke:#b5542b;stroke-width:3;fill:none;marker-end:none;stroke-linecap:round;stroke-dasharray:4 5}
+.venn-cap{max-width:40rem;text-align:center;font-size:1.08rem;line-height:1.75;color:#2d3646;margin:0}
+
+/* Letter in an envelope: it opens, then the letter's lines appear one after another */
+.env{display:block;position:relative;width:min(26rem,86vw);aspect-ratio:1.6;margin:0 auto 2.2rem;padding:0;border:0;background:none;cursor:pointer;perspective:900px;font:inherit}
+.env-back{position:absolute;inset:0;background:#e9dcc3;border:3px solid var(--line);box-shadow:8px 8px 0 var(--line)}
+.env-front{position:absolute;inset:0;z-index:3;display:grid;place-content:end center;gap:.3rem;padding-bottom:1.2rem;text-align:center;
+ background:linear-gradient(to top right,#f3e7cf 49.6%,transparent 50%) left/50.5% 100% no-repeat,linear-gradient(to top left,#efe1c6 49.6%,transparent 50%) right/50.5% 100% no-repeat;border:3px solid var(--line);border-top:0}
+.env-to{font-family:var(--display);font-weight:800;font-size:clamp(.95rem,2.6vw,1.2rem);color:var(--ink)}
+html[dir=rtl] .env-to{font-family:"IBM Plex Sans Arabic",sans-serif}
+.env-hint{font-size:.8rem;font-weight:700;color:#b5542b;letter-spacing:.04em}
+.env-flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:4;transform-origin:top;background:#e4d4b6;clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .7s cubic-bezier(.5,0,.3,1),z-index 0s .35s}
+.env-flap::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--line),var(--line)) ;clip-path:polygon(0 0,100% 0,50% 100%,50% calc(100% - 4px),calc(100% - 6px) 3px,6px 3px,50% calc(100% - 4px),50% 100%)}
+.env-seal{position:absolute;left:50%;top:58%;z-index:5;width:3rem;height:3rem;margin:-1.5rem 0 0 -1.5rem;border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(circle at 35% 30%,#d4683c,#9c3f1c);color:#fff3dc;font-weight:900;font-size:1rem;border:2px solid #7a2e12;box-shadow:0 3px 0 #7a2e12;transition:transform .45s,opacity .45s}
+.env:hover .env-seal{transform:scale(1.08) rotate(-6deg)}
+.env:focus-visible{outline:3px solid #0b3d6e;outline-offset:8px}
+/* hidden state only once JS runs */
+.js-env .hire-letter{opacity:0;transform:translateY(-2.5rem) scale(.97);transition:opacity .6s ease .55s,transform .7s cubic-bezier(.2,.7,.2,1) .55s}
+.js-env .hire-letter>*{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease;transition-delay:calc(1.1s + var(--i,0) * .32s)}
+.js-env .hire-sec.open .hire-letter,.js-env .hire-sec.open .hire-letter>*{opacity:1;transform:none}
+.hire-sec.open .env-flap{transform:rotateX(180deg);z-index:1}
+.hire-sec.open .env-seal{opacity:0;transform:scale(.4)}
+.hire-sec.open .env-hint{opacity:0}
+.hire-sec.open .env{cursor:default}
+@media(prefers-reduced-motion:reduce){.js-env .hire-letter,.js-env .hire-letter>*{transition:none!important}}
+.env{margin-top:min(9.5rem,30vw)}
+@media(max-width:560px){.v-t{font-size:27px}.v-s{font-size:17px}.v-q{font-size:17px}.v-e{font-size:19px}.v-st{font-size:16px}.venn{overflow:visible}}

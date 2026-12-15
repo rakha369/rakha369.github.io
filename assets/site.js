@@ -429,3 +429,16 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=doc
     });
   });
 })();
+
+// About: the letter to employers opens from its envelope, then its lines appear one after another.
+(() => {
+  const sec = document.querySelector('.hire-sec');
+  if (!sec) return;
+  document.documentElement.classList.add('js-env');
+  const open = () => sec.classList.add('open');
+  sec.querySelector('.env').addEventListener('click', open);
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { setTimeout(open, 700); io.disconnect(); } }, { threshold: 0.6 });
+    io.observe(sec.querySelector('.env'));
+  } else open();
+})();

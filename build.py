@@ -389,6 +389,7 @@ PROJECTS = [
                        "The data needs serious servers, so we applied it to specific locations to prove the concept."])),
              ("results", "Results", "How it ended.",
               '<p class="dossier-pull">1st Place, NASA Space Apps 2021, Mansoura.</p>'
+              '<div class="dossier-figs n1"><figure><img src="/assets/photos/sheb-nasa-certificate.jpg" alt="NASA Space Apps Challenge certificate, Galactic Problem-Solver, October 2–3, 2021" loading="lazy"><figcaption>NASA Space Apps Challenge certificate: Galactic Problem-Solver, October 2–3, 2021</figcaption></figure></div>'
               + bullets(["Remotely tells whether a location is suitable for solar, in simple, accessible info.",
                          "Gives researchers geophysical data for studies and experiments.",
                          "Makes the data simple for normal users."])
@@ -613,14 +614,14 @@ SG = dict(logo="logo-studygate", img="ammar-studygate-booth",
                "أهتم بالشباب وأحب أساعدهم يلقون طريقهم الصح، وجانا أهالي من المغرب ورومانيا والإمارات وفلسطين والهند وغيرهم.",
                "Study Gate شركة للدراسة في الخارج عندها أكثر من 13 سنة خبرة، وتمثّل أكثر من 40 جامعة أوروبية."]),
     drop=dict(ph=["ammar-studygate-booth", "ammar-najah-badge"]))
-ADIPEC = dict(logo="logo-adipec", img="ammar-adipec-welcome",
-    en=dict(w="Nov 2026", t="ADIPEC 2026", o="ADNEC Centre Abu Dhabi · Visitor", ph="At the entrance of ADIPEC 2026",
+ADIPEC = dict(logo="logo-adipec", img="ammar-adipec-iss",
+    en=dict(w="Nov 2026", t="ADIPEC 2026", o="ADNEC Centre Abu Dhabi · Visitor", ph="At the ISS International stand",
             b=["I make a point of attending industry events like ADIPEC, the global energy exhibition and conference, to see where the industry is heading and meet the people behind it.",
                "There I met teams from companies such as NMDC, ADNOC and Fugro."]),
-    ar=dict(w="نوفمبر 2026", t="أديبك 2026", o="مركز أدنيك أبوظبي · زائر", ph="عند مدخل أديبك 2026",
+    ar=dict(w="نوفمبر 2026", t="أديبك 2026", o="مركز أدنيك أبوظبي · زائر", ph="عند جناح ISS International",
             b=["أحرص أحضر فعاليات مثل أديبك، المعرض والمؤتمر العالمي للطاقة، عسب أشوف وين رايحة الصناعة وأتعرّف على الناس اللي وراها.",
                "وهناك قابلت فرق من شركات مثل NMDC وأدنوك وFugro."]),
-    drop=dict(ph=["ammar-adipec-welcome", "ammar-adipec-adnoc", "ammar-adipec-iss"]))
+    drop=dict(ph=["ammar-adipec-iss", "ammar-adipec-welcome", "ammar-adipec-adnoc"]))
 def _card(x, lang):
     d = dict(x[lang]); d.update(logo=x.get("logo"), img=x.get("img"), drop=x.get("drop"))
     return d
@@ -631,7 +632,7 @@ def internships_html(lang):
   <div class="timeline">{timeline_html([_card(x, lang) for x in INTERN], lang)}</div>
 </section>"""
 def abu_dhabi_html(lang):
-    h, sub = ("My work in the capital.", "Abu Dhabi, where trust is built.") if lang == "en" else ("شغلي في العاصمة.", "أبوظبي، وين تنبني الثقة.")
+    h, sub = ("My steps in the capital.", "Abu Dhabi, where trust is built.") if lang == "en" else ("خطواتي في العاصمة.", "أبوظبي، وين تنبني الثقة.")
     return f"""<section id="abu-dhabi" class="section">
   <div class="section-heading"><h2>{h}</h2><p class="sub arena-sub">{sub}</p></div>
   <div class="timeline">{timeline_html([_card(ADIPEC, lang), _card(SG, lang), _card(ABU, lang)], lang)}</div>
@@ -800,15 +801,11 @@ def home():
 
 def about():
     stack = "".join(f'<div><h3>{e(g)}</h3><div class="stack-list">{"".join(f"<span>{e(x)}</span>" for x in xs)}</div></div>' for g, xs in STACK)
-    body = head("About", "Hardware by training. AI by thesis. Business by habit.",
+    body = head("About", "Hardware by Study. AI by thesis. Business by Character.",
                 "Electronics and Communications Engineer (BEng) and MSc researcher in Computer Engineering, connecting engineering and applied R&D with real-world business needs.") + f"""
 <section class="section intro-section">
   <div><h2>Circuits first. Then the model. Then the business case.</h2></div>
-  <div class="intro-grid body-copy">
-    <p>I have hands-on project experience in product development. My projects span IoT, AI, machine learning, FPGA-based digital hardware design and data analysis with SQL and Power BI, including NASA Space Apps projects.</p>
-    <p>Building products across AgriTech, SportsTech and EdTech taught me to understand unfamiliar industries quickly, find the practical challenges, and turn engineering concepts into functional, cost-effective solutions.</p>
-    <p>I’m driven by curiosity and a problem-solving mindset, and I tend to look beyond individual tasks to understand how a system works as a whole. The goal is always better system performance, operational efficiency and productivity, with technical effort that turns into real business value.</p>
-  </div>
+  {__import__("venn").block("en")}
 </section>
 <section class="stats-section wrap" style="padding-top:0">
   <div class="card stat-card"><div class="stat-card-copy"><strong>3 industries</strong><span>AgriTech, SportsTech and EdTech products</span></div><div class="stat-card-foot">Range</div></div>
@@ -943,7 +940,7 @@ TP_SECTION_EN = """<section id="turning-point" class="section">
 
 def education():
     rs = "".join(f'<div class="card campus-stat"><span>{e(s)}</span><strong>{e(t)}</strong></div>' for t, s in RESEARCH)
-    body = lantern_quote("en", True) + head("Education & research", "Two degrees from Mansoura. One thesis I can’t stop talking about.") + TP_SECTION_EN + f"""
+    body = lantern_quote("en", True) + head("Education & research", "The first was so nice, I had to do it twice.", "Turning up the heat two degrees higher. (B.Eng &amp; M.Sc)") + TP_SECTION_EN + f"""
 <section class="section" style="padding-top:2rem">
   <div class="degree-grid">
     <article class="card degree">

@@ -38,7 +38,7 @@ def page(slug, title, body, desc="عمّار ياسر رخا: مهندس بيا�
     <a class="brand-mark" href="/ar/" aria-label="الرئيسية">AR</a>
     <nav aria-label="القائمة الرئيسية">{links}</nav>
     <div class="header-actions">
-      <a class="lang-switch" href="{en}" lang="en" hreflang="en">Slang&nbsp;<span aria-hidden="true">🇬🇧</span></a>
+      <a class="lang-switch" href="{en}" lang="en" hreflang="en"><span>Slang</span><svg class="flag" viewBox="0 0 60 30" width="22" height="11" aria-hidden="true"><clipPath id="ukc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60V0z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></a>
       <a class="resume-link" href="{RESUME}" target="_blank" rel="noopener">السيرة الذاتية</a>
       <button class="nav-toggle" aria-expanded="false" type="button" data-menu="القائمة" data-close="سكّر">القائمة</button>
     </div>

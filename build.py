@@ -55,7 +55,7 @@ def page(slug, title, body, desc="Ammar Yasser Rakha: Data Engineer, university 
     <a class="brand-mark" href="/" aria-label="Home">AR</a>
     <nav aria-label="Main">{links}</nav>
     <div class="header-actions">
-      <a class="lang-switch" href="/ar/{'' if slug in ('', '404') else slug + '/'}" lang="ar" hreflang="ar"><span aria-hidden="true">🇦🇪</span>&nbsp;الرمسة</a>
+      <a class="lang-switch" href="/ar/{'' if slug in ('', '404') else slug + '/'}" lang="ar" hreflang="ar"><svg class="flag" viewBox="0 0 12 6" width="22" height="11" aria-hidden="true"><rect width="12" height="6" fill="#00732f"/><rect y="2" width="12" height="2" fill="#fff"/><rect y="4" width="12" height="2" fill="#000"/><rect width="3" height="6" fill="#ff0000"/></svg><span>الرمسة</span></a>
       <a class="resume-link" href="{RESUME}" target="_blank" rel="noopener">Resume</a>
       <button class="nav-toggle" aria-expanded="false" type="button">Menu</button>
     </div>

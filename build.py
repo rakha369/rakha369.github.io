@@ -55,7 +55,7 @@ def page(slug, title, body, desc="Ammar Yasser Rakha: Data Engineer, university 
     <a class="brand-mark" href="/" aria-label="Home">AR</a>
     <nav aria-label="Main">{links}</nav>
     <div class="header-actions">
-      <a class="lang-switch" href="/ar/{'' if slug in ('', '404') else slug + '/'}" lang="ar" hreflang="ar">رمسة</a>
+      <a class="lang-switch" href="/ar/{'' if slug in ('', '404') else slug + '/'}" lang="ar" hreflang="ar"><span aria-hidden="true">🇦🇪</span>&nbsp;الرمسة</a>
       <a class="resume-link" href="{RESUME}" target="_blank" rel="noopener">Resume</a>
       <button class="nav-toggle" aria-expanded="false" type="button">Menu</button>
     </div>
@@ -272,14 +272,15 @@ JOBS = [
          b=["For the past two months I’ve been teaching university students privately online: calculus (Math 1), with notes I write myself."],
          ph="Math 1 notes, Part 1", img="math1-cover"),
     dict(w="Nov 2024 – Present", t="Founder & Managing Partner", o="RakTech Sports · Nasr City, Cairo · Full-time",
-         b=["Running the day-to-day as an entrepreneur: the finances, the marketing, keeping the operation organised, and drawing up contracts with players’ agents."],
+         b=["Running the day-to-day as an entrepreneur: the finances, the marketing, keeping the operation organised, and drawing up contracts with players’ agents.",
+            "1st place among 90+ startups at the Ministry of Youth and Sports Incubator, and honoured by the Minister, Dr. Ashraf Sobhy, as best sports startup of 2024."],
          ph="RakTech Sports", img="ammar-raktech-founders"),
     dict(w="Startup Power · Season 3", t="Business Developer", o="Actvex",
          b=["Under Actvex’s name, we won Ahmed Abu Hashima’s Startup Power Competition, one of the strongest competitions in Egypt, where fewer than 1% of applying companies win."],
          ph="Honoured by Ahmed Abu Hashima, Startup Power Season 3", img="actvex-abuhashima"),
     dict(w="Mar 2022 – Oct 2026", t="Product Owner II", o="NaFees AI · Hybrid",
          b=["Grew with NaFees AI from Business Developer (Mar 2022 – Feb 2024) to Product Owner (Feb 2024 – Jan 2025) and Product Owner II (Jan 2025 – Oct 2026).",
-            "Along the way: 1st place at Eduvation Catalyst, honoured by the Faculty of Engineering’s dean, the FEPS Business Incubator, winner of the Edafa VC Competition, the EdVentures Incubation Program 2024, EdTech Startup of the Year (GESR & ExxonMobil), a Gen AI hackathon and ITI Smart Village."],
+            "Along the way: 1st place at Eduvation Catalyst 2024 among 40+ MENA startups, 2nd place at the EUI Generative AI for Education Hackathon 2026 among 228 teams, honoured by the Faculty of Engineering’s dean, the FEPS Business Incubator, winner of the Edafa VC Competition, the EdVentures Incubation Program 2024, EdTech Startup of the Year (GESR & ExxonMobil), a Gen AI hackathon and ITI Smart Village."],
          ph="Eduvation Catalyst, 1st place", img="ammar-nafees-eduvation"),
     dict(w="Jun 2026", t="Technical & Business Projects Judge", o="WE Applied Technology Schools · Tanta, Egypt",
          b=["Evaluated 100 Grade 10 and 11 projects across software development, networking and IoT, scoring technical implementation, functionality, innovation and scalability.",
@@ -681,8 +682,8 @@ MODES = [
      "أبني قواعد البيانات والـpipelines اللي تجمع الداتا وتنظّفها وتنقلها لمشاريع الداتا والذكاء الاصطناعي",
      "", ""),
     ("mode-ta", "Lecturer", "محاضر",
-     "Taught students at the Faculty of Engineering, Mansoura University",
-     "درّست طلاب كلية الهندسة في جامعة المنصورة",
+     "Private tutor: I teach university students calculus one-to-one online, and taught at the Faculty of Engineering, Mansoura University",
+     "مدرّس خصوصي: أدرّس طلاب الجامعة التفاضل والتكامل أونلاين بشكل خاص، ودرّست في كلية الهندسة بجامعة المنصورة",
      "", ""),
 ]
 
@@ -697,6 +698,23 @@ def modes_section(lang):
 
 # ---------------------------------------------------------------- EN home: long-scroll sections (YG order)
 HOME_STACK = ["Python", "HTML", "CSS", "SQL", "MySQL", "PostgreSQL", "GCP", "Jupyter Notebook", "ETL"]
+
+IMPACT = [
+    ("1st of 90+", "startups at the Ministry of Youth and Sports Incubator", "RakTech Sports",
+     "الأول من 90+", "شركة ناشئة في حاضنة وزارة الشباب والرياضة", "/projects/raktech-sports/"),
+    ("1st of 40+", "MENA startups at Eduvation Catalyst 2024", "NaFees AI",
+     "الأول من 40+", "شركة ناشئة في المنطقة في Eduvation Catalyst 2024", "/projects/nafees-ai/"),
+    ("Top of 600+", "teams: Best Graduation Project, Egyptian Engineers Syndicate", "DG Collar",
+     "الأفضل من 600+", "فريق: أفضل مشروع تخرج من نقابة المهندسين المصرية", "/projects/dg-collar/"),
+    ("1 of 60", "picked from 3,000+ applicants for data science at Orange Digital Center", "Data",
+     "واحد من 60", "انختاروا من بين 3,000+ متقدّم لبرنامج علم البيانات في Orange Digital Center", "/experience/#internships"),
+]
+
+def impact_html(lang):
+    ar = lang == "ar"; pre = "/ar" if ar else ""
+    cards = "".join(f'<a class="card stat-card" href="{pre}{href}"><div class="stat-card-copy"><strong>{e(ah if ar else h)}</strong><span>{e(at if ar else t)}</span></div>'
+                    f'<div class="stat-card-foot">{e({"Data": "داتا"}.get(tag, tag) if ar else tag)} <span>{"←" if ar else "→"}</span></div></a>' for h, t, tag, ah, at, href in IMPACT)
+    return f'<section class="stats-section impact-strip wrap" aria-label="{"بالأرقام" if ar else "In numbers"}">{cards}</section>'
 
 def home_sections():
     tl = timeline_html([j for k in ("math1-cover", "ammar-raktech-founders", "actvex-abuhashima") for j in JOBS if j.get("img") == k], "en")
@@ -796,13 +814,13 @@ def home():
     <div class="status-note"><span>Current goal</span><strong>Seeking extraordinary fingerprints on the world.</strong></div>
   </div>
 </section>
-""" + home_sections() + coffee_section("en", False).replace('<section class="contact-section is-home">', '<section id="contact" class="contact-section is-home">')
+""" + impact_html("en") + home_sections() + coffee_section("en", False).replace('<section class="contact-section is-home">', '<section id="contact" class="contact-section is-home">')
     write("", page("", "Ammar Yasser Rakha | Data Engineer & Lecturer", body, extra_head='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">'))
 
 def about():
     stack = "".join(f'<div><h3>{e(g)}</h3><div class="stack-list">{"".join(f"<span>{e(x)}</span>" for x in xs)}</div></div>' for g, xs in STACK)
     body = head("About", "Hardware by Study. AI by thesis. Business by Character.",
-                "Electronics and Communications Engineer (BEng) and MSc researcher in Computer Engineering. Today a Data Engineer and university math lecturer who turns data and research into products people use.") + f"""
+                "Electronics and Communications Engineer (BEng) and MSc researcher in Computer Engineering. Today a Data Engineer and private university math tutor who turns data and research into products people use.") + f"""
 {__import__("venn").section("en")}
 <section class="stats-section wrap" style="padding-top:0">
   <div class="card stat-card"><div class="stat-card-copy"><strong>3 industries</strong><span>AgriTech, SportsTech and EdTech products</span></div><div class="stat-card-foot">Range</div></div>

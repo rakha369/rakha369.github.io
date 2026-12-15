@@ -1,5 +1,5 @@
 """Arabic (Emirati dialect) version of the site, built under /ar/. Run via: python3 build.py"""
-from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery, mark_html, photo_wall, modes_section, EDU_VERSE, WORK_HADITH, story_media, timeline_html, order_jobs, internships_html, abu_dhabi_html
+from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery, mark_html, photo_wall, modes_section, EDU_VERSE, WORK_HADITH, story_media, timeline_html, order_jobs, internships_html, abu_dhabi_html, impact_html
 import dg_story
 import actvex_story
 import nafees_story
@@ -38,7 +38,7 @@ def page(slug, title, body, desc="عمّار ياسر رخا: مهندس بيا�
     <a class="brand-mark" href="/ar/" aria-label="الرئيسية">AR</a>
     <nav aria-label="القائمة الرئيسية">{links}</nav>
     <div class="header-actions">
-      <a class="lang-switch" href="{en}" lang="en" hreflang="en">slang</a>
+      <a class="lang-switch" href="{en}" lang="en" hreflang="en">Slang&nbsp;<span aria-hidden="true">🇬🇧</span></a>
       <a class="resume-link" href="{RESUME}" target="_blank" rel="noopener">السيرة الذاتية</a>
       <button class="nav-toggle" aria-expanded="false" type="button" data-menu="القائمة" data-close="سكّر">القائمة</button>
     </div>
@@ -69,14 +69,15 @@ JOBS = [
          b=["من شهرين وأنا أدرّس طلاب الجامعة دروس خصوصية أونلاين: التفاضل والتكامل (Math 1)، بنوتس أكتبها بنفسي."],
          ph="نوتس Math 1، الجزء الأول", img="math1-cover"),
     dict(w="نوفمبر 2024 – لين الحين", t="مؤسس وشريك مدير", o="RakTech Sports · مدينة نصر، القاهرة · دوام كامل",
-         b=["ريادي أعمال ماسك الشغل اليومي والتنظيم: الإدارة المالية، والتسويق، وتجهيز العقود ويّا وكلاء اللاعبين."],
+         b=["ريادي أعمال ماسك الشغل اليومي والتنظيم: الإدارة المالية، والتسويق، وتجهيز العقود ويّا وكلاء اللاعبين.",
+            "المركز الأول من بين أكثر من 90 شركة ناشئة في حاضنة وزارة الشباب والرياضة، وتكريم من الوزير د. أشرف صبحي كأفضل شركة ناشئة رياضية لعام 2024."],
          ph="RakTech Sports", img="ammar-raktech-founders"),
     dict(w="Startup Power · الموسم الثالث", t="مطوّر أعمال", o="Actvex",
          b=["باسم شركة Actvex، فزنا في مسابقة أحمد أبو هشيمة لريادة الأعمال Startup Power، واحدة من أقوى المسابقات في مصر، واللي نسبة الفوز فيها ما تتعدى 1% من الشركات المتقدمة."],
          ph="تكريم من أحمد أبو هشيمة، Startup Power الموسم الثالث", img="actvex-abuhashima"),
     dict(w="مارس 2022 – أكتوبر 2026", t="مالك المنتج II", o="NaFees AI · هجين",
          b=["كبرت ويّا NaFees AI من مطوّر أعمال (مارس 2022 – فبراير 2024) لين مالك المنتج (فبراير 2024 – يناير 2025) وبعدها مالك المنتج II (يناير 2025 – أكتوبر 2026).",
-            "وفي الطريق: المركز الأول في Eduvation Catalyst، وتكريم من عميد كلية الهندسة، وحاضنة أعمال FEPS، والفوز في مسابقة Edafa VC، وبرنامج احتضان EdVentures 2024، وجايزة أفضل شركة ناشئة في التعليم (GESR وExxonMobil)، وهاكاثون Gen AI، وITI Smart Village."],
+            "وفي الطريق: المركز الأول في Eduvation Catalyst 2024 من بين أكثر من 40 شركة ناشئة في المنطقة، والمركز الثاني في هاكاثون EUI للذكاء الاصطناعي التوليدي في التعليم 2026 من بين 228 فريق، وتكريم من عميد كلية الهندسة، وحاضنة أعمال FEPS، والفوز في مسابقة Edafa VC، وبرنامج احتضان EdVentures 2024، وجايزة أفضل شركة ناشئة في التعليم (GESR وExxonMobil)، وهاكاثون Gen AI، وITI Smart Village."],
          ph="Eduvation Catalyst، المركز الأول", img="ammar-nafees-eduvation"),
     dict(w="يونيو 2026", t="محكّم مشاريع تقنية وبزنس", o="مدارس WE للتكنولوجيا التطبيقية · طنطا، مصر",
          b=["قيّمت 100 مشروع لطلاب الصف العاشر والحادي عشر في تطوير البرمجيات والشبكات والـIoT، من ناحية التنفيذ التقني والوظائف والابتكار وقابلية التوسّع.",
@@ -319,14 +320,14 @@ def home():
     <div class="status-note"><span>هدفي الحين</span><strong>أدوّر أترك بصمات استثنائية في العالم.</strong></div>
   </div>
 </section>
-""" + home_sections() + coffee_section("ar", False)
+""" + impact_html("ar") + home_sections() + coffee_section("ar", False)
     w("", "عمّار ياسر رخا | مهندس بيانات ومحاضر", body)
 
 def about():
     stack = "".join(f'<div><h3>{e(g)}</h3><div class="stack-list">{"".join(f"<span>{e(x)}</span>" for x in xs)}</div></div>' for g, xs in STACK)
     h2s = 'style="font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.25;font-weight:400"'
     body = head("نبذة عنّي", "هاردوير بالدراسة، ذكاء اصطناعي بالرسالة، وبزنس بالشخصية.",
-                "مهندس إلكترونيات واتصالات (بكالوريوس) وباحث ماجستير في هندسة الحاسبات. واليوم مهندس بيانات ومحاضر رياضيات في الجامعة، أحوّل البيانات والبحث لمنتجات يستخدمها الناس.") + f"""
+                "مهندس إلكترونيات واتصالات (بكالوريوس) وباحث ماجستير في هندسة الحاسبات. واليوم مهندس بيانات ومدرّس رياضيات خصوصي لطلاب الجامعة، أحوّل البيانات والبحث لمنتجات يستخدمها الناس.") + f"""
 {__import__("venn").section("ar")}
 <section class="stats-section wrap" style="padding-top:0">
   <div class="card stat-card"><div class="stat-card-copy"><strong>3 مجالات</strong><span>منتجات في AgriTech وSportsTech وEdTech</span></div><div class="stat-card-foot">التنوّع</div></div>

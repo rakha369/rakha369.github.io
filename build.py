@@ -27,14 +27,21 @@ import hashlib as _h
 RESUME = "/assets/Ammar_Rakha_CV.pdf?v=" + _h.md5(open(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)),"assets/Ammar_Rakha_CV.pdf"),"rb").read()).hexdigest()[:8]
 BOOKING = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Z07f9KlRQvCGbkPbzP6X5hbBIoga4ektjltDZhV3RY22hpIMsdf7-obQiCbmGB7JIDT0TymBt"  # Google Calendar booking page: Coffee with Ammar
 
-NAV = [("about", "About"), ("education", "Education"), ("experience", "Experience"),
-       ("contact", "Contact")]
+NAV = [("#about", "About"), ("education", "Education"), ("experience", "Experience"),
+       ("#contact", "Contact")]
+
+def nav_href(s, pre="/"):
+    return pre + s if s.startswith("#") else f"{pre}{s}/"
+
+def redirect(slug, to):
+    d = ROOT / slug; d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>Ammar Yasser Rakha</title><meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{to}"></head><body><a href="{to}">Continue</a></body></html>', encoding="utf-8")
 
 # ---------------------------------------------------------------- layout
 def page(slug, title, body, desc="Ammar Yasser Rakha: Data Engineer, university lecturer and entrepreneur based in the UAE.", extra_head=""):
     links = "".join(
-        f'<a href="/{s}/"{" aria-current=page" if slug.split("/")[0] == s or (s == "experience" and slug.startswith("projects")) else ""}>{n}</a>' for s, n in NAV)
-    foot = "".join(f'<a href="/{s}/">{n}</a>' for s, n in NAV)
+        f'<a href="{nav_href(s)}"{" aria-current=page" if slug.split("/")[0] == s or (s == "experience" and slug.startswith("projects")) else ""}>{n}</a>' for s, n in NAV)
+    foot = "".join(f'<a href="{nav_href(s)}">{n}</a>' for s, n in NAV)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -66,6 +73,7 @@ def page(slug, title, body, desc="Ammar Yasser Rakha: Data Engineer, university 
 </main>
 {site_footer("en", foot, slug == "")}
 </div>
+{__import__("letter").modal("en", RESUME)}
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/site.js?v={VER}" defer></script>
@@ -246,15 +254,12 @@ def coffee_section(lang, page_title=True):
     tag = "h1" if page_title else "h2"
     pre = "/ar" if lang == "ar" else ""
     art = (ROOT / "partials/dallah.svg").read_text().replace("{ARIA}", e(t["aria"]))
-    if page_title:
-        extra = f"""<div class="contact-actions">
+    extra = f"""<div class="contact-actions">
       <a href="mailto:{EMAIL}" dir="ltr">{EMAIL}</a>
       <a href="tel:{PHONE_TEL}" dir="ltr">{PHONE}</a>
       <a class="li" href="{LINKEDIN}" target="_blank" rel="noopener">{t['li']}</a>
     </div>
     <p class="contact-note">{t['note']}</p>"""
-    else:
-        extra = f'<p class="contact-note"><a class="text-link" href="{pre}/contact/">{t["more"]}</a></p>'
     return f"""<section class="contact-section{'' if page_title else ' is-home'}">
   <div>
     
@@ -699,7 +704,10 @@ def modes_section(lang):
     h = "Ammar’s Modes." if lang == "en" else "مودات عمّار."
     cards = "".join(f'''<article class="mode-card"><div class="mode-copy"><h3>{e(en if lang == "en" else ar)}</h3><p>{e(den if lang == "en" else dar)}</p>{latest_btn(lang) if img == "mode-data" else ""}</div><div class="mode-photo"><img src="{img_v(img)}" alt="{e(en)}" loading="lazy">{f'<span class="mode-tag">{e(cen if lang == "en" else car)}</span>' if cen else ""}</div></article>'''
                     for img, en, ar, den, dar, cen, car in MODES)
-    return f"""<section id="modes" class="section">
+    motto = ("Hardware by Study.<br>AI by thesis.<br>Business by Character." if lang == "en"
+             else "هاردوير بالدراسة.<br>ذكاء اصطناعي بالرسالة.<br>وبزنس بالشخصية.")
+    return f"""<section class="motto-sec wrap"><h2 class="motto">{motto}</h2></section>
+<section id="modes" class="section">
   <div class="section-heading"><h2>{h}</h2></div>
   <div class="modes-grid">{cards}</div>
 </section>"""
@@ -810,19 +818,7 @@ def home():
     write("", page("", "Ammar Yasser Rakha | Data Engineer & Lecturer", body, extra_head='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">'))
 
 def about():
-    stack = "".join(f'<div><h3>{e(g)}</h3><div class="stack-list">{"".join(f"<span>{e(x)}</span>" for x in xs)}</div></div>' for g, xs in STACK)
-    body = head("About", "Hardware by Study. AI by thesis. Business by Character.",
-                "Electronics and Communications Engineer (BEng) and MSc researcher in Computer Engineering. Today a Data Engineer and private university math tutor who turns data and research into products people use.") + f"""
-<section class="wrap">
-  <div class="card stack-section">
-    <div><h2 style="font-size:clamp(2rem,3.6vw,3.2rem);line-height:1;font-weight:400">My go-to toolkit when a problem won’t play ball.</h2></div>
-    <div class="stack-groups">{stack}</div>
-  </div>
-</section>
-"""
-    import letter
-    body = body.replace('</section>\n', '</section>\n' + letter.block("en"), 1)
-    write("about", page("about", "About | Ammar Yasser Rakha", body))
+    redirect("about", "/#about")
 
 def story_fold(block, lang):
     # keep the first two paragraphs visible, fold the rest behind a toggle (keeps his full text)
@@ -837,6 +833,7 @@ def story_fold(block, lang):
     return block[:i] + body[:k] + f'<details class="story-more"><summary>{lab}</summary>{body[k:]}</details>' + block[j:]
 
 def experience():
+    stack = "".join(f'<div><h3>{e(g)}</h3><div class="stack-list">{"".join(f"<span>{e(x)}</span>" for x in xs)}</div></div>' for g, xs in STACK)
     tl = timeline_html(order_jobs(JOBS), "en")
     tr = "".join(f'<div class="card train-card"><span class="when">{e(w)}</span><h3>{e(t)}</h3><span class="label-sm">{e(o)}</span><p>{e(d)}</p></div>' for w, t, o, d in TRAIN)
     body = work_quote("en", True) + head("Experience", "What I bring when the chips are down.",
@@ -845,6 +842,12 @@ def experience():
 <section id="projects" class="section" style="padding-top:0">
   <div class="section-heading"><h2>Side projects that snowballed into legacy.</h2></div>
   <div class="project-grid">{"".join(project_card(p) for p in PROJECTS)}</div>
+</section>
+<section class="wrap">
+  <div class="card stack-section">
+    <div><h2 style="font-size:clamp(2rem,3.6vw,3.2rem);line-height:1;font-weight:400">My go-to toolkit when a problem won’t play ball.</h2></div>
+    <div class="stack-groups">{stack}</div>
+  </div>
 </section>
 {abu_dhabi_html("en")}
 {internships_html("en")}
@@ -948,16 +951,7 @@ EDU_VERSE = '''<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@4
 </div></section>
 '''
 
-TP_SECTION_EN = """<section id="turning-point" class="section">
-  <div class="section-heading"><h2>Turning point.</h2><p class="sub arena-sub">Before Mansoura.</p></div>
-  <div class="tp-grid">
-    <div class="tp-copy"><p>Before Allah blessed me with studying at Mansoura University, and with everything I achieved there, I had won a scholarship from MIT: the Center of Excellence for Energy, funded by USAID and implemented by the Massachusetts Institute of Technology, to study Energy and Renewable Energy at Ain Shams University.</p><p>Then COVID came, and the funder cancelled the programme and its scholarship.</p><p>In that moment I surrendered my affairs to Allah and asked Him to choose what was best for me. It was the start of an extraordinary journey.</p></div>
-    <div class="tp-media">
-      <figure class="tp-fig"><img src="/assets/photos/mit-usaid-logos.jpg" alt="USAID and MIT" loading="lazy"><figcaption>USAID and MIT</figcaption></figure>
-      <div class="drop-host tp-drop"><div class="tp-head"><span class="label-sm">The letter</span><h3>The letter that changed the plan.</h3><p class="tp-sub">The funder stopped the programme, and the scholarship went with it.</p></div><button class="drop-btn" type="button" aria-haspopup="dialog">More</button><template class="drop-tpl"><div class="chain-text"><p>This is the letter from the Center of Excellence for Energy at Ain Shams University, telling the scholarship students that the programme had been stopped.</p><p>The funder, USAID, ended the project, and the scholarship ended with it.</p><p>At the time it was a closed door. Looking back, it opened the road to Mansoura.</p></div><div class="chain-frames"><figure class="chain-frame"><div class="chain-img"><img src="/assets/photos/mit-letter.jpg" alt="The letter: the programme and its scholarship were stopped" loading="lazy"></div><figcaption><strong>The letter: the programme and its scholarship were stopped</strong></figcaption></figure></div></template></div>
-    </div>
-  </div>
-</section>"""
+TP_SECTION_EN = '<section id="turning-point" class="section tp2">\n  <div class="section-heading"><h2>Turning Point.</h2><p class="sub arena-sub">MIT before Mansoura.</p></div>\n  <figure class="tp-wide"><img src="/assets/photos/mit-usaid-logos.jpg" alt="USAID and MIT" loading="lazy"></figure>\n  <div class="tp-story">\n    <h3 class="tp-headline">An MIT scholarship, closed by COVID.</h3>\n    <p class="tp-lines">Before Mansoura, I won a scholarship from MIT and USAID to study Energy and Renewable Energy at Ain Shams University. Then COVID came, and the funder cancelled it.</p>\n    <details class="tp-more"><summary><span class="m">More</span><span class="l">Less</span></summary>\n      <div class="tp-rest"><div class="tp-rest-copy"><p>Before Allah blessed me with studying at Mansoura University, and with everything I achieved there, I had won a scholarship from MIT: the Center of Excellence for Energy, funded by USAID and implemented by the Massachusetts Institute of Technology, to study Energy and Renewable Energy at Ain Shams University.</p><p>Then COVID came, and the funder cancelled the programme and its scholarship. This is the letter the Center sent to the scholarship students.</p><p>In that moment I surrendered my affairs to Allah and asked Him to choose what was best for me. It was the start of an extraordinary journey.</p></div>\n        <button class="tp-zoom" type="button" data-cap="The letter: the programme and its scholarship were stopped" title="Tap to enlarge"><img src="/assets/photos/mit-letter.jpg" alt="The letter: the programme and its scholarship were stopped" loading="lazy"><span class="tp-zoom-tip">Tap to enlarge ⤢</span></button>\n      </div>\n    </details>\n  </div>\n</section>'
 
 def education():
     rs = "".join(f'<div class="card campus-stat"><span>{e(s)}</span><strong>{e(t)}</strong></div>' for t, s in RESEARCH)
@@ -988,7 +982,7 @@ def education():
     write("education", page("education", "Education | Ammar Yasser Rakha", body))
 
 def contact():
-    write("contact", page("contact", "Contact | Ammar Yasser Rakha", coffee_section("en", True)))
+    redirect("contact", "/#contact")
 
 def not_found():
     body = head("404", "This page shorted out.", 'Try the <a class="text-link" href="/">home page</a> instead.')

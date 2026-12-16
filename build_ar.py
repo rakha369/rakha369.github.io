@@ -1,5 +1,5 @@
 """Arabic (Emirati dialect) version of the site, built under /ar/. Run via: python3 build.py"""
-from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery, mark_html, photo_wall, modes_section, EDU_VERSE, WORK_HADITH, story_media, timeline_html, order_jobs, internships_html, abu_dhabi_html, card_stat, story_fold
+from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery, mark_html, photo_wall, modes_section, EDU_VERSE, WORK_HADITH, story_media, timeline_html, order_jobs, internships_html, abu_dhabi_html, card_stat, story_fold, nav_href, redirect
 import dg_story
 import actvex_story
 import nafees_story
@@ -8,14 +8,14 @@ import school
 import college
 STORIES = {"dg-collar": dg_story, "nafees-ai": nafees_story}
 
-NAV = [("about", "نبذة عنّي"), ("education", "دراستي"), ("experience", "خبراتي"),
-       ("contact", "تواصل")]
+NAV = [("#about", "نبذة عنّي"), ("education", "دراستي"), ("experience", "خبراتي"),
+       ("#contact", "تواصل")]
 SUFFIX = " | عمّار ياسر رخا"
 FONTS = '<link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>'
 
 def page(slug, title, body, desc="عمّار ياسر رخا: مهندس بيانات ومحاضر جامعي ورائد أعمال، مقيم في الإمارات."):
-    links = "".join(f'<a href="/ar/{s}/"{" aria-current=page" if slug.split("/")[0] == s or (s == "experience" and slug.startswith("projects")) else ""}>{n}</a>' for s, n in NAV)
-    foot = "".join(f'<a href="/ar/{s}/">{n}</a>' for s, n in NAV)
+    links = "".join(f'<a href="{nav_href(s, "/ar/")}"{" aria-current=page" if slug.split("/")[0] == s or (s == "experience" and slug.startswith("projects")) else ""}>{n}</a>' for s, n in NAV)
+    foot = "".join(f'<a href="{nav_href(s, "/ar/")}">{n}</a>' for s, n in NAV)
     en = "/" if slug in ("", "404") else f"/{slug}/"
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -49,6 +49,7 @@ def page(slug, title, body, desc="عمّار ياسر رخا: مهندس بيا�
 </main>
 {site_footer("ar", foot, slug == "")}
 </div>
+{__import__("letter").modal("ar", RESUME)}
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/site.js?v={VER}" defer></script>
@@ -307,26 +308,15 @@ def home():
     <div class="status-note"><span>هدفي الحين</span><strong>أدوّر أترك بصمات استثنائية في العالم.</strong></div>
   </div>
 </section>
-""" + home_sections() + coffee_section("ar", False)
+""" + home_sections() + coffee_section("ar", False).replace('<section class="contact-section is-home">', '<section id="contact" class="contact-section is-home">')
     w("", "عمّار ياسر رخا | مهندس بيانات ومحاضر", body)
 
 def about():
-    stack = "".join(f'<div><h3>{e(g)}</h3><div class="stack-list">{"".join(f"<span>{e(x)}</span>" for x in xs)}</div></div>' for g, xs in STACK)
-    h2s = 'style="font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.25;font-weight:400"'
-    body = head("نبذة عنّي", "هاردوير بالدراسة، ذكاء اصطناعي بالرسالة، وبزنس بالشخصية.",
-                "مهندس إلكترونيات واتصالات (بكالوريوس) وباحث ماجستير في هندسة الحاسبات. واليوم مهندس بيانات ومدرّس رياضيات خصوصي لطلاب الجامعة، أحوّل البيانات والبحث لمنتجات يستخدمها الناس.") + f"""
-<section class="wrap">
-  <div class="card stack-section">
-    <div><h2 {h2s}>الأدوات اللي أستخدمها يوم المشكلة ترفض تنحل.</h2></div>
-    <div class="stack-groups">{stack}</div>
-  </div>
-</section>
-"""
-    import letter
-    body = body.replace('</section>\n', '</section>\n' + letter.block("ar"), 1)
-    w("about", "نبذة عنّي" + SUFFIX, body)
+    redirect("ar/about", "/ar/#about")
 
 def experience():
+    stack = "".join(f'<div><h3>{e(g)}</h3><div class="stack-list">{"".join(f"<span>{e(x)}</span>" for x in xs)}</div></div>' for g, xs in STACK)
+    h2s = 'style="font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.25;font-weight:400"'
     tl = timeline_html(order_jobs(JOBS), "ar")
     tr = "".join(f'<div class="card train-card"><span class="when">{e(a)}</span><h3>{e(t)}</h3><span class="label-sm">{e(o)}</span><p>{e(d)}</p></div>' for a, t, o, d in TRAIN)
     body = work_quote("ar", True) + head("خبراتي", "شو أسوّي يوم حد معتمد عليّ.",
@@ -335,6 +325,12 @@ def experience():
 <section id="projects" class="section" style="padding-top:0">
   <div class="section-heading"><h2>مشاريع جانبية كبرت لين صارت إرث.</h2></div>
   <div class="project-grid">{"".join(project_card(p) for p in PROJECTS)}</div>
+</section>
+<section class="wrap">
+  <div class="card stack-section">
+    <div><h2 {h2s}>الأدوات اللي أستخدمها يوم المشكلة ترفض تنحل.</h2></div>
+    <div class="stack-groups">{stack}</div>
+  </div>
 </section>
 {abu_dhabi_html("ar")}
 {internships_html("ar")}
@@ -395,16 +391,7 @@ def awards():
 </section>"""
     import os; os.makedirs("ar/awards", exist_ok=True); open("ar/awards/index.html","w").write('<!DOCTYPE html><html lang="ar"><head><meta charset="utf-8"><title>عمّار ياسر رخا</title><meta http-equiv="refresh" content="0; url=/ar/"><link rel="canonical" href="/ar/"></head><body><a href="/ar/">الرئيسية</a></body></html>')
 
-TP_SECTION_AR = """<section id="turning-point" class="section">
-  <div class="section-heading"><h2>نقطة التحوّل.</h2><p class="sub arena-sub">قبل المنصورة.</p></div>
-  <div class="tp-grid">
-    <div class="tp-copy"><p>قبل ما يمنّ الله سبحانه وتعالى عليّ بالدراسة في جامعة المنصورة وبالإنجازات اللي حققتها، كنت خذت منحة من MIT: مركز التميّز في الطاقة، بتمويل من الوكالة الأمريكية للتنمية الدولية وتنفيذ معهد ماساتشوستس للتكنولوجيا، عسب أدرس برنامج الطاقة والطاقة المتجددة في جامعة عين شمس.</p><p>بس جات كورونا، والجهة الممولة لغت البرنامج والمنحة التابعة له.</p><p>وقتها سلّمت أمري لله وسألته يختار لي الأنسب، وكانت هذي بداية رحلة استثنائية.</p></div>
-    <div class="tp-media">
-      <figure class="tp-fig"><img src="/assets/photos/mit-usaid-logos.jpg" alt="الوكالة الأمريكية للتنمية الدولية وMIT" loading="lazy"><figcaption>الوكالة الأمريكية للتنمية الدولية وMIT</figcaption></figure>
-      <div class="drop-host tp-drop"><div class="tp-head"><span class="label-sm">الرسالة</span><h3>الرسالة اللي غيّرت الخطة.</h3><p class="tp-sub">الجهة المموّلة وقّفت البرنامج، ووقفت المنحة وياه.</p></div><button class="drop-btn" type="button" aria-haspopup="dialog">المزيد</button><template class="drop-tpl"><div class="chain-text"><p>هذي الرسالة من مركز التميّز في الطاقة بجامعة عين شمس لطلاب المنحة، تبلّغهم إن البرنامج توقّف.</p><p>الجهة المموّلة، الوكالة الأمريكية للتنمية الدولية، أنهت المشروع، وانتهت المنحة وياه.</p><p>وقتها كانت باب انسكّر. واليوم أشوفها البداية اللي ودّتني المنصورة.</p></div><div class="chain-frames"><figure class="chain-frame"><div class="chain-img"><img src="/assets/photos/mit-letter.jpg" alt="الرسالة: وقف المشروع والمنحة التابعة له" loading="lazy"></div><figcaption><strong>الرسالة: وقف المشروع والمنحة التابعة له</strong></figcaption></figure></div></template></div>
-    </div>
-  </div>
-</section>"""
+TP_SECTION_AR = '<section id="turning-point" class="section tp2">\n  <div class="section-heading"><h2>نقطة التحوّل.</h2><p class="sub arena-sub">MIT قبل المنصورة.</p></div>\n  <figure class="tp-wide"><img src="/assets/photos/mit-usaid-logos.jpg" alt="الوكالة الأمريكية للتنمية الدولية وMIT" loading="lazy"></figure>\n  <div class="tp-story">\n    <h3 class="tp-headline">منحة من MIT، سكّرتها كورونا.</h3>\n    <p class="tp-lines">قبل المنصورة، خذت منحة من MIT والوكالة الأمريكية للتنمية الدولية عسب أدرس الطاقة والطاقة المتجددة في جامعة عين شمس. بس جات كورونا، والجهة الممولة لغتها.</p>\n    <details class="tp-more"><summary><span class="m">المزيد</span><span class="l">أقل</span></summary>\n      <div class="tp-rest"><div class="tp-rest-copy"><p>قبل ما يمنّ الله سبحانه وتعالى عليّ بالدراسة في جامعة المنصورة وبالإنجازات اللي حققتها، كنت خذت منحة من MIT: مركز التميّز في الطاقة، بتمويل من الوكالة الأمريكية للتنمية الدولية وتنفيذ معهد ماساتشوستس للتكنولوجيا، عسب أدرس برنامج الطاقة والطاقة المتجددة في جامعة عين شمس.</p><p>بس جات كورونا، والجهة الممولة لغت البرنامج والمنحة التابعة له. وهذي الرسالة اللي وصلت من المركز لطلاب المنحة.</p><p>وقتها سلّمت أمري لله وسألته يختار لي الأنسب، وكانت هذي بداية رحلة استثنائية.</p></div>\n        <button class="tp-zoom" type="button" data-cap="الرسالة: وقف المشروع والمنحة التابعة له" title="اضغط عسب تكبّرها"><img src="/assets/photos/mit-letter.jpg" alt="الرسالة: وقف المشروع والمنحة التابعة له" loading="lazy"><span class="tp-zoom-tip">اضغط عسب تكبّرها ⤢</span></button>\n      </div>\n    </details>\n  </div>\n</section>'
 
 def education():
     rs = "".join(f'<div class="card campus-stat"><span>{e(s)}</span><strong>{e(t)}</strong></div>' for t, s in RESEARCH)
@@ -435,7 +422,7 @@ def education():
     w("education", "دراستي" + SUFFIX, body)
 
 def contact():
-    w("contact", "تواصل" + SUFFIX, coffee_section("ar", True))
+    redirect("ar/contact", "/ar/#contact")
 
 def not_found():
     body = head("404", "هالصفحة احترقت.", 'جرّب <a class="text-link" href="/ar/">الصفحة الرئيسية</a>.')

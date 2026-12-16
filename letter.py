@@ -64,3 +64,47 @@ def block(lang):
     <p class="hire-sign" style="--i:{len(out) + 2}">{e(d["sign"])}</p>
   </article>
 </section>"""
+
+# Short version shown in a pop-up when someone clicks "Resume" (his words, trimmed), then a button to the CV.
+SHORT = {
+ "ar": [
+  ("lead", "وضوح المسار، وتنوع الخبرات، والالتزام بالمسؤولية."),
+  ("p", "تتمثل توجهاتي المهنية الأساسية في العمل كمهندس بيانات (Data Engineer)، أو محاضر في أحد فروع الرياضيات."),
+  ("p", "إن تنوع خبراتي لا يعني غياب الوضوح في مساري المهني، بل يعكس قدرتي على التفكير من زوايا مختلفة، والتكيف مع التحديات، وتقديم حلول تتجاوز حدود التنفيذ التقليدي."),
+  ("h", "ماذا يمكنك أن تتوقع مني كموظف؟"),
+  ("p", "لن تجد شخصًا يكتفي بتنفيذ المهام الموكلة إليه، بل شخصًا يسعى إلى فهم أهداف المؤسسة، وتحسين آليات العمل، واقتراح الحلول، مع احترام الهيكل المؤسسي والأولويات المهنية."),
+  ("p", "قبول فرصة عمل بالنسبة إليّ قرار واعٍ والتزام حقيقي، وليس مجرد محطة عابرة. والأمانة والإتقان والوفاء بالمسؤولية مبادئ راسخة تنبع من إيماني واستشعاري للمسؤولية أمام الله."),
+  ("q", "لذلك، أدعوك إلى تقييم تنوع مسيرتي من خلال القيمة التي يمكن أن أضيفها إلى مؤسستك، لا من خلال تعدد المسارات وحده."),
+  ("p", "إن وجدت في خبراتي وشخصيتي ما يتوافق مع احتياجات مؤسستك، فسيسعدني أن نناقش فرص التعاون والعمل معًا."),
+  ("dua", "وأسأل الله أن يرزقني وإياك بالأصلح."),
+ ],
+ "en": [
+  ("lead", "A clear path, a range of experience, and a commitment to responsibility."),
+  ("p", "My core career direction is to work as a Data Engineer, or as a lecturer in a branch of mathematics."),
+  ("p", "The range of my experience does not mean my career path lacks clarity. It reflects my ability to think from different angles, adapt to challenges, and deliver solutions that go beyond routine execution."),
+  ("h", "What can you expect from me as an employee?"),
+  ("p", "You won’t find someone who stops at the tasks assigned to them. You will find someone who works to understand the organisation’s goals, improve how work gets done and propose solutions, while respecting the organisational structure and professional priorities."),
+  ("p", "For me, accepting a job offer is a deliberate decision and a real commitment, not a passing stop. Integrity, excellence and keeping my responsibilities are firm principles rooted in my faith and my sense of accountability before Allah."),
+  ("q", "So I invite you to judge the range of my career by the value I can add to your organisation, not by the number of paths alone."),
+  ("p", "If you find in my experience and character what your organisation needs, I would be glad to discuss how we could work together."),
+  ("dua", "I ask Allah to grant both of us what is best."),
+ ],
+}
+
+def modal(lang, resume):
+    d = AR if lang == "ar" else EN
+    tags = {"lead": '<p class="hire-lead"><strong>{}</strong></p>', "p": "<p>{}</p>", "h": "<h3>{}</h3>",
+            "q": '<blockquote class="hire-q"><strong>{}</strong></blockquote>', "dua": '<p class="hire-dua">{}</p>'}
+    body = "".join(tags[k].format(e(t)) for k, t in SHORT[lang])
+    cv = "شوف السيرة الذاتية" if lang == "ar" else "View my CV"
+    close = "إغلاق" if lang == "ar" else "Close"
+    return f"""<div class="hr-modal" hidden role="dialog" aria-modal="true" aria-labelledby="hr-title">
+  <article class="card hire-letter hr-box">
+    <button class="hr-close" type="button" aria-label="{close}">×</button>
+    <p class="hire-kicker">{e(d["kicker"])}</p>
+    <h2 id="hr-title">{e(d["title"])}</h2>
+    {body}
+    <p class="hire-sign">{e(d["sign"])}</p>
+    <a class="coffee-cta hr-cv" href="{resume}" target="_blank" rel="noopener">{cv} {"←" if lang == "ar" else "→"}</a>
+  </article>
+</div>"""

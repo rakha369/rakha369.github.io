@@ -347,11 +347,12 @@
 
 /* pop-out viewer for mode photos */
 document.addEventListener('click',function(ev){
-  var ph=ev.target.closest&&ev.target.closest('.mode-photo');
+  var ph=ev.target.closest&&ev.target.closest('.mode-photo, .tp-zoom');
   var pop=document.querySelector('.photo-pop');
   if(pop){pop.remove();return;}
   if(!ph)return;
   var img=ph.querySelector('img'),tag=ph.querySelector('.mode-tag');
+  if(ph.dataset.cap){tag={textContent:ph.dataset.cap};}
   var d=document.createElement('div');d.className='photo-pop';
   d.innerHTML='<figure><img alt=""><figcaption></figcaption></figure>';
   d.querySelector('img').src=img.src;d.querySelector('img').alt=img.alt;
@@ -461,4 +462,16 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=doc
     c.addEventListener('mouseenter',function(){on(k)});c.addEventListener('mouseleave',off);
     c.addEventListener('focus',function(){on(k)});c.addEventListener('blur',off);
     c.addEventListener('click',function(){on(k)});});
+})();
+
+/* "Resume" opens the short letter to employers first, then the CV */
+(function(){
+  var m=document.querySelector('.hr-modal'); if(!m)return;
+  function close(){m.hidden=true;document.body.classList.remove('hr-open');}
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href^="/assets/Ammar_Rakha_CV.pdf"]');
+    if(a&&!a.closest('.hr-modal')){ev.preventDefault();m.hidden=false;document.body.classList.add('hr-open');m.scrollTop=0;m.querySelector('.hr-close').focus();return;}
+    if(ev.target===m||(ev.target.closest&&ev.target.closest('.hr-close')))close();
+  });
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!m.hidden)close();});
 })();

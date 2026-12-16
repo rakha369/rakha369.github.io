@@ -1,5 +1,5 @@
 """Arabic (Emirati dialect) version of the site, built under /ar/. Run via: python3 build.py"""
-from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery, mark_html, photo_wall, modes_section, EDU_VERSE, WORK_HADITH, story_media, timeline_html, order_jobs, internships_html, abu_dhabi_html, card_stat
+from build import e, bullets, slot, FEATURED, HOME_STACK, lantern_quote, work_quote, write, ROOT, VER, EMAIL, PHONE, PHONE_TEL, LINKEDIN, RAKTECH_LI, RESUME, site_footer, coffee_section, COVERS, COVER_CONTAIN, gallery, mark_html, photo_wall, modes_section, EDU_VERSE, WORK_HADITH, story_media, timeline_html, order_jobs, internships_html, abu_dhabi_html, card_stat, story_fold
 import dg_story
 import actvex_story
 import nafees_story
@@ -217,9 +217,10 @@ AWARDS = [
 ]
 
 STACK = [
+    ("ذكاء اصطناعي وبيانات", ["ذكاء اصطناعي", "تعلّم الآلة", "تعلّم عميق", "NLP", "LLMs", "Agentic AI", "RAG", "Python", "SQL", "ETL", "Data Pipelines", "DuckDB", "جودة البيانات", "Power BI", "تحليل البيانات"]),
     ("إلكترونيات وهاردوير", ["إلكترونيات رقمية", "تصميم PCB", "IoT", "Arduino", "FPGA", "أنظمة الطاقة المتجددة"]),
-    ("ذكاء اصطناعي وبيانات", ["ذكاء اصطناعي", "تعلّم الآلة", "تعلّم عميق", "NLP", "LLMs", "Agentic AI", "RAG", "Python", "SQL", "ETL", "Power BI", "تحليل البيانات"]),
     ("منتج ومشاريع", ["تطوير المنتجات", "تخطيط المشاريع", "إدارة المخاطر", "تطوير نماذج الأعمال"]),
+    ("اللغات", ["العربي (اللغة الأم)", "الإنجليزي (B2)"]),
 ]
 
 RESEARCH = [("التوائم الرقمية", "اهتمام"), ("Agentic AI", "اهتمام · الرسالة"), ("الإدارة الذكية للطاقة", "اهتمام"),
@@ -312,6 +313,7 @@ def home():
     body = f"""<section class="hero-section">
   <div class="hero-copy">
     <p class="hero-role">مهندس بيانات ومحاضر ورائد أعمال. مقيم في الإمارات.</p>
+    <a class="hero-proof" href="/ar/projects/raktech-sports/#data"><span class="hp-tag">آخر شغل</span><span class="hp-txt"><b>Hoops Data Pipeline</b>126,314 صف، 10 فحوصات جودة، ومتختبر على GitHub</span><span class="hp-go" aria-hidden="true">←</span></a>
     <h1>أبني الحلول وأنا أسأل «كيف؟» و«ليش؟»</h1>
     <p class="hero-lede">أحياناً تصير مشاريع جانبية، أو دروس تشكّل شخصيتي. بس دايماً تنتهي بأشياء ما تخيّلت يوم إني بسوّيها. وفي كل هذا، أسأل الله شي واحد: البركة في حياتي وحق أهلي، فبكون ممنون لو تدعي لوالديّ.</p>
     <p class="dua-verse">﴿رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾</p>
@@ -331,11 +333,6 @@ def about():
     body = head("نبذة عنّي", "هاردوير بالدراسة، ذكاء اصطناعي بالرسالة، وبزنس بالشخصية.",
                 "مهندس إلكترونيات واتصالات (بكالوريوس) وباحث ماجستير في هندسة الحاسبات. واليوم مهندس بيانات ومدرّس رياضيات خصوصي لطلاب الجامعة، أحوّل البيانات والبحث لمنتجات يستخدمها الناس.") + f"""
 {__import__("venn").section("ar")}
-<section class="stats-section wrap" style="padding-top:0">
-  <div class="card stat-card"><div class="stat-card-copy"><strong>3 مجالات</strong><span>منتجات في AgriTech وSportsTech وEdTech</span></div><div class="stat-card-foot">التنوّع</div></div>
-  <div class="card stat-card"><div class="stat-card-copy"><strong>+100 طالب</strong><span>درّبتهم على Scratch وApp Inventor وArduino وPython وتحليل البيانات</span></div><div class="stat-card-foot">التدريس</div></div>
-  <div class="card stat-card"><div class="stat-card-copy"><strong>لغتين</strong><span>العربي (اللغة الأم) والإنجليزي (B2)</span></div><div class="stat-card-foot">اللغات</div></div>
-</section>
 <section class="wrap">
   <div class="card stack-section">
     <div><h2 {h2s}>الأدوات اللي أستخدمها يوم المشكلة ترفض تنحل.</h2></div>
@@ -352,13 +349,13 @@ def experience():
     body = work_quote("ar", True) + head("خبراتي", "شو أسوّي يوم حد معتمد عليّ.",
                 "بيانات وتدريس وبناء منتجات: من قاعة المحاضرات لين RakTech Sports وNaFees AI، وفوقهم التدريبات اللي صقلتني.") + f"""
 <section class="section" style="padding-top:2rem"><div class="timeline">{tl}</div></section>
-{actvex_story.BLOCK["ar"]}
 <section id="projects" class="section" style="padding-top:0">
   <div class="section-heading"><h2>مشاريع جانبية كبرت لين صارت إرث.</h2></div>
   <div class="project-grid">{"".join(project_card(p) for p in PROJECTS)}</div>
 </section>
 {abu_dhabi_html("ar")}
-{internships_html("ar")}"""
+{internships_html("ar")}
+{story_fold(actvex_story.BLOCK["ar"], "ar")}"""
     w("experience", "خبراتي" + SUFFIX, body)
 
 def projects():

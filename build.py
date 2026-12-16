@@ -426,9 +426,10 @@ AWARDS = [
 ]
 
 STACK = [
+    ("AI & data", ["Artificial Intelligence", "Machine Learning", "Deep Learning", "NLP", "LLMs", "Agentic AI", "RAG", "Python", "SQL", "ETL", "Data Pipelines", "DuckDB", "Data Quality", "Power BI", "Data Analysis"]),
     ("Electronics & hardware", ["Digital Electronics", "PCB Design", "IoT", "Arduino", "FPGA", "Renewable Energy Systems"]),
-    ("AI & data", ["Artificial Intelligence", "Machine Learning", "Deep Learning", "NLP", "LLMs", "Agentic AI", "RAG", "Python", "SQL", "ETL", "Power BI", "Data Analysis"]),
     ("Product & project", ["Product Development", "Project Planning", "Risk Management", "Business Model Development"]),
+    ("Languages", ["Arabic (native)", "English (B2 upper-intermediate)"]),
 ]
 
 RESEARCH = [
@@ -806,6 +807,7 @@ def home():
     body = f"""<section class="hero-section">
   <div class="hero-copy">
     <p class="hero-role">Data Engineer, Lecturer &amp; Entrepreneur. Based in the UAE.</p>
+    <a class="hero-proof" href="/projects/raktech-sports/#data"><span class="hp-tag">Latest build</span><span class="hp-txt"><b>Hoops Data Pipeline</b>126,314 rows, 10 quality checks, tested on GitHub</span><span class="hp-go" aria-hidden="true">→</span></a>
     <h1>I build solutions by asking “How?” and “Why?”</h1>
     <p class="hero-lede">Sometimes they become side businesses or lessons that shape my personality. But it always ends up with things I never imagined I would create. Through it all, I keep asking Allah for one thing: barakah in my life and for my family, so I would be grateful if you would make dua for my parents.</p>
     <p class="dua-verse" lang="ar" dir="rtl">﴿رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾</p>
@@ -824,11 +826,6 @@ def about():
     body = head("About", "Hardware by Study. AI by thesis. Business by Character.",
                 "Electronics and Communications Engineer (BEng) and MSc researcher in Computer Engineering. Today a Data Engineer and private university math tutor who turns data and research into products people use.") + f"""
 {__import__("venn").section("en")}
-<section class="stats-section wrap" style="padding-top:0">
-  <div class="card stat-card"><div class="stat-card-copy"><strong>3 industries</strong><span>AgriTech, SportsTech and EdTech products</span></div><div class="stat-card-foot">Range</div></div>
-  <div class="card stat-card"><div class="stat-card-copy"><strong>100+ students</strong><span>trained in Scratch, App Inventor, Arduino, Python and data analysis</span></div><div class="stat-card-foot">Teaching</div></div>
-  <div class="card stat-card"><div class="stat-card-copy"><strong>2 languages</strong><span>Arabic (native) and English (B2 upper-intermediate)</span></div><div class="stat-card-foot">Languages</div></div>
-</section>
 <section class="wrap">
   <div class="card stack-section">
     <div><h2 style="font-size:clamp(2rem,3.6vw,3.2rem);line-height:1;font-weight:400">My go-to toolkit when a problem won’t play ball.</h2></div>
@@ -839,19 +836,31 @@ def about():
     body = body.replace('<section class="section manage-section"', letter.block("en") + '<section class="section manage-section"', 1)
     write("about", page("about", "About | Ammar Yasser Rakha", body))
 
+def story_fold(block, lang):
+    # keep the first two paragraphs visible, fold the rest behind a toggle (keeps his full text)
+    i = block.index('<div class="ax-copy">') + len('<div class="ax-copy">')
+    j = block.index('</div>', i)
+    body = block[i:j]
+    k = -1
+    for _ in range(2):
+        k = body.index('</p>', k + 1)
+    k += len('</p>')
+    lab = "Read the full story" if lang == "en" else "اقرأ القصة كاملة"
+    return block[:i] + body[:k] + f'<details class="story-more"><summary>{lab}</summary>{body[k:]}</details>' + block[j:]
+
 def experience():
     tl = timeline_html(order_jobs(JOBS), "en")
     tr = "".join(f'<div class="card train-card"><span class="when">{e(w)}</span><h3>{e(t)}</h3><span class="label-sm">{e(o)}</span><p>{e(d)}</p></div>' for w, t, o, d in TRAIN)
     body = work_quote("en", True) + head("Experience", "What I bring when the chips are down.",
                 "Data, teaching and building products: from the lecture hall to RakTech Sports and NaFees AI, plus the internships that trained me.") + f"""
 <section class="section" style="padding-top:2rem"><div class="timeline">{tl}</div></section>
-{actvex_story.BLOCK["en"]}
 <section id="projects" class="section" style="padding-top:0">
   <div class="section-heading"><h2>Side projects that snowballed into legacy.</h2></div>
   <div class="project-grid">{"".join(project_card(p) for p in PROJECTS)}</div>
 </section>
 {abu_dhabi_html("en")}
-{internships_html("en")}"""
+{internships_html("en")}
+{story_fold(actvex_story.BLOCK["en"], "en")}"""
     write("experience", page("experience", "Experience | Ammar Yasser Rakha", body))
 
 CARD_STAT = {

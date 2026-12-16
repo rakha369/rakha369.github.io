@@ -44,16 +44,13 @@ T = {
           ("🌍", "Stakeholders", "Calls with stakeholders from the United States and Oman.", []),
           ("🏆", "IEEE Victoris & NTRA", "Best Output Winner: EGP 20,000, among 100+ teams.", ["dg-02"]),
           ("🏆", "MIE (Made in Egypt), IEEE", "Best Business Model, at the Egyptian Chinese University.", ["dg-03", "vid:dg-vid-02"]),
-          ("🎓", "Discussion day", "The graduation project was graded Excellent.", []),
-          ("🏅", "Egyptian Engineers Syndicate", "Best Graduation Project, among 600+ teams.", []),
-          ("🎤", "Innovation and Graduation Projects Forum", "On stage with the forum’s guests.", ["dg-04"]),
-          ("🎙️", "MEGast podcast", "Episode 1: Graduation projects.", ["dg-09"]),
-          ("🚀", "Orange Corners Dakahlia", "Incubation programme, Dec 2025 – Mar 2026, and EGP 75,000+ in non-equity funding.", [])],
+          ("🏅", "Egyptian Engineers Syndicate: Innovation and Graduation Projects Forum", "Best Graduation Project, among 600+ teams, on stage with the forum’s guests.", ["dg-04"]),
+          ("🎙️", "MEGast podcast", "Episode 1: Graduation projects.", ["yt:dg-09"]),
+          ("🚀", "Orange Corners Dakahlia", "Incubation programme, Dec 2025 – Mar 2026.", [])],
  "team_k": "09 · The team", "team_h": "More than brothers and sisters.",
  "team": [("Ammar", "Business plan, product development and UI/UX. Turned the business problem into features.", "Now in the UAE."),
           ("Nada", "The first to join. Research and the business model, with the same passion from day one.", "Now in Egypt, working in data engineering."),
-          ("Mohamed Gehad", "Embedded systems engineer. Turned the sensors and their data into readings that make sense.", "Now in Germany, studying Interdisciplinary Engineering at Trier University."),
-          ("Mohamed Gad", "Content creator with 600,000+ followers across social media, and the team’s video editor.", "")],
+          ("Mohamed Gehad", "Embedded systems engineer. Turned the sensors and their data into readings that make sense. Also a content creator with 600,000+ followers across social media, and the team’s video editor.", "Now in Germany, studying Interdisciplinary Engineering at Trier University.")],
  "team_p": "We were more than siblings, and it still hurts that life pulled us apart.",
  "thanks": "I am deeply grateful to these people. I saw them every single day in Mansoura. I left home at 8 in the morning and came back at 5 the next morning, between field visits to the farms and closing out the project. They were the family that stood with me in every moment. I will never forget them, and I will love them for the rest of my life.",
  "bye_h": "Moments that stabbed my heart with tears.",
@@ -103,16 +100,13 @@ T = {
           ("🌍", "الستيك هولدرز", "مكالمات ويّا ستيك هولدرز من أمريكا وعُمان.", []),
           ("🏆", "IEEE Victoris وNTRA", "Best Output Winner: 20,000 جنيه، من بين 100+ فريق.", ["dg-02"]),
           ("🏆", "MIE (صُنع في مصر)، IEEE", "أفضل نموذج عمل، في الجامعة المصرية الصينية.", ["dg-03", "vid:dg-vid-02"]),
-          ("🎓", "يوم المناقشة", "مشروع التخرّج خذ تقدير امتياز.", []),
-          ("🏅", "نقابة المهندسين المصرية", "أفضل مشروع تخرّج، من بين 600+ فريق.", []),
-          ("🎤", "ملتقى الابتكار ومشاريع التخرّج", "على المسرح ويّا ضيوف الملتقى.", ["dg-04"]),
-          ("🎙️", "بودكاست MEGast", "الحلقة 1: مشاريع التخرّج.", ["dg-09"]),
-          ("🚀", "Orange Corners الدقهلية", "برنامج احتضان، ديسمبر 2025 – مارس 2026، وتمويل أكثر من 75,000 جنيه بدون حصص.", [])],
+          ("🏅", "نقابة المهندسين المصرية: ملتقى الابتكار ومشاريع التخرّج", "أفضل مشروع تخرّج من بين 600+ فريق، وعلى المسرح ويّا ضيوف الملتقى.", ["dg-04"]),
+          ("🎙️", "بودكاست MEGast", "الحلقة 1: مشاريع التخرّج.", ["yt:dg-09"]),
+          ("🚀", "Orange Corners الدقهلية", "برنامج احتضان، ديسمبر 2025 – مارس 2026.", [])],
  "team_k": "09 · الفريق", "team_h": "أكثر من إخوان.",
  "team": [("عمّار", "خطة العمل، وتطوير المنتج، والـUI/UX. حوّل مشكلة البيزنس لـ features.", "الحين في الإمارات."),
           ("ندى", "أول من انضم. الأبحاث والبيزنس موديل، بنفس الشغف من أول يوم.", "الحين في مصر، تشتغل في هندسة البيانات."),
-          ("محمد جهاد", "مهندس الأنظمة المدمجة. حوّل الحسّاسات وداتاها لقراءات منطقية.", "الحين في ألمانيا، يدرس هندسة متعددة التخصصات في جامعة ترير."),
-          ("محمد جاد", "صانع محتوى عنده أكثر من 600,000 متابع على السوشيال ميديا، ومونتير الفريق.", "")],
+          ("محمد جهاد", "مهندس الأنظمة المدمجة. حوّل الحسّاسات وداتاها لقراءات منطقية. وصانع محتوى عنده أكثر من 600,000 متابع على السوشيال ميديا، ومونتير الفريق.", "الحين في ألمانيا، يدرس هندسة متعددة التخصصات في جامعة ترير.")],
  "team_p": "كنّا أكثر من إخوان، ولين الحين يعوّرني إن الدنيا فرّقتنا.",
  "thanks": "أنا ممتن وايد لهالناس. كنت أشوفهم كل يوم في المنصورة. أطلع من البيت الساعة 8 الصبح وأرجع الساعة 5 الفجر، بين زيارات ميدانية للمزارع وتقفيل المشروع. كانوا العيلة اللي وقفت ويّاي في كل لحظة. عمري ما بنساهم، وبظل أحبهم طول العمر.",
  "bye_h": "لحظات طعنت قلبي بالدموع.",
@@ -122,10 +116,21 @@ T = {
 }
 
 
+YT = "https://www.youtube.com/watch?v=Uu553EFht8Q"
+LINKS = {"Nada": [("LinkedIn", "https://www.linkedin.com/in/nada-albayar/")],
+         "ندى": [("LinkedIn", "https://www.linkedin.com/in/nada-albayar/")],
+         "Mohamed Gehad": [("LinkedIn", "https://www.linkedin.com/in/mo-gehad1720/"), ("Instagram", "https://www.instagram.com/muhammad_gehad/")],
+         "محمد جهاد": [("LinkedIn", "https://www.linkedin.com/in/mo-gehad1720/"), ("Instagram", "https://www.instagram.com/muhammad_gehad/")]}
+
+
 def render(lang, media, e):
     t = T[lang]
 
     def fig(n, big=False):
+        if n.startswith("yt:"):
+            w = "شوف الحلقة ←" if lang == "ar" else "Watch the episode →"
+            return (f'<figure class="st-fig"><a class="ep-play" href="{YT}" target="_blank" rel="noopener" aria-label="{w}">{media(n[3:])}<span class="ep-play-icon" aria-hidden="true"></span></a></figure>'
+                    f'<a class="ep-btn st-ep" href="{YT}" target="_blank" rel="noopener">{w}</a>')
         return f'<figure class="st-fig{" big" if big else ""}">{media(n)}</figure>'
 
     out = [f'<div class="dg-story"><header class="st-intro"><p class="st-kicker">{e(t["kicker"])}</p><p class="st-lead">{e(t["lead"])}</p></header>']
@@ -148,7 +153,9 @@ def render(lang, media, e):
         + "</div></li>"
         for ic, a, b, ms in t["road"])
     out.append(f'<section class="st-block"><p class="st-num">{e(t["road_k"])}</p><h2>{e(t["road_h"])}</h2><ol class="st-road">{stops}</ol></section>')
-    team = "".join(f'<article class="st-member"><h3>{e(n)}</h3><p>{e(r)}</p>{f"<p class=st-now>{e(w)}</p>" if w else ""}</article>' for n, r, w in t["team"])
+    team = "".join(f'<article class="st-member"><h3>{e(n)}</h3><p>{e(r)}</p>{f"<p class=st-now>{e(w)}</p>" if w else ""}'
+                   + ("<p class=st-links>" + "".join(f'<a href="{u}" target="_blank" rel="noopener">{k} ↗</a>' for k, u in LINKS[n]) + "</p>" if n in LINKS else "")
+                   + '</article>' for n, r, w in t["team"])
     out.append(f'<section class="st-block"><p class="st-num">{e(t["team_k"])}</p><h2>{e(t["team_h"])}</h2><div class="st-team">{team}</div><p class="st-team-note">{e(t["team_p"])}</p><p class="st-thanks">{e(t["thanks"])}</p></section>')
     out.append(f'<section class="st-block st-bye"><h2>{e(t["bye_h"])}</h2><p class="st-bye-p">{e(t["bye_p"])}</p><div class="st-bye-grid">{"".join(fig(n, True) for n in t["bye_media"])}</div></section>')
     out.append("</div>")

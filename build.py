@@ -259,7 +259,7 @@ def coffee_section(lang, page_title=True):
       <a href="tel:{PHONE_TEL}" dir="ltr">{PHONE}</a>
       <a class="li" href="{LINKEDIN}" target="_blank" rel="noopener">{t['li']}</a>
     </div>
-    <p class="contact-note">{t['note']}</p>"""
+"""
     return f"""<section class="contact-section{'' if page_title else ' is-home'}">
   <div>
     
@@ -357,8 +357,7 @@ PROJECTS = [
                        "Heat detection powered by AI on top of the IoT data stream.",
                        "Graduation project: <b>Smart Cattle Monitoring System Using IoT and AI for Heat Detection</b> at Mansoura University."])),
              ("business", "Business", "Not just a graduation slide.",
-              bullets(["Raised <b>EGP 75,000+</b> in non-equity funding.",
-                       "Developed the business model to support the commercial feasibility of the design.",
+              bullets(["Developed the business model to support the commercial feasibility of the design.",
                        "Completed the <b>Orange Corners Dakahlia Incubation Programme</b> (Dec 2025 – Mar 2026): entrepreneurship training, mentorship, business-model development and market validation."])),
              ("results", "Results", "Proof, not vibes.",
               bullets(["Graduation project graded <b>Excellent</b>.",
@@ -690,8 +689,8 @@ MODES = [
      "أبني قواعد البيانات والـpipelines اللي تجمع الداتا وتنظّفها وتنقلها لمشاريع الداتا والذكاء الاصطناعي",
      "", ""),
     ("mode-ta", "Lecturer", "محاضر",
-     "Private tutor: I teach university students calculus one-to-one online, and taught at the Faculty of Engineering, Mansoura University",
-     "مدرّس خصوصي: أدرّس طلاب الجامعة التفاضل والتكامل أونلاين بشكل خاص، ودرّست في كلية الهندسة بجامعة المنصورة",
+     "Private tutor: I teach university students advanced mathematics one-to-one online",
+     "مدرّس خصوصي: أدرّس طلاب الجامعات رياضيات متقدمة أونلاين بشكل خاص",
      "", ""),
 ]
 
@@ -951,7 +950,7 @@ EDU_VERSE = '''<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@4
 </div></section>
 '''
 
-TP_SECTION_EN = '<section id="turning-point" class="section tp2">\n  <div class="section-heading"><h2>Turning Point.</h2><p class="sub arena-sub">MIT before Mansoura.</p></div>\n  <figure class="tp-wide"><img src="/assets/photos/mit-usaid-logos.jpg" alt="USAID and MIT" loading="lazy"></figure>\n  <div class="tp-story">\n    <h3 class="tp-headline">An MIT scholarship, closed by COVID.</h3>\n    <p class="tp-lines">Before Mansoura, I won a scholarship from MIT and USAID to study Energy and Renewable Energy at Ain Shams University. Then COVID came, and the funder cancelled it.</p>\n    <details class="tp-more"><summary><span class="m">More</span><span class="l">Less</span></summary>\n      <div class="tp-rest"><div class="tp-rest-copy"><p>Before Allah blessed me with studying at Mansoura University, and with everything I achieved there, I had won a scholarship from MIT: the Center of Excellence for Energy, funded by USAID and implemented by the Massachusetts Institute of Technology, to study Energy and Renewable Energy at Ain Shams University.</p><p>Then COVID came, and the funder cancelled the programme and its scholarship. This is the letter the Center sent to the scholarship students.</p><p>In that moment I surrendered my affairs to Allah and asked Him to choose what was best for me. It was the start of an extraordinary journey.</p></div>\n        <button class="tp-zoom" type="button" data-cap="The letter: the programme and its scholarship were stopped" title="Tap to enlarge"><img src="/assets/photos/mit-letter.jpg" alt="The letter: the programme and its scholarship were stopped" loading="lazy"><span class="tp-zoom-tip">Tap to enlarge ⤢</span></button>\n      </div>\n    </details>\n  </div>\n</section>'
+TP_SECTION_EN = '<section id="turning-point" class="section tp2">\n  <div class="section-heading"><h2>Turning Point.</h2><p class="sub arena-sub">MIT before Mansoura.</p></div>\n  <figure class="tp-wide"><img src="/assets/photos/mit-usaid-logos.jpg" alt="USAID and MIT" loading="lazy"></figure>\n  <div class="drop-host tp-box"><div class="tp-box-head"><h3 class="tp-headline">An MIT scholarship, closed by COVID.</h3><p class="tp-lines">Before Mansoura, I won a scholarship from MIT and USAID to study Energy and Renewable Energy at Ain Shams University. Then COVID came, and the funder cancelled it.</p></div><button class="drop-btn" type="button" aria-haspopup="dialog">More</button><template class="drop-tpl"><div class="chain-text"><p>Before Allah blessed me with studying at Mansoura University, and with everything I achieved there, I had won a scholarship from MIT: the Center of Excellence for Energy, funded by USAID and implemented by the Massachusetts Institute of Technology, to study Energy and Renewable Energy at Ain Shams University.</p><p>Then COVID came, and the funder cancelled the programme and its scholarship. This is the letter the Center sent to the scholarship students.</p><p>In that moment I surrendered my affairs to Allah and asked Him to choose what was best for me. It was the start of an extraordinary journey.</p></div><div class="chain-frames"><figure class="chain-frame"><div class="chain-img"><button class="tp-zoom" type="button" data-cap="The letter: the programme and its scholarship were stopped" title="Tap to enlarge"><img src="/assets/photos/mit-letter.jpg" alt="The letter: the programme and its scholarship were stopped" loading="lazy"><span class="tp-zoom-tip">Tap to enlarge ⤢</span></button></div><figcaption><strong>The letter: the programme and its scholarship were stopped</strong></figcaption></figure></div></template></div>\n</section>'
 
 def education():
     rs = "".join(f'<div class="card campus-stat"><span>{e(s)}</span><strong>{e(t)}</strong></div>' for t, s in RESEARCH)

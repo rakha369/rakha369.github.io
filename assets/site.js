@@ -105,6 +105,7 @@
       const lamp = ls.querySelector('.lantern');
       const rtl = document.documentElement.dir === 'rtl';
       let progress = 0, pointer = null;
+      const narrow = matchMedia('(max-width: 760px)');
       ls.classList.add('lantern-on');
       const place = () => {
         const s = ls.getBoundingClientRect(), r0 = text.getBoundingClientRect();
@@ -112,6 +113,23 @@
         const r = vr ? { left: Math.min(vr.left, r0.left), top: vr.top, width: Math.max(vr.right, r0.right) - Math.min(vr.left, r0.left), height: r0.bottom - vr.top } : r0;
         let x, y, rad;
         if (pointer) { x = pointer.x - s.left; y = pointer.y - s.top; rad = 150; }
+        else if (narrow.matches) {
+          // phones: walk line by line, the verse first (right to left), then the quote
+          const lines = [];
+          [vb, text].forEach(el => { if (!el) return;
+            const er = document.createRange(); er.selectNodeContents(el);
+            const dirR = el === vb || rtl;
+            [...er.getClientRects()].forEach(q => { if (q.width < 4) return;
+              const L = lines.find(l => l.el === el && Math.abs(l.cy - (q.top + q.height / 2)) < q.height * .5);
+              if (L) { L.l = Math.min(L.l, q.left); L.r = Math.max(L.r, q.right); }
+              else lines.push({ el, l: q.left, r: q.right, cy: q.top + q.height / 2, rtl: dirR }); }); });
+          const p = Math.min(progress / 0.85, 1) * lines.length;
+          const i = Math.min(Math.floor(p), lines.length - 1), f = p - i, L = lines[i];
+          if (L) { const t = L.rtl ? 1 - f : f;
+            x = L.l - s.left + (L.r - L.l) * t; y = L.cy - s.top - 20; }
+          else { x = s.width / 2; y = s.height / 2; }
+          rad = progress < 0.85 ? 120 : 120 + (progress - 0.85) / 0.15 * 1400;
+        }
         else {
           const p = Math.min(progress / 0.82, 1);
           const t = rtl ? 1 - p : p;
@@ -126,7 +144,7 @@
           el.style.setProperty('--ly', (y - (q.top - s.top) + 30) + 'px');
           el.style.setProperty('--lr', rad + 'px'); });
       };
-      const st = ScrollTrigger.create({ trigger: ls, start: 'top 75%', end: 'center 38%', scrub: true,
+      const st = ScrollTrigger.create({ trigger: ls, start: narrow.matches ? 'top 55%' : 'top 75%', end: narrow.matches ? 'bottom 75%' : 'center 38%', scrub: true,
         onUpdate: self => { progress = self.progress; place(); }, onRefresh: place });
       const fine = matchMedia('(pointer: fine)').matches;
       const move = e => { pointer = { x: e.clientX, y: e.clientY }; place(); };

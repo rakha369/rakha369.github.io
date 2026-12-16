@@ -453,6 +453,7 @@ PHOTO_HOME = {
 }
 _PLACED = {g for v in PHOTO_HOME.values() for g in v}
 _GBY = {n: (en, ar) for n, en, ar in GALLERY}
+_GBY["ammar-orange-corners"] = ("At Orange Corners Egypt with Abadeer", "في Orange Corners مصر ويّا أبادير")
 
 def _media(n, cap):
     if n.startswith("vid:"):

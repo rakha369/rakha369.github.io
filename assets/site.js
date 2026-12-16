@@ -400,9 +400,9 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=doc
 
 /* Experience "More": pull-out chain pop-up */
 (function(){
-  document.querySelectorAll('.timeline-item .drop-btn').forEach(function(btn){
+  document.querySelectorAll('.timeline-item .drop-btn, .drop-host .drop-btn').forEach(function(btn){
     btn.addEventListener('click',function(){
-      var item=btn.closest('.timeline-item'),tpl=item.querySelector('.drop-tpl');
+      var item=btn.closest('.timeline-item, .drop-host'),tpl=item.querySelector('.drop-tpl');
       var ar=document.documentElement.dir==='rtl';
       var pop=document.createElement('div');pop.className='chain-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','true');
       var head=item.querySelector(':scope > div');

@@ -1356,11 +1356,27 @@ html[dir=rtl] .project-card h3{line-height:1.3;min-height:2.6em}
 html[dir=rtl] .project-card .kind{min-height:1.6em}
 @media(max-width:600px){.project-card h3,html[dir=rtl] .project-card h3,html[dir=rtl] .project-card .kind{min-height:0}}
 /* hero proof link: data work visible in the first seconds */
-.hero-proof{display:flex;align-items:center;gap:.7rem;margin:.2rem 0 1.4rem;max-width:34rem;padding:.6rem .8rem;background:#fffaf1;border:2px solid var(--line);box-shadow:4px 4px 0 var(--line);border-radius:12px;font-size:.92rem;line-height:1.35;transition:transform .18s,box-shadow .18s}
-.hero-proof:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}
 .hp-tag{flex:none;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#f2b544;border:2px solid var(--line);border-radius:999px;padding:.15rem .55rem}
 html[dir=rtl] .hp-tag{letter-spacing:0;font-size:.8rem}
 .hp-txt{color:#2d3646}.hp-txt b{color:var(--ink,#10213b)}
 .hp-go{margin-inline-start:auto;font-weight:800}
 .story-more summary{cursor:pointer;font-weight:800;color:#0b3d6e;margin:.4rem 0 .8rem;display:inline-block;border-bottom:2px solid #f2b544}
 .hp-txt b{display:block}
+
+/* Latest build: compact button under the role line */
+.hero-proof{display:inline-flex;align-items:center;gap:.5rem;margin:.1rem 0 1.3rem;padding:.42rem .85rem;background:#f2b544;color:#10213b;border:2px solid var(--line);box-shadow:3px 3px 0 var(--line);font-weight:800;font-size:.88rem;letter-spacing:.04em;text-transform:uppercase;transition:transform .18s,box-shadow .18s}
+html[dir=rtl] .hero-proof{letter-spacing:0;font-size:.95rem}
+.hero-proof:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.hp-dot{width:.55rem;height:.55rem;border-radius:50%;background:#10213b;box-shadow:0 0 0 3px rgba(16,33,59,.18);animation:hpPulse 1.8s ease-in-out infinite}
+@keyframes hpPulse{50%{box-shadow:0 0 0 6px rgba(16,33,59,0)}}
+@media (prefers-reduced-motion:reduce){.hp-dot{animation:none}}
+.hero-proof .hp-go{margin:0}
+/* Turning point: the letter as a card with More */
+.tp-letter{margin-top:1.2rem;height:auto}
+.tp-letter .mode-copy{padding:1.2rem 1.3rem .9rem}
+.tp-letter .label-sm{display:block;margin-bottom:.4rem}
+.tp-letter h3{font-size:clamp(1.5rem,2.2vw,2.1rem)}
+.tp-letter .mode-photo{height:13rem;margin:0 1.3rem 1rem}
+.tp-letter .mode-photo img{height:100%;object-position:50% 20%}
+.tp-more{padding:0 1.3rem 1.3rem}
+.chain-sleeve .tp-sub{font-weight:700;color:var(--muted);margin:.3rem 0 .9rem}

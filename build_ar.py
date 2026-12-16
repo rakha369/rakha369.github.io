@@ -192,8 +192,6 @@ PROJECTS = [
               + '<div class="dossier-figs n3"><figure><img src="/assets/photos/sheb-wireless-relay.jpg" alt="هوائي الإرسال، والمُرحّل، والريكتينا" loading="lazy"><figcaption>هوائي الإرسال، والمُرحّل، والريكتينا</figcaption></figure><figure><img src="/assets/photos/sheb-wireless-circuit.jpg" alt="الطاقة اللاسلكية: المرسل والمستقبل" loading="lazy"><figcaption>الطاقة اللاسلكية: المرسل والمستقبل</figcaption></figure><figure><img src="/assets/photos/sheb-iot.jpg" alt="IoT بين الوحدات الشمسية" loading="lazy"><figcaption>IoT بين الوحدات الشمسية</figcaption></figure></div>'),
          ]),
 ]
-PROJECTS[0]["chapters"] = PROJECTS[0]["chapters"] + __import__("hoops").chapters("ar")
-PROJECTS[0]["stack"] = PROJECTS[0]["stack"] + __import__("hoops").T["ar"]["stack"]
 
 AWARDS = [
     ("1", "NASA Space Apps 2021، المنصورة", "مسابقة محلية · مشروع Sheblanga"),

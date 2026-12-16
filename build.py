@@ -406,8 +406,6 @@ PROJECTS = [
               + '<div class="dossier-figs n3"><figure><img src="/assets/photos/sheb-wireless-relay.jpg" alt="Transmitting antenna, relay, rectenna" loading="lazy"><figcaption>Transmitting antenna, relay, rectenna</figcaption></figure><figure><img src="/assets/photos/sheb-wireless-circuit.jpg" alt="Wireless power: transmitter and receiver" loading="lazy"><figcaption>Wireless power: transmitter and receiver</figcaption></figure><figure><img src="/assets/photos/sheb-iot.jpg" alt="IoT across solar units" loading="lazy"><figcaption>IoT across solar units</figcaption></figure></div>'),
          ]),
 ]
-PROJECTS[0]["chapters"] = PROJECTS[0]["chapters"] + __import__("hoops").chapters("en")
-PROJECTS[0]["stack"] = PROJECTS[0]["stack"] + __import__("hoops").T["en"]["stack"]
 
 AWARDS = [
     ("1", "NASA Space Apps 2021, Mansoura", "Local competition · Sheblanga project"),
@@ -690,15 +688,15 @@ MODES = [
      "أبني قواعد البيانات والـpipelines اللي تجمع الداتا وتنظّفها وتنقلها لمشاريع الداتا والذكاء الاصطناعي",
      "", ""),
     ("mode-ta", "Lecturer", "محاضر",
-     "Private tutor: I teach university students advanced mathematics one-to-one and in groups (online and onsite)",
-     "مدرّس خصوصي: أدرّس طلاب الجامعات رياضيات متقدمة، فردي ومجموعات (أونلاين وحضوري)",
+     "Teaching advanced mathematics to university students through one-on-one and group sessions, both online and in person.",
+     "أدرّس طلاب الجامعات رياضيات متقدمة، في جلسات فردية وجماعية، أونلاين وحضوري.",
      "", ""),
 ]
 
 def latest_btn(lang):
     if lang == "ar":
-        return '<a class="hero-proof" href="/ar/projects/raktech-sports/#data" title="Hoops Data Pipeline: 126,314 صف، 10 فحوصات جودة"><span class="hp-dot" aria-hidden="true"></span>آخر شغل<span class="hp-go" aria-hidden="true">←</span></a>'
-    return '<a class="hero-proof" href="/projects/raktech-sports/#data" title="Hoops Data Pipeline: 126,314 rows, 10 quality checks, tested on GitHub"><span class="hp-dot" aria-hidden="true"></span>Latest build<span class="hp-go" aria-hidden="true">→</span></a>'
+        return '<a class="hero-proof" href="https://github.com/rakha369/hoops-data-pipeline" target="_blank" rel="noopener" title="Hoops Data Pipeline: 126,314 صف، 10 فحوصات جودة"><span class="hp-dot" aria-hidden="true"></span>آخر شغل<span class="hp-go" aria-hidden="true">←</span></a>'
+    return '<a class="hero-proof" href="https://github.com/rakha369/hoops-data-pipeline" target="_blank" rel="noopener" title="Hoops Data Pipeline: 126,314 rows, 10 quality checks, tested on GitHub"><span class="hp-dot" aria-hidden="true"></span>Latest build<span class="hp-go" aria-hidden="true">→</span></a>'
 
 def modes_section(lang):
     h = "Ammar’s Modes." if lang == "en" else "مودات عمّار."
@@ -905,7 +903,7 @@ def projects():
 def hoops_redirects():
     for pre in ("", "ar/"):
         d = ROOT / f"{pre}projects/hoops-data"; d.mkdir(parents=True, exist_ok=True)
-        to = f"/{pre}projects/raktech-sports/#data"
+        to = "https://github.com/rakha369/hoops-data-pipeline"
         (d / "index.html").write_text(f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>Hoops Data Pipeline</title><meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{to}"></head><body><a href="{to}">RakTech Sports: data</a></body></html>', encoding="utf-8")
 
 def awards():

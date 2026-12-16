@@ -690,9 +690,14 @@ MODES = [
      "", ""),
 ]
 
+def latest_btn(lang):
+    if lang == "ar":
+        return '<a class="hero-proof" href="/ar/projects/raktech-sports/#data" title="Hoops Data Pipeline: 126,314 صف، 10 فحوصات جودة"><span class="hp-dot" aria-hidden="true"></span>آخر شغل<span class="hp-go" aria-hidden="true">←</span></a>'
+    return '<a class="hero-proof" href="/projects/raktech-sports/#data" title="Hoops Data Pipeline: 126,314 rows, 10 quality checks, tested on GitHub"><span class="hp-dot" aria-hidden="true"></span>Latest build<span class="hp-go" aria-hidden="true">→</span></a>'
+
 def modes_section(lang):
     h = "Ammar’s Modes." if lang == "en" else "مودات عمّار."
-    cards = "".join(f'''<article class="mode-card"><div class="mode-copy"><h3>{e(en if lang == "en" else ar)}</h3><p>{e(den if lang == "en" else dar)}</p></div><div class="mode-photo"><img src="{img_v(img)}" alt="{e(en)}" loading="lazy">{f'<span class="mode-tag">{e(cen if lang == "en" else car)}</span>' if cen else ""}</div></article>'''
+    cards = "".join(f'''<article class="mode-card"><div class="mode-copy"><h3>{e(en if lang == "en" else ar)}</h3><p>{e(den if lang == "en" else dar)}</p>{latest_btn(lang) if img == "mode-data" else ""}</div><div class="mode-photo"><img src="{img_v(img)}" alt="{e(en)}" loading="lazy">{f'<span class="mode-tag">{e(cen if lang == "en" else car)}</span>' if cen else ""}</div></article>'''
                     for img, en, ar, den, dar, cen, car in MODES)
     return f"""<section id="modes" class="section">
   <div class="section-heading"><h2>{h}</h2></div>
@@ -807,7 +812,6 @@ def home():
     body = f"""<section class="hero-section">
   <div class="hero-copy">
     <p class="hero-role">Data Engineer, Lecturer &amp; Entrepreneur. Based in the UAE.</p>
-    <a class="hero-proof" href="/projects/raktech-sports/#data" title="Hoops Data Pipeline: 126,314 rows, 10 quality checks, tested on GitHub"><span class="hp-dot" aria-hidden="true"></span>Latest build<span class="hp-go" aria-hidden="true">→</span></a>
     <h1>I build solutions by asking “How?” and “Why?”</h1>
     <p class="hero-lede">Sometimes they become side businesses or lessons that shape my personality. But it always ends up with things I never imagined I would create. Through it all, I keep asking Allah for one thing: barakah in my life and for my family, so I would be grateful if you would make dua for my parents.</p>
     <p class="dua-verse" lang="ar" dir="rtl">﴿رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾</p>
@@ -966,7 +970,7 @@ TP_SECTION_EN = """<section id="turning-point" class="section">
     <div class="tp-copy"><p>Before Allah blessed me with studying at Mansoura University, and with everything I achieved there, I had won a scholarship from MIT: the Center of Excellence for Energy, funded by USAID and implemented by the Massachusetts Institute of Technology, to study Energy and Renewable Energy at Ain Shams University.</p><p>Then COVID came, and the funder cancelled the programme and its scholarship.</p><p>In that moment I surrendered my affairs to Allah and asked Him to choose what was best for me. It was the start of an extraordinary journey.</p></div>
     <div class="tp-media">
       <figure class="tp-fig"><img src="/assets/photos/mit-usaid-logos.jpg" alt="USAID and MIT" loading="lazy"><figcaption>USAID and MIT</figcaption></figure>
-      <article class="drop-host tp-letter mode-card"><div class="mode-copy"><span class="label-sm">The letter</span><h3>The letter that changed the plan.</h3><p class="tp-sub">The funder stopped the programme, and the scholarship went with it.</p></div><div class="mode-photo"><img src="/assets/photos/mit-letter.jpg" alt="The letter: the programme and its scholarship were stopped" loading="lazy"></div><div class="tp-more"><button class="drop-btn" type="button" aria-haspopup="dialog">More</button><template class="drop-tpl"><div class="chain-text"><p>This is the letter from the Center of Excellence for Energy at Ain Shams University, telling the scholarship students that the programme had been stopped.</p><p>The funder, USAID, ended the project, and the scholarship ended with it.</p><p>At the time it was a closed door. Looking back, it opened the road to Mansoura.</p></div><div class="chain-frames"><figure class="chain-frame"><div class="chain-img"><img src="/assets/photos/mit-letter.jpg" alt="The letter: the programme and its scholarship were stopped" loading="lazy"></div><figcaption><strong>The letter: the programme and its scholarship were stopped</strong></figcaption></figure></div></template></div></article>
+      <div class="drop-host tp-drop"><div class="tp-head"><span class="label-sm">The letter</span><h3>The letter that changed the plan.</h3><p class="tp-sub">The funder stopped the programme, and the scholarship went with it.</p></div><button class="drop-btn" type="button" aria-haspopup="dialog">More</button><template class="drop-tpl"><div class="chain-text"><p>This is the letter from the Center of Excellence for Energy at Ain Shams University, telling the scholarship students that the programme had been stopped.</p><p>The funder, USAID, ended the project, and the scholarship ended with it.</p><p>At the time it was a closed door. Looking back, it opened the road to Mansoura.</p></div><div class="chain-frames"><figure class="chain-frame"><div class="chain-img"><img src="/assets/photos/mit-letter.jpg" alt="The letter: the programme and its scholarship were stopped" loading="lazy"></div><figcaption><strong>The letter: the programme and its scholarship were stopped</strong></figcaption></figure></div></template></div>
     </div>
   </div>
 </section>"""

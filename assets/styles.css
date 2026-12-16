@@ -1380,3 +1380,7 @@ html[dir=rtl] .hero-proof{letter-spacing:0;font-size:.95rem}
 .tp-letter .mode-photo img{height:100%;object-position:50% 20%}
 .tp-more{padding:0 1.3rem 1.3rem}
 .chain-sleeve .tp-sub{font-weight:700;color:var(--muted);margin:.3rem 0 .9rem}
+.tp-grid{align-items:start}
+.tp-drop>.tp-head{display:none}
+.tp-drop{margin-top:-.4rem}
+.mode-copy .hero-proof{margin:1rem 0 0}

@@ -690,8 +690,8 @@ MODES = [
      "أبني قواعد البيانات والـpipelines اللي تجمع الداتا وتنظّفها وتنقلها لمشاريع الداتا والذكاء الاصطناعي",
      "", ""),
     ("mode-ta", "Lecturer", "محاضر",
-     "Private tutor: I teach university students advanced mathematics one-to-one online",
-     "مدرّس خصوصي: أدرّس طلاب الجامعات رياضيات متقدمة أونلاين بشكل خاص",
+     "Private tutor: I teach university students advanced mathematics one-to-one and in groups (online and onsite)",
+     "مدرّس خصوصي: أدرّس طلاب الجامعات رياضيات متقدمة، فردي ومجموعات (أونلاين وحضوري)",
      "", ""),
 ]
 

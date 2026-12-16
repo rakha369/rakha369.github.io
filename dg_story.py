@@ -47,11 +47,11 @@ T = {
           ("🏅", "Egyptian Engineers Syndicate: Innovation and Graduation Projects Forum", "Best Graduation Project, among 600+ teams, on stage with the forum’s guests.", ["dg-04"]),
           ("🎙️", "MEGast podcast", "Episode 1: Graduation projects.", ["yt:dg-09"]),
           ("🚀", "Orange Corners Dakahlia", "Incubation programme, Dec 2025 – Mar 2026.", ["ammar-orange-corners"])],
- "team_k": "09 · The team", "team_h": "More than brothers and sisters.",
- "team": [("Ammar", "Business plan, product development and UI/UX. Turned the business problem into features.", "Now in the UAE."),
-          ("Nada", "The first to join. Research and the business model, with the same passion from day one.", "Now in Egypt, working in data engineering."),
-          ("Mohamed Gehad", "Embedded systems engineer. Turned the sensors and their data into readings that make sense. Also a content creator with 600,000+ followers across social media, and the team’s video editor.", "Now in Germany, studying Interdisciplinary Engineering at Trier University.")],
- "team_p": "We were more than siblings, and it still hurts that life pulled us apart.",
+ "team_k": "09 · The team", "team_h": "More than a family.",
+ "team": [("Ammar Rakha", "Business plan, product and UI/UX. Turned the farm’s problem into features.", "UAE", "team-ammar"),
+          ("Nada Albayar", "Research and the business model. The first to join, with the same passion.", "Egypt", "team-nada"),
+          ("Mohamed Gehad", "Embedded systems. Turned sensor data into readings, and edited our videos.", "Germany", "team-gehad")],
+ "team_p": "We were more than a family, and it still hurts that life pulled us apart.",
  "thanks": "I am deeply grateful to these people. I saw them every single day in Mansoura. I left home at 8 in the morning and came back at 5 the next morning, between field visits to the farms and closing out the project. They were the family that stood with me in every moment. I will never forget them, and I will love them for the rest of my life.",
  "bye_h": "Moments that stabbed my heart with tears.",
  "bye_p": "This was the last time I saw our beloved team, whose souls I will never ever forget, no matter how old I get.",
@@ -103,11 +103,11 @@ T = {
           ("🏅", "نقابة المهندسين المصرية: ملتقى الابتكار ومشاريع التخرّج", "أفضل مشروع تخرّج من بين 600+ فريق، وعلى المسرح ويّا ضيوف الملتقى.", ["dg-04"]),
           ("🎙️", "بودكاست MEGast", "الحلقة 1: مشاريع التخرّج.", ["yt:dg-09"]),
           ("🚀", "Orange Corners الدقهلية", "برنامج احتضان، ديسمبر 2025 – مارس 2026.", ["ammar-orange-corners"])],
- "team_k": "09 · الفريق", "team_h": "أكثر من إخوان.",
- "team": [("عمّار", "خطة العمل، وتطوير المنتج، والـUI/UX. حوّل مشكلة البيزنس لـ features.", "الحين في الإمارات."),
-          ("ندى", "أول من انضم. الأبحاث والبيزنس موديل، بنفس الشغف من أول يوم.", "الحين في مصر، تشتغل في هندسة البيانات."),
-          ("محمد جهاد", "مهندس الأنظمة المدمجة. حوّل الحسّاسات وداتاها لقراءات منطقية. وصانع محتوى عنده أكثر من 600,000 متابع على السوشيال ميديا، ومونتير الفريق.", "الحين في ألمانيا، يدرس هندسة متعددة التخصصات في جامعة ترير.")],
- "team_p": "كنّا أكثر من إخوان، ولين الحين يعوّرني إن الدنيا فرّقتنا.",
+ "team_k": "09 · الفريق", "team_h": "أكثر من عائلة.",
+ "team": [("عمّار رخا", "خطة العمل وتطوير المنتج والـUI/UX. حوّل مشكلة المزرعة لـ features.", "الإمارات", "team-ammar"),
+          ("ندى البيار", "الأبحاث والبيزنس موديل. أول من انضم، وبنفس الشغف من أول يوم.", "مصر", "team-nada"),
+          ("محمد جهاد", "الأنظمة المدمجة. حوّل الحسّاسات وداتاها لقراءات، وسوّى مونتاج فيديوهاتنا.", "ألمانيا", "team-gehad")],
+ "team_p": "كنّا أكثر من عائلة، ولين الحين يعوّرني إن الدنيا فرّقتنا.",
  "thanks": "أنا ممتن وايد لهالناس. كنت أشوفهم كل يوم في المنصورة. أطلع من البيت الساعة 8 الصبح وأرجع الساعة 5 الفجر، بين زيارات ميدانية للمزارع وتقفيل المشروع. كانوا العيلة اللي وقفت ويّاي في كل لحظة. عمري ما بنساهم، وبظل أحبهم طول العمر.",
  "bye_h": "لحظات طعنت قلبي بالدموع.",
  "bye_p": "هذي كانت آخر مرة أشوف فيها فريقنا الغالي، اللي عمري ما بنسى أرواحهم مهما كبرت.",
@@ -117,8 +117,10 @@ T = {
 
 
 YT = "https://www.youtube.com/watch?v=Uu553EFht8Q"
-LINKS = {"Nada": [("LinkedIn", "https://www.linkedin.com/in/nada-albayar/")],
-         "ندى": [("LinkedIn", "https://www.linkedin.com/in/nada-albayar/")],
+LINKS = {"Ammar Rakha": [("LinkedIn", "https://www.linkedin.com/in/ammar-rakha/")],
+         "عمّار رخا": [("LinkedIn", "https://www.linkedin.com/in/ammar-rakha/")],
+         "Nada Albayar": [("LinkedIn", "https://www.linkedin.com/in/nada-albayar/")],
+         "ندى البيار": [("LinkedIn", "https://www.linkedin.com/in/nada-albayar/")],
          "Mohamed Gehad": [("LinkedIn", "https://www.linkedin.com/in/mo-gehad1720/"), ("Instagram", "https://www.instagram.com/muhammad_gehad/")],
          "محمد جهاد": [("LinkedIn", "https://www.linkedin.com/in/mo-gehad1720/"), ("Instagram", "https://www.instagram.com/muhammad_gehad/")]}
 
@@ -153,9 +155,9 @@ def render(lang, media, e):
         + "</div></li>"
         for ic, a, b, ms in t["road"])
     out.append(f'<section class="st-block"><p class="st-num">{e(t["road_k"])}</p><h2>{e(t["road_h"])}</h2><ol class="st-road">{stops}</ol></section>')
-    team = "".join(f'<article class="st-member"><h3>{e(n)}</h3><p>{e(r)}</p>{f"<p class=st-now>{e(w)}</p>" if w else ""}'
+    team = "".join(f'<article class="st-member"><img class="st-face" src="/assets/photos/{ph}.jpg" alt="{e(n)}" loading="lazy"><h3>{e(n)}</h3><p class="st-role">{e(r)}</p><p class="st-now">📍 {e(w)}</p>'
                    + ("<p class=st-links>" + "".join(f'<a href="{u}" target="_blank" rel="noopener">{k} ↗</a>' for k, u in LINKS[n]) + "</p>" if n in LINKS else "")
-                   + '</article>' for n, r, w in t["team"])
+                   + '</article>' for n, r, w, ph in t["team"])
     out.append(f'<section class="st-block"><p class="st-num">{e(t["team_k"])}</p><h2>{e(t["team_h"])}</h2><div class="st-team">{team}</div><p class="st-team-note">{e(t["team_p"])}</p><p class="st-thanks">{e(t["thanks"])}</p></section>')
     out.append(f'<section class="st-block st-bye"><h2>{e(t["bye_h"])}</h2><p class="st-bye-p">{e(t["bye_p"])}</p><div class="st-bye-grid">{"".join(fig(n, True) for n in t["bye_media"])}</div></section>')
     out.append("</div>")

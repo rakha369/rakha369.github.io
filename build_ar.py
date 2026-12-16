@@ -250,7 +250,6 @@ def home_sections():
   <div class="project-grid">{cards}</div>
 </section>
 
-{school.BLOCK["ar"]}
 <section id="work" class="section">
   <div class="section-heading"><h2>رحلة الكفاح.</h2><p class="sub arena-sub">حِرَف تعلّمتها من الميادين.</p></div>
   <div class="timeline">{tl}</div>
@@ -265,16 +264,6 @@ def home_sections():
   </div>
 </section>
 
-<section id="campus" class="section">
-  <div class="section-heading"><h2>الجزء اللي الجامعة ما حطّت عليه درجات.</h2></div>
-  <p class="campus-lede body-copy">في جامعة المنصورة لعبت ويّا فريق كرة السلة حق الكلية، وخذت المركز الأول في IEEE Victoris 2.0، وتكرّمت من عميد الكلية وممثل Huawei في مسابقة Huawei ICT.</p>
-  <div class="campus-photos">{slot("مكان صورة", "فريق كرة السلة حق الكلية", "", "vol-league-team")}{slot("مكان صورة", "IEEE Victoris 2.0", "", "ibdaa-mansoura")}{slot("مكان صورة", "تكريم من عميد الكلية وممثل Huawei", "", "ammar-huawei-ict-honour")}</div>
-  <div class="campus-stats">
-    <div class="card campus-stat"><span>كرة السلة في الكلية</span><strong>بطل 3 مرات</strong><p>فريق الكلية في جامعة المنصورة: 2019 و2021 و2022.</p></div>
-    <div class="card campus-stat"><span>IEEE Victoris 2.0</span><strong>المركز الأول</strong><p>وفوقها Victoris Best Design وIoT Best Design (NTRA).</p></div>
-    <div class="card campus-stat"><span>Huawei HCIA-AI V3.0</span><strong>900 من 1000</strong><p>اجتزت الاختبار التجريبي لشهادة HCIA-AI V3.0 بنجاح.</p></div>
-  </div>
-</section>
 
 <section id="life" class="section">
   <div class="section-heading"><h2>بعيد عن الدوام: أنقل الخبرة.</h2></div>
@@ -336,6 +325,17 @@ def about():
   <div class="card stack-section">
     <div><h2 {h2s}>الأدوات اللي أستخدمها يوم المشكلة ترفض تنحل.</h2></div>
     <div class="stack-groups">{stack}</div>
+  </div>
+</section>
+{school.BLOCK["ar"]}
+<section id="campus" class="section">
+  <div class="section-heading"><h2>الجزء اللي الجامعة ما حطّت عليه درجات.</h2></div>
+  <p class="campus-lede body-copy">في جامعة المنصورة لعبت ويّا فريق كرة السلة حق الكلية، وخذت المركز الأول في IEEE Victoris 2.0، وتكرّمت من عميد الكلية وممثل Huawei في مسابقة Huawei ICT.</p>
+  <div class="campus-photos">{slot("مكان صورة", "فريق كرة السلة حق الكلية", "", "vol-league-team")}{slot("مكان صورة", "IEEE Victoris 2.0", "", "ibdaa-mansoura")}{slot("مكان صورة", "تكريم من عميد الكلية وممثل Huawei", "", "ammar-huawei-ict-honour")}</div>
+  <div class="campus-stats">
+    <div class="card campus-stat"><span>كرة السلة في الكلية</span><strong>بطل 3 مرات</strong><p>فريق الكلية في جامعة المنصورة: 2019 و2021 و2022.</p></div>
+    <div class="card campus-stat"><span>IEEE Victoris 2.0</span><strong>المركز الأول</strong><p>وفوقها Victoris Best Design وIoT Best Design (NTRA).</p></div>
+    <div class="card campus-stat"><span>Huawei HCIA-AI V3.0</span><strong>900 من 1000</strong><p>اجتزت الاختبار التجريبي لشهادة HCIA-AI V3.0 بنجاح.</p></div>
   </div>
 </section>"""
     import letter

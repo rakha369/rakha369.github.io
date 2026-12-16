@@ -743,7 +743,6 @@ def home_sections():
   <div class="project-grid">{cards}</div>
 </section>
 
-{school.BLOCK["en"]}
 <section id="work" class="section">
   <div class="section-heading"><h2>Hustle Journey.</h2><p class="sub arena-sub">Crafts gained from the arenas.</p></div>
   <div class="timeline">{tl}</div>
@@ -758,16 +757,6 @@ def home_sections():
   </div>
 </section>
 
-<section id="campus" class="section">
-  <div class="section-heading"><h2>The part university didn’t grade.</h2></div>
-  <p class="campus-lede body-copy">Outside the lecture hall at Mansoura University, I balled for the faculty basketball team, took 1st place at IEEE Victoris 2.0, and was honoured by the Faculty dean and the Huawei representative at the Huawei ICT Competition.</p>
-  <div class="campus-photos">{slot("Photo slot", "Faculty basketball team", "", "vol-league-team")}{slot("Photo slot", "IEEE Victoris 2.0", "", "ibdaa-mansoura")}{slot("Photo slot", "Honoured by the Faculty dean and the Huawei representative", "", "ammar-huawei-ict-honour")}</div>
-  <div class="campus-stats">
-    <div class="card campus-stat"><span>Faculty basketball</span><strong>3× champions</strong><p>Mansoura University faculty team: 2019, 2021 and 2022.</p></div>
-    <div class="card campus-stat"><span>IEEE Victoris 2.0</span><strong>1st place</strong><p>Plus Victoris Best Design and IoT Best Design (NTRA).</p></div>
-    <div class="card campus-stat"><span>Huawei HCIA-AI V3.0</span><strong>900 / 1000</strong><p>Successfully passed the HCIA-AI V3.0 mock exam.</p></div>
-  </div>
-</section>
 
 <section id="life" class="section">
   <div class="section-heading"><h2>Off the clock: passing it on.</h2></div>
@@ -834,6 +823,17 @@ def about():
   <div class="card stack-section">
     <div><h2 style="font-size:clamp(2rem,3.6vw,3.2rem);line-height:1;font-weight:400">My go-to toolkit when a problem won’t play ball.</h2></div>
     <div class="stack-groups">{stack}</div>
+  </div>
+</section>
+{school.BLOCK["en"]}
+<section id="campus" class="section">
+  <div class="section-heading"><h2>The part university didn’t grade.</h2></div>
+  <p class="campus-lede body-copy">Outside the lecture hall at Mansoura University, I balled for the faculty basketball team, took 1st place at IEEE Victoris 2.0, and was honoured by the Faculty dean and the Huawei representative at the Huawei ICT Competition.</p>
+  <div class="campus-photos">{slot("Photo slot", "Faculty basketball team", "", "vol-league-team")}{slot("Photo slot", "IEEE Victoris 2.0", "", "ibdaa-mansoura")}{slot("Photo slot", "Honoured by the Faculty dean and the Huawei representative", "", "ammar-huawei-ict-honour")}</div>
+  <div class="campus-stats">
+    <div class="card campus-stat"><span>Faculty basketball</span><strong>3× champions</strong><p>Mansoura University faculty team: 2019, 2021 and 2022.</p></div>
+    <div class="card campus-stat"><span>IEEE Victoris 2.0</span><strong>1st place</strong><p>Plus Victoris Best Design and IoT Best Design (NTRA).</p></div>
+    <div class="card campus-stat"><span>Huawei HCIA-AI V3.0</span><strong>900 / 1000</strong><p>Successfully passed the HCIA-AI V3.0 mock exam.</p></div>
   </div>
 </section>"""
     import letter

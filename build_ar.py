@@ -257,12 +257,7 @@ def home_sections():
 </section>
 
 
-<section id="stack" class="wrap">
-  <div class="card stack-section">
-    <div><h2 class="stack-title">الأدوات اللي أستخدمها يوم المشكلة ترفض تنحل.</h2></div>
-    <div class="stack-list" dir="ltr">{chips}</div>
-  </div>
-</section>
+{__import__("venn").section("ar")}
 
 
 <section id="life" class="section">
@@ -320,26 +315,15 @@ def about():
     h2s = 'style="font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.25;font-weight:400"'
     body = head("نبذة عنّي", "هاردوير بالدراسة، ذكاء اصطناعي بالرسالة، وبزنس بالشخصية.",
                 "مهندس إلكترونيات واتصالات (بكالوريوس) وباحث ماجستير في هندسة الحاسبات. واليوم مهندس بيانات ومدرّس رياضيات خصوصي لطلاب الجامعة، أحوّل البيانات والبحث لمنتجات يستخدمها الناس.") + f"""
-{__import__("venn").section("ar")}
 <section class="wrap">
   <div class="card stack-section">
     <div><h2 {h2s}>الأدوات اللي أستخدمها يوم المشكلة ترفض تنحل.</h2></div>
     <div class="stack-groups">{stack}</div>
   </div>
 </section>
-{school.BLOCK["ar"]}
-<section id="campus" class="section">
-  <div class="section-heading"><h2>الجزء اللي الجامعة ما حطّت عليه درجات.</h2></div>
-  <p class="campus-lede body-copy">في جامعة المنصورة لعبت ويّا فريق كرة السلة حق الكلية، وخذت المركز الأول في IEEE Victoris 2.0، وتكرّمت من عميد الكلية وممثل Huawei في مسابقة Huawei ICT.</p>
-  <div class="campus-photos">{slot("مكان صورة", "فريق كرة السلة حق الكلية", "", "vol-league-team")}{slot("مكان صورة", "IEEE Victoris 2.0", "", "ibdaa-mansoura")}{slot("مكان صورة", "تكريم من عميد الكلية وممثل Huawei", "", "ammar-huawei-ict-honour")}</div>
-  <div class="campus-stats">
-    <div class="card campus-stat"><span>كرة السلة في الكلية</span><strong>بطل 3 مرات</strong><p>فريق الكلية في جامعة المنصورة: 2019 و2021 و2022.</p></div>
-    <div class="card campus-stat"><span>IEEE Victoris 2.0</span><strong>المركز الأول</strong><p>وفوقها Victoris Best Design وIoT Best Design (NTRA).</p></div>
-    <div class="card campus-stat"><span>Huawei HCIA-AI V3.0</span><strong>900 من 1000</strong><p>اجتزت الاختبار التجريبي لشهادة HCIA-AI V3.0 بنجاح.</p></div>
-  </div>
-</section>"""
+"""
     import letter
-    body = body.replace('<section class="section manage-section"', letter.block("ar") + '<section class="section manage-section"', 1)
+    body = body.replace('</section>\n', '</section>\n' + letter.block("ar"), 1)
     w("about", "نبذة عنّي" + SUFFIX, body)
 
 def experience():
@@ -447,7 +431,7 @@ def education():
   </div>
 </section>
 """
-    body += college.BLOCK["ar"]
+    body += f'<section id="campus" class="section">\n  <div class="section-heading"><h2>الجزء اللي الجامعة ما حطّت عليه درجات.</h2></div>\n  <p class="campus-lede body-copy">في جامعة المنصورة لعبت ويّا فريق كرة السلة حق الكلية، وخذت المركز الأول في IEEE Victoris 2.0، وتكرّمت من عميد الكلية وممثل Huawei في مسابقة Huawei ICT.</p>\n  <div class="campus-photos">{slot("مكان صورة", "فريق كرة السلة حق الكلية", "", "vol-league-team")}{slot("مكان صورة", "IEEE Victoris 2.0", "", "ibdaa-mansoura")}{slot("مكان صورة", "تكريم من عميد الكلية وممثل Huawei", "", "ammar-huawei-ict-honour")}</div>\n  <div class="campus-stats">\n    <div class="card campus-stat"><span>كرة السلة في الكلية</span><strong>بطل 3 مرات</strong><p>فريق الكلية في جامعة المنصورة: 2019 و2021 و2022.</p></div>\n    <div class="card campus-stat"><span>IEEE Victoris 2.0</span><strong>المركز الأول</strong><p>وفوقها Victoris Best Design وIoT Best Design (NTRA).</p></div>\n    <div class="card campus-stat"><span>Huawei HCIA-AI V3.0</span><strong>900 من 1000</strong><p>اجتزت الاختبار التجريبي لشهادة HCIA-AI V3.0 بنجاح.</p></div>\n  </div>\n</section>' + college.BLOCK["ar"] + school.BLOCK["ar"]
     w("education", "دراستي" + SUFFIX, body)
 
 def contact():

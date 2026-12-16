@@ -2062,8 +2062,8 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   // إرسال التهنئة
   form.addEventListener('submit',ev=>{ev.preventDefault();ev.stopImmediatePropagation();
     const w={name:$('wName').value.trim(),msg:$('wMsg').value.trim(),email:$('wMail').value.trim(),lang:LANG,t:new Date().toISOString()};
-    if(!w.name||!w.msg)return;if(w.email)w.msg+='\n📧 '+w.email;
-    guest=w.name;seat=(1+Math.floor(Math.random()*3))+'ABCDF'[Math.floor(Math.random()*5)];fillPass();
+    if(!w.name||!w.msg)return;
+    guest=w.name;seat=(1+Math.floor(Math.random()*3))+'ABCDF'[Math.floor(Math.random()*5)];fillPass();w.seat=seat;
     if(CONFIG.wishesApi){fetch(CONFIG.wishesApi,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(w)}).catch(()=>{});}
     const th=$('wThanks');th.textContent=tr('شكرًا '+w.name+'! تهنئتك وصلت لريم 🤍','Thank you, '+w.name+'! Your wishes reached Reem 🤍');th.hidden=false;
     pass.classList.remove('stamped');void pass.offsetWidth;pass.classList.add('stamped');

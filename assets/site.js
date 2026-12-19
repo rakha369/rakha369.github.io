@@ -509,11 +509,11 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=doc
     t=setTimeout(function(){bub.classList.remove('show')},(ms||4200)+(reduce?0:s.length*28))}
   function hop(){body.classList.remove('hop');void body.offsetWidth;body.classList.add('hop')}
   var path=location.pathname.replace(/^\/ar(?=\/)/,'');
-  var lines=AR?{about:["هذي الوظيفة اللي تمشّي أموري.","neutral"],modes:["اختار المود، أنا أتنقّل بين الثلاثة.","side"],projects:["مشاريع جانبية وكبرت. افتح واحد!","laugh"],work:["كل محطة علّمتني صنعة.","think"],cards:["كل شغلة تمرّ على هالثلاث دواير.","think"],contact:["القهوة عليّ. احجز لك موعد!","laugh"],"turning-point":["هذي اللي غيّرت خطتي.","think"],degrees:["بكالوريوس وبعدين ماجستير. الحرّ دبل.","laugh"],campus:["حياة الجامعة كانت نص تعليمي.","side"],"abu-dhabi":["أبوظبي، وين تنبني الثقة.","neutral"],internships:["صيف ٢٠٢٣ كان مزحوم.","laugh"]}
-    :{about:["That's how I pay the bills.","neutral"],modes:["Pick a mode. I switch between all three.","side"],projects:["Side projects that grew up. Open one!","laugh"],work:["Every stop taught me a craft.","think"],cards:["Every task goes through these three circles.","think"],contact:["Coffee's on me. Book a slot!","laugh"],"turning-point":["This one changed my plan.","think"],degrees:["B.Eng, then M.Sc. Twice the heat.","laugh"],campus:["Campus life was half my education.","side"],"abu-dhabi":["Abu Dhabi, where trust is built.","neutral"],internships:["Summer 2023 was busy.","laugh"]};
+  var lines=AR?{about:["هذي الوظيفة اللي تمشّي أموري.","neutral"],modes:["اختار المود، أنا أتنقّل بين الثلاثة.","side"],projects:["مشاريع جانبية وكبرت. افتح واحد!","laugh"],work:["كل محطة علّمتني صنعة.","think"],cards:["كل شغلة تمرّ على هالثلاث دواير.","think"],contact:["القهوة عليّ. احجز لك موعد!","laugh"],"turning-point":["هذي اللي غيّرت خطتي.","think"],degrees:["بكالوريوس وبعدين ماجستير. الحرّ دبل.","laugh"],campus:["حياة الجامعة كانت نص تعليمي.","side"],"abu-dhabi":["أبوظبي، وين تنبني الثقة.","neutral"],internships:["صيف ٢٠٢٣ كان مزحوم.","laugh"],circuit:["انزل وشوف الإشارة تنوّر مسيرتي.","laugh"]}
+    :{about:["That's how I pay the bills.","neutral"],modes:["Pick a mode. I switch between all three.","side"],projects:["Side projects that grew up. Open one!","laugh"],work:["Every stop taught me a craft.","think"],cards:["Every task goes through these three circles.","think"],contact:["Coffee's on me. Book a slot!","laugh"],"turning-point":["This one changed my plan.","think"],degrees:["B.Eng, then M.Sc. Twice the heat.","laugh"],campus:["Campus life was half my education.","side"],"abu-dhabi":["Abu Dhabi, where trust is built.","neutral"],internships:["Summer 2023 was busy.","laugh"],circuit:["Scroll and watch the signal light up my career.","laugh"]};
   /* a second line for each section, said when you come back to it */
-  var again=AR?{about:["الصبح محاضر، والليل رائد أعمال.","side"],modes:["دوس على أي مود وشوف الفرق.","laugh"],projects:["كل مشروع وراه قصة. اختار وحدة.","think"],work:["من الهندسة للبزنس، خطوة خطوة.","neutral"],cards:["ليش؟ وشلون؟ سؤالين يغيّرون كل شي.","think"],contact:["لا تستحي، أرد على الكل.","laugh"],"turning-point":["لولا هاللحظة ما كنت هني.","think"],degrees:["الماجستير لين الحين شغّال.","neutral"],campus:["أحلى ربع كانوا هني.","laugh"],"abu-dhabi":["هني تعلّمت أشتغل وياك مب عندك.","side"],internships:["كل تدريب كان درس جديد.","neutral"]}
-    :{about:["Lecturer by day, entrepreneur by night.","side"],modes:["Tap any mode and see the switch.","laugh"],projects:["Every build has a story. Pick one.","think"],work:["From engineering to business, step by step.","neutral"],cards:["Why and how. Two questions that change everything.","think"],contact:["Don't be shy, I answer everyone.","laugh"],"turning-point":["Without this moment I wouldn't be here.","think"],degrees:["The M.Sc. is still running.","neutral"],campus:["Best crew I ever had.","laugh"],"abu-dhabi":["Here I learned to work with people, not for them.","side"],internships:["Every internship taught me something new.","neutral"]};
+  var again=AR?{about:["الصبح محاضر، والليل رائد أعمال.","side"],modes:["دوس على أي مود وشوف الفرق.","laugh"],projects:["كل مشروع وراه قصة. اختار وحدة.","think"],work:["من الهندسة للبزنس، خطوة خطوة.","neutral"],cards:["ليش؟ وشلون؟ سؤالين يغيّرون كل شي.","think"],contact:["لا تستحي، أرد على الكل.","laugh"],"turning-point":["لولا هاللحظة ما كنت هني.","think"],degrees:["الماجستير لين الحين شغّال.","neutral"],campus:["أحلى ربع كانوا هني.","laugh"],"abu-dhabi":["هني تعلّمت أشتغل وياك مب عندك.","side"],internships:["كل تدريب كان درس جديد.","neutral"],circuit:["كل شريحة محطة شحنتني طاقة.","think"]}
+    :{about:["Lecturer by day, entrepreneur by night.","side"],modes:["Tap any mode and see the switch.","laugh"],projects:["Every build has a story. Pick one.","think"],work:["From engineering to business, step by step.","neutral"],cards:["Why and how. Two questions that change everything.","think"],contact:["Don't be shy, I answer everyone.","laugh"],"turning-point":["Without this moment I wouldn't be here.","think"],degrees:["The M.Sc. is still running.","neutral"],campus:["Best crew I ever had.","laugh"],"abu-dhabi":["Here I learned to work with people, not for them.","side"],internships:["Every internship taught me something new.","neutral"],circuit:["Every chip is a stop that charged me up.","think"]};
   var hello=path.indexOf('/experience')===0?[L("Welcome to my work journey!","حيّاك في رحلة شغلي!"),"laugh"]:path.indexOf('/education')===0?[L("Here's where I studied.","هني درست."),"neutral"]:path.indexOf('/projects')===0?[L("This is one of my favourite builds.","هذا من أحب المشاريع لقلبي."),"laugh"]:[L("Hi, I'm Ammar! Scroll, I'll show you around.","هلا! أنا عمّار. انزل تحت وأنا أفرّجك."),"laugh"];
   /* home page: Ammar steps out of the hero photo on scroll and walks back into it at the top */
   var photo=document.querySelector('.hero-photo'),card=photo&&photo.closest('.hero-card');
@@ -577,8 +577,9 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=doc
   },{passive:true});
   addEventListener('resize',setMx);
   /* each section he reaches, he walks to the other side of the screen and explains it */
-  var seen={},order=Object.keys(lines).map(function(id){return document.getElementById(id)}).filter(Boolean).sort(function(a,b){return a.compareDocumentPosition(b)&4?-1:1});
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting||!on||!out)return;var id=e.target.id,i=order.indexOf(e.target);var wait=walkTo(i%2?'right':'left')||300,ln=!seen[id]?lines[id]:seen[id]===1&&again[id]?again[id]:null;if(ln){seen[id]=(seen[id]||0)+1;setTimeout(function(){say(ln[0],ln[1])},wait)}})},{threshold:.3});order.forEach(function(el){io.observe(el)})}
+  /* wait one tick so sections built by later scripts (the career circuit) are in the page */
+  var seen={},order=[];
+  if('IntersectionObserver' in window)setTimeout(function(){order=Object.keys(lines).map(function(id){return document.getElementById(id)}).filter(Boolean).sort(function(a,b){return a.compareDocumentPosition(b)&4?-1:1});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting||!on||!out)return;var id=e.target.id,i=order.indexOf(e.target);var wait=walkTo(i%2?'right':'left')||300,ln=!seen[id]?lines[id]:seen[id]===1&&again[id]?again[id]:null;if(ln){seen[id]=(seen[id]||0)+1;setTimeout(function(){say(ln[0],ln[1])},wait)}})},{threshold:.3});order.forEach(function(el){io.observe(el)})},0)
   var pokes=AR?[["هيه! تدغدغني.","laugh"],["تبا سيرتي الذاتية؟ تحصّلها فوق.","side"],["همم، شو أبني المرة الياية؟","think"],["أهلين! حيّاك الله.","laugh"]]:[["Hey! That tickles.","laugh"],["Want my CV? Hit Resume up top.","side"],["Hmm, what should I build next?","think"],["Ahlan! Welcome.","laugh"]],pk=0;
   body.addEventListener('click',function(){hop();var p=pokes[pk++%pokes.length];say(p[0],p[1])});
   document.getElementById('m-close').addEventListener('click',function(){on=false;M.classList.remove('in');bub.classList.remove('show');open.style.display='block';if(card){card.classList.remove('m-out');out=false}try{sessionStorage.setItem(KEY,1)}catch(e){}});
@@ -637,4 +638,104 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=doc
       gsap.fromTo(wrap(role,!AR),{autoAlpha:0},{autoAlpha:1,duration:.01,ease:'none',stagger:AR?.09:.022,delay:.3})}
     return function(){done.forEach(function(f){f()})};
   });
+})();
+/* Career circuit (experience page, EN + AR): a tilted circuit board where every job is a chip.
+   The section pins while you scroll, a gold signal runs along the trace from the first job to now,
+   each chip lights up as the signal reaches it, and the panel beside it shows that role.
+   Built from the timeline cards already on the page, so the build scripts need no change.
+   Skipped under reduced motion: the detailed cards below stay as they are. */
+(function(){
+  if(location.pathname.replace(/^\/ar(?=\/)/,'').indexOf('/experience')!==0)return;
+  if(!window.gsap||!window.ScrollTrigger)return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  gsap.registerPlugin(ScrollTrigger);
+  var AR=document.documentElement.lang==='ar';
+  var ENM=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  var ARM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var LOGOS=[[/adipec|أديبك/i,'logo-adipec'],[/amcham/i,'logo-amcham'],[/huawei/i,'logo-huawei'],[/instant software/i,'logo-instant'],[/\(ITI\)|\bITI\b/,'logo-iti'],[/life medical/i,'logo-lifemedical'],[/orange digital|Orange الرقمي/i,'logo-odc'],[/study gate/i,'logo-studygate'],[/nafees/i,'mark-nafees-ai'],[/raktech/i,'mark-raktech-sports']];
+  function txt(el,s){var n=el.querySelector(s);return n?n.textContent.replace(/\s+/g,' ').trim():''}
+  function start(when){
+    var head=when.split(/[–-]/)[0],m=-1,y=(head.match(/\d{4}/)||when.match(/\d{4}/)||[])[0];
+    if(!y)return null;
+    var low=head.toLowerCase();
+    ENM.forEach(function(k,i){if(m<0&&low.indexOf(k)>=0)m=i});
+    ARM.forEach(function(k,i){if(m<0&&head.indexOf(k)>=0)m=i});
+    var lab=head.trim();if(!/\d{4}/.test(lab))lab+=' '+y;
+    return{key:+y*12+Math.max(m,0),label:lab};
+  }
+  var items=[].slice.call(document.querySelectorAll('.timeline .timeline-item')).map(function(el){
+    var when=txt(el,'.when'),s=start(when);if(!s)return null;
+    var role=txt(el,'h3'),org=txt(el,'.org'),first=org.split(' · ')[0],all=role+' '+org,logo=null;
+    LOGOS.forEach(function(l){if(!logo&&l[0].test(all))logo=l[1]});
+    var name=/self-employed|عمل حر|adnec|أدنيك/i.test(first)?role:first;
+    var ini=name.replace(/[^A-Za-z\u0600-\u06FF ]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase();
+    return{el:el,key:s.key,date:s.label,when:when,role:role,org:org,name:name,ini:ini,logo:logo,desc:txt(el,'.desc')};
+  }).filter(Boolean).sort(function(a,b){return a.key-b.key});
+  var N=items.length;if(N<3)return;
+  var host=document.querySelector('.timeline');host=host&&host.closest('section');if(!host)return;
+
+  /* board geometry, in board pixels */
+  var BW=900,CW=300,CH=128,GAP=250,TOP=170,xs=[230,670,450];
+  var pts=items.map(function(it,i){return{x:xs[i%3],y:TOP+i*GAP}});
+  var BH=pts[N-1].y+TOP+200;
+  var d='M'+pts[0].x+' '+(pts[0].y-150),cum=[150],L=150;
+  pts.forEach(function(p,i){
+    if(i===0){d+=' L'+p.x+' '+p.y;return}
+    var q=pts[i-1],mid=(q.y+p.y)/2;
+    d+=' L'+q.x+' '+mid+' L'+p.x+' '+mid+' L'+p.x+' '+p.y;
+    L+=(mid-q.y)+Math.abs(p.x-q.x)+(p.y-mid);cum.push(L);
+  });
+  var deco='';for(var k=0;k<14;k++){var dx=40+((k*137)%820);deco+='<path d="M'+dx+' 0 V'+BH+'"/>'}
+  var vias='';for(k=0;k<70;k++){vias+='<circle cx="'+((k*251)%BW)+'" cy="'+((k*397)%BH)+'" r="'+(3+k%3)+'"/>'}
+
+  var S=document.createElement('section');S.className='circuit';S.id='circuit';
+  S.setAttribute('aria-label',AR?'دائرة المسيرة':'Career circuit');
+  S.innerHTML='<div class="cc-pin"><div class="cc-hud">'
+    +'<p class="cc-kick">'+(AR?'دائرة المسيرة · '+N+' محطة':'Career circuit · '+N+' nodes')+'</p>'
+    +'<h2 class="cc-title">'+(AR?'كل محطة شحنت اللي بعدها.':'Every stop powered the next.')+'</h2>'
+    +'<div class="cc-card" aria-live="polite"><p class="cc-count"></p><p class="cc-date"></p><h3 class="cc-role"></h3><p class="cc-org"></p><p class="cc-desc"></p>'
+    +'<button class="cc-more" type="button">'+(AR?'شوف التفاصيل ↓':'See the details ↓')+'</button></div>'
+    +'<p class="cc-hint">'+(AR?'انزل عشان ترسل الإشارة':'Scroll to send the signal')+'</p></div>'
+    +'<div class="cc-stage" aria-hidden="true"><div class="cc-board" style="width:'+BW+'px;height:'+BH+'px">'
+    +'<svg class="cc-svg" viewBox="0 0 '+BW+' '+BH+'" width="'+BW+'" height="'+BH+'"><g class="cc-deco">'+deco+'</g><g class="cc-vias">'+vias+'</g>'
+    +'<path class="cc-trace" d="'+d+'"/><path class="cc-glow" d="'+d+'"/><circle class="cc-head" r="9"/></svg>'
+    +'<span class="cc-silk">'+(AR?'RAKHA · المسيرة · REV '+new Date().getFullYear():'RAKHA-CAREER · REV '+new Date().getFullYear())+'</span>'
+    +items.map(function(it,i){var p=pts[i];return '<button class="cc-chip" type="button" tabindex="-1" style="left:'+(p.x-CW/2)+'px;top:'+(p.y-CH/2)+'px;width:'+CW+'px;height:'+CH+'px">'
+      +'<span class="cc-ref">U'+(i+1<10?'0':'')+(i+1)+'</span>'
+      +(it.logo?'<img src="/assets/photos/'+it.logo+'.jpg" alt="" loading="lazy">':'<b class="cc-ini">'+it.ini+'</b>')
+      +'<span class="cc-nm"><strong></strong><em></em></span></button>'}).join('')
+    +'</div></div></div>';
+  [].forEach.call(S.querySelectorAll('.cc-chip'),function(c,i){c.querySelector('strong').textContent=items[i].name;c.querySelector('em').textContent=items[i].date});
+  host.parentNode.insertBefore(S,host);
+
+  var board=S.querySelector('.cc-board'),stage=S.querySelector('.cc-stage'),glow=S.querySelector('.cc-glow'),head=S.querySelector('.cc-head'),chips=[].slice.call(S.querySelectorAll('.cc-chip'));
+  var card=S.querySelector('.cc-card'),f={count:S.querySelector('.cc-count'),date:S.querySelector('.cc-date'),role:S.querySelector('.cc-role'),org:S.querySelector('.cc-org'),desc:S.querySelector('.cc-desc')};
+  var PL=glow.getTotalLength();glow.style.strokeDasharray=PL;glow.style.strokeDashoffset=PL;
+  var sc=1,tilt=34,active=-1;
+  function fit(){var w=stage.clientWidth;sc=Math.min(.95,(w-16)/BW*.86);tilt=w<700?24:34}
+  function show(i){
+    if(i===active)return;active=i;var it=items[i];
+    chips.forEach(function(c,j){c.classList.toggle('on',j===i)});
+    gsap.fromTo(card,{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.35,ease:'power2.out',overwrite:true});
+    f.count.textContent=(i+1<10?'0':'')+(i+1)+' / '+(N<10?'0':'')+N;f.date.textContent=it.when;f.role.textContent=it.role;f.org.textContent=it.org;
+    f.desc.textContent=it.desc.length>170?it.desc.slice(0,it.desc.lastIndexOf(' ',165))+'…':it.desc;
+  }
+  function render(p){
+    var x=p*(N-1),i=Math.min(N-2,Math.floor(x)),t=x-i;
+    var y=pts[i].y+(pts[i+1].y-pts[i].y)*t,len=cum[i]+(cum[i+1]-cum[i])*t;
+    board.style.transform='translateX(-50%) rotateX('+tilt+'deg) scale('+sc+') translateY('+(-(y-stage.clientHeight*.42/sc))+'px)';
+    glow.style.strokeDashoffset=PL-len;
+    var h=glow.getPointAtLength(len);head.setAttribute('cx',h.x);head.setAttribute('cy',h.y);
+    chips.forEach(function(c,j){c.classList.toggle('lit',j<=x+.02)});
+    show(Math.round(x));
+  }
+  fit();
+  var st={p:0};
+  gsap.to(st,{p:1,ease:'none',onUpdate:function(){render(st.p)},
+    scrollTrigger:{trigger:S,pin:S.querySelector('.cc-pin'),start:'top top',end:'+='+(N*330),scrub:.7,anticipatePin:1,invalidateOnRefresh:true,onRefresh:function(){fit();render(st.p)}}});
+  render(0);
+  function go(i){var el=items[i].el;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('cc-flash');void el.offsetWidth;el.classList.add('cc-flash')}
+  S.querySelector('.cc-more').addEventListener('click',function(){go(active)});
+  chips.forEach(function(c,i){c.addEventListener('click',function(){go(i)})});
+  ScrollTrigger.refresh();
 })();

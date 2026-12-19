@@ -509,25 +509,33 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=doc
   var hello=path.indexOf('/experience')===0?[L("Welcome to my work journey!","حيّاك في رحلة شغلي!"),"laugh"]:path.indexOf('/education')===0?[L("Here's where I studied.","هني درست."),"neutral"]:path.indexOf('/projects')===0?[L("This is one of my favourite builds.","هذا من أحب المشاريع لقلبي."),"laugh"]:[L("Hi, I'm Ammar! Scroll, I'll show you around.","هلا! أنا عمّار. انزل تحت وأنا أفرّجك."),"laugh"];
   /* home page: Ammar steps out of the hero photo on scroll and walks back into it at the top */
   var photo=document.querySelector('.hero-photo'),card=photo&&photo.closest('.hero-card');
-  var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  /* reduced motion is tiered, not a kill switch: flights and screen-wide walks become short fades */
+  var RQ=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)'),reduce=!!(RQ&&RQ.matches);
+  if(RQ&&RQ.addEventListener)RQ.addEventListener('change',function(e){reduce=e.matches});
   var out=!photo,busy=false,side='right',lastY=window.scrollY,ws=0,tk=0,ASP=541/420;
   if(photo)hello=[L("Ta-da! I just stepped out of my photo. Let me walk you through.","تادا! طلعت من صورتي. تعال أفرّجك على الموقع."),"laugh"];
   function cw(){return document.documentElement.clientWidth}
   function setMx(){M.classList.toggle('left',side==='left');M.style.setProperty('--mx',side==='left'?(-(cw()-M.offsetWidth-20))+'px':'0px')}
-  function snap(fn){M.classList.add('notr');fn();void M.offsetWidth;M.classList.remove('notr')}
+  function snap(fn){if(reduce){fn();return}M.classList.add('notr');fn();void M.offsetWidth;M.classList.remove('notr')}
   function dockR(){var w=M.offsetWidth,h=w*ASP;return{x:side==='left'?10:cw()-10-w,y:innerHeight-h,w:w}}
   function photoR(){var r=photo.getBoundingClientRect(),w=r.width*.86,h=w*ASP;if(h>r.height*.97){h=r.height*.97;w=h/ASP}return{x:r.left+(r.width-w)/2,y:r.bottom-h-3,w:w}}
+  /* the photo-to-corner flight: one GSAP timeline, transform + opacity only, played forward to step out and reversed to step back in */
   function fly(a,b,back,done){
+    if(reduce||!window.gsap){done();return}
     var im=new Image();im.src='/assets/mascot/m_body.png';im.alt='';im.className='m-fly';im.style.width=a.w+'px';document.body.appendChild(im);
-    if(reduce||!im.animate){im.remove();done();return}
-    var s=b.w/a.w,T=function(x,y,k,r){return 'translate('+x+'px,'+y+'px) scale('+k+') rotate('+(r||0)+'deg)'};
-    var an=im.animate([
-      {transform:T(a.x,a.y,1),opacity:0,filter:'brightness(2.4)'},
-      {transform:T(a.x,a.y-16,1.05),opacity:1,filter:'brightness(1)',offset:.25},
-      {transform:T((a.x+b.x)/2,Math.min(a.y,b.y)-140,(1+s)/2,b.x>a.x?4:-4),offset:.62},
-      {transform:T(b.x,b.y,s),opacity:1,filter:'brightness(1)'}
-    ],{duration:1500,easing:'cubic-bezier(.45,0,.3,1)',fill:'forwards',direction:back?'reverse':'normal'});
-    var end=false,fin=function(){if(end)return;end=true;im.remove();done()};an.onfinish=fin;setTimeout(fin,1650);
+    var tl,end=false,fin=function(){if(end)return;end=true;tl.kill();im.remove();done()};
+    var s=b.w/a.w,peak=Math.min(a.y,b.y)-140;
+    tl=gsap.timeline({paused:true,onComplete:back?null:fin,onReverseComplete:back?fin:null});
+    tl.set(im,{x:a.x,y:a.y,scale:1,rotation:0,autoAlpha:0,transformOrigin:'0 0'})
+      .to(im,{y:a.y-16,scale:1.05,autoAlpha:1,duration:.35,ease:'back.out(1.7)'})
+      .addLabel('go')
+      .to(im,{x:b.x,scale:s,duration:1.1,ease:'power2.inOut'},'go')
+      .to(im,{y:peak,duration:.5,ease:'power2.out'},'go')
+      .to(im,{y:b.y,duration:.6,ease:'power2.in'},'go+=0.5')
+      .to(im,{rotation:b.x>a.x?4:-4,duration:.55,ease:'sine.inOut',yoyo:true,repeat:1},'go');
+    M._tl=tl;
+    if(back)tl.progress(1).reverse();else tl.play();
+    setTimeout(fin,(tl.duration()+.4)*1000);
   }
   function emerge(stay){
     if(busy||out||!on)return;busy=true;side='right';setMx();
@@ -539,7 +547,9 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=doc
     var from=dockR();snap(function(){M.classList.remove('in')});
     fly(photoR(),from,true,function(){card.classList.remove('m-out');out=false;busy=false;side='right';setMx();if(window.scrollY>60)emerge()});
   }
-  function walkTo(s){if(s===side||busy||!out)return false;bub.classList.remove('show');side=s;M.classList.add('trek');setMx();clearTimeout(tk);tk=setTimeout(function(){M.classList.remove('trek')},1150);return true}
+  function walkTo(s){if(s===side||busy||!out)return false;bub.classList.remove('show');side=s;
+    if(reduce){M.classList.remove('in');setTimeout(function(){setMx();M.classList.add('in')},160);return true}
+    M.classList.add('trek');setMx();clearTimeout(tk);tk=setTimeout(function(){M.classList.remove('trek')},1150);return true}
   addEventListener('scroll',function(){
     var y=window.scrollY;
     if(photo&&on){if(y>60&&!out)emerge();else if(y<20&&lastY>=20&&out)goHome()}

@@ -49,6 +49,11 @@ def page(slug, title, body, desc="عمّار ياسر رخا: مهندس بيا�
 </main>
 {site_footer("ar", foot, slug == "")}
 </div>
+<div id="mascot" aria-live="polite">
+  <div id="m-bub"><button id="m-close" type="button" aria-label="خبّي عمّار">×</button><img id="m-face" src="/assets/mascot/m_neutral.png" alt="" width="52" height="52"><span id="m-txt"></span></div>
+  <button id="m-body" type="button" aria-label="عمّار، مرشدك في الموقع. دوس عليه يسلّم عليك"><img src="/assets/mascot/m_body.png" alt="عمّار ومكتّف إيدينه"></button>
+</div>
+<button id="m-open" type="button" aria-label="رجّع عمّار"><img src="/assets/mascot/m_laugh.png" alt=""></button>
 {__import__("letter").modal("ar", RESUME)}
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>

@@ -494,22 +494,24 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=doc
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!m.hidden)close();});
 })();
 
-/* mascot guide (EN only) */
+/* mascot guide (EN + AR) */
 (function(){
   var M=document.getElementById('mascot');if(!M)return;
+  var AR=document.documentElement.lang==='ar',L=function(en,ar){return AR?ar:en};
   var bub=document.getElementById('m-bub'),face=document.getElementById('m-face'),txt=document.getElementById('m-txt'),body=document.getElementById('m-body'),open=document.getElementById('m-open');
   var on=true,t=0,KEY='mascotHidden';
   try{if(sessionStorage.getItem(KEY))on=false}catch(e){}
   function say(s,f,ms){if(!on)return;face.src='/assets/mascot/m_'+(f||'neutral')+'.png';txt.textContent=s;bub.classList.add('show');clearTimeout(t);t=setTimeout(function(){bub.classList.remove('show')},ms||4200)}
   function hop(){body.classList.remove('hop');void body.offsetWidth;body.classList.add('hop')}
-  var path=location.pathname;
-  var lines={about:["That's how I pay the bills.","neutral"],modes:["Pick a mode. I switch between all three.","side"],projects:["Side projects that grew up. Open one!","laugh"],work:["Every stop taught me a craft.","think"],cards:["Every task goes through these three circles.","think"],contact:["Coffee's on me. Book a slot!","laugh"],"turning-point":["This one changed my plan.","think"],degrees:["B.Eng, then M.Sc. Twice the heat.","laugh"],campus:["Campus life was half my education.","side"],"abu-dhabi":["Abu Dhabi, where trust is built.","neutral"],internships:["Summer 2023 was busy.","laugh"]};
-  var hello=path.indexOf('/experience')===0?["Welcome to my work journey!","laugh"]:path.indexOf('/education')===0?["Here's where I studied.","neutral"]:path.indexOf('/projects')===0?["This is one of my favourite builds.","laugh"]:["Hi, I'm Ammar! Scroll, I'll show you around.","laugh"];
+  var path=location.pathname.replace(/^\/ar(?=\/)/,'');
+  var lines=AR?{about:["هذي الوظيفة اللي تمشّي أموري.","neutral"],modes:["اختار المود، أنا أتنقّل بين الثلاثة.","side"],projects:["مشاريع جانبية وكبرت. افتح واحد!","laugh"],work:["كل محطة علّمتني صنعة.","think"],cards:["كل شغلة تمرّ على هالثلاث دواير.","think"],contact:["القهوة عليّ. احجز لك موعد!","laugh"],"turning-point":["هذي اللي غيّرت خطتي.","think"],degrees:["بكالوريوس وبعدين ماجستير. الحرّ دبل.","laugh"],campus:["حياة الجامعة كانت نص تعليمي.","side"],"abu-dhabi":["أبوظبي، وين تنبني الثقة.","neutral"],internships:["صيف ٢٠٢٣ كان مزحوم.","laugh"]}
+    :{about:["That's how I pay the bills.","neutral"],modes:["Pick a mode. I switch between all three.","side"],projects:["Side projects that grew up. Open one!","laugh"],work:["Every stop taught me a craft.","think"],cards:["Every task goes through these three circles.","think"],contact:["Coffee's on me. Book a slot!","laugh"],"turning-point":["This one changed my plan.","think"],degrees:["B.Eng, then M.Sc. Twice the heat.","laugh"],campus:["Campus life was half my education.","side"],"abu-dhabi":["Abu Dhabi, where trust is built.","neutral"],internships:["Summer 2023 was busy.","laugh"]};
+  var hello=path.indexOf('/experience')===0?[L("Welcome to my work journey!","حيّاك في رحلة شغلي!"),"laugh"]:path.indexOf('/education')===0?[L("Here's where I studied.","هني درست."),"neutral"]:path.indexOf('/projects')===0?[L("This is one of my favourite builds.","هذا من أحب المشاريع لقلبي."),"laugh"]:[L("Hi, I'm Ammar! Scroll, I'll show you around.","هلا! أنا عمّار. انزل تحت وأنا أفرّجك."),"laugh"];
   /* home page: Ammar steps out of the hero photo on scroll and walks back into it at the top */
   var photo=document.querySelector('.hero-photo'),card=photo&&photo.closest('.hero-card');
   var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
   var out=!photo,busy=false,side='right',lastY=window.scrollY,ws=0,tk=0,ASP=541/420;
-  if(photo)hello=["Ta-da! I just stepped out of my photo. Let me walk you through.","laugh"];
+  if(photo)hello=[L("Ta-da! I just stepped out of my photo. Let me walk you through.","تادا! طلعت من صورتي. تعال أفرّجك على الموقع."),"laugh"];
   function cw(){return document.documentElement.clientWidth}
   function setMx(){M.classList.toggle('left',side==='left');M.style.setProperty('--mx',side==='left'?(-(cw()-M.offsetWidth-20))+'px':'0px')}
   function snap(fn){M.classList.add('notr');fn();void M.offsetWidth;M.classList.remove('notr')}
@@ -547,11 +549,11 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=doc
   /* each section he reaches, he walks to the other side of the screen and explains it */
   var seen={},order=Object.keys(lines).map(function(id){return document.getElementById(id)}).filter(Boolean).sort(function(a,b){return a.compareDocumentPosition(b)&4?-1:1});
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting||!on||!out)return;var id=e.target.id,i=order.indexOf(e.target);var moved=walkTo(i%2?'right':'left');if(!seen[id]){seen[id]=1;setTimeout(function(){say(lines[id][0],lines[id][1])},moved?1150:300)}})},{threshold:.3});order.forEach(function(el){io.observe(el)})}
-  var pokes=[["Hey! That tickles.","laugh"],["Want my CV? Hit Resume up top.","side"],["Hmm, what should I build next?","think"],["Ahlan! Welcome.","laugh"]],pk=0;
+  var pokes=AR?[["هيه! تدغدغني.","laugh"],["تبا سيرتي الذاتية؟ تحصّلها فوق.","side"],["همم، شو أبني المرة الياية؟","think"],["أهلين! حيّاك الله.","laugh"]]:[["Hey! That tickles.","laugh"],["Want my CV? Hit Resume up top.","side"],["Hmm, what should I build next?","think"],["Ahlan! Welcome.","laugh"]],pk=0;
   body.addEventListener('click',function(){hop();var p=pokes[pk++%pokes.length];say(p[0],p[1])});
   document.getElementById('m-close').addEventListener('click',function(){on=false;M.classList.remove('in');bub.classList.remove('show');open.style.display='block';if(card){card.classList.remove('m-out');out=false}try{sessionStorage.setItem(KEY,1)}catch(e){}});
-  open.addEventListener('click',function(){on=true;open.style.display='none';try{sessionStorage.removeItem(KEY)}catch(e){}if(photo&&!out){emerge(true);return}M.classList.add('in');say("I'm back!","laugh")});
+  open.addEventListener('click',function(){on=true;open.style.display='none';try{sessionStorage.removeItem(KEY)}catch(e){}if(photo&&!out){emerge(true);return}M.classList.add('in');say(L("I'm back!","رجعت!"),"laugh")});
   if(!on){open.style.display='block';return}
-  if(photo){if(window.scrollY>60){card.classList.add('m-out');out=true;setTimeout(function(){M.classList.add('in');setTimeout(function(){hop();say("I'm out of my photo and walking the page with you.","laugh",5200)},900)},600)}return}
+  if(photo){if(window.scrollY>60){card.classList.add('m-out');out=true;setTimeout(function(){M.classList.add('in');setTimeout(function(){hop();say(L("I'm out of my photo and walking the page with you.","طلعت من صورتي وأمشي وياك في الصفحة."),"laugh",5200)},900)},600)}return}
   setTimeout(function(){M.classList.add('in');setTimeout(function(){hop();say(hello[0],hello[1],5200)},900)},1200);
 })();

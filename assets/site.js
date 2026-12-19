@@ -505,12 +505,54 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=doc
   var path=location.pathname;
   var lines={about:["That's how I pay the bills.","neutral"],modes:["Pick a mode. I switch between all three.","side"],projects:["Side projects that grew up. Open one!","laugh"],work:["Every stop taught me a craft.","think"],cards:["Every task goes through these three circles.","think"],contact:["Coffee's on me. Book a slot!","laugh"],"turning-point":["This one changed my plan.","think"],degrees:["B.Eng, then M.Sc. Twice the heat.","laugh"],campus:["Campus life was half my education.","side"],"abu-dhabi":["Abu Dhabi, where trust is built.","neutral"],internships:["Summer 2023 was busy.","laugh"]};
   var hello=path.indexOf('/experience')===0?["Welcome to my work journey!","laugh"]:path.indexOf('/education')===0?["Here's where I studied.","neutral"]:path.indexOf('/projects')===0?["This is one of my favourite builds.","laugh"]:["Hi, I'm Ammar! Scroll, I'll show you around.","laugh"];
-  var seen={};
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.id;if(e.isIntersecting&&!seen[id]){seen[id]=1;say(lines[id][0],lines[id][1])}})},{threshold:.3});Object.keys(lines).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})}
+  /* home page: Ammar steps out of the hero photo on scroll and walks back into it at the top */
+  var photo=document.querySelector('.hero-photo'),card=photo&&photo.closest('.hero-card');
+  var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var out=!photo,busy=false,side='right',lastY=window.scrollY,ws=0,tk=0,ASP=541/420;
+  if(photo)hello=["Ta-da! I just stepped out of my photo. Let me walk you through.","laugh"];
+  function cw(){return document.documentElement.clientWidth}
+  function setMx(){M.classList.toggle('left',side==='left');M.style.setProperty('--mx',side==='left'?(-(cw()-M.offsetWidth-20))+'px':'0px')}
+  function snap(fn){M.classList.add('notr');fn();void M.offsetWidth;M.classList.remove('notr')}
+  function dockR(){var w=M.offsetWidth,h=w*ASP;return{x:side==='left'?10:cw()-10-w,y:innerHeight-h,w:w}}
+  function photoR(){var r=photo.getBoundingClientRect(),w=r.width*.86,h=w*ASP;if(h>r.height*.97){h=r.height*.97;w=h/ASP}return{x:r.left+(r.width-w)/2,y:r.bottom-h-3,w:w}}
+  function fly(a,b,back,done){
+    var im=new Image();im.src='/assets/mascot/m_body.png';im.alt='';im.className='m-fly';im.style.width=a.w+'px';document.body.appendChild(im);
+    if(reduce||!im.animate){im.remove();done();return}
+    var s=b.w/a.w,T=function(x,y,k,r){return 'translate('+x+'px,'+y+'px) scale('+k+') rotate('+(r||0)+'deg)'};
+    var an=im.animate([
+      {transform:T(a.x,a.y,1),opacity:0,filter:'brightness(2.4)'},
+      {transform:T(a.x,a.y-16,1.05,-3),opacity:1,filter:'brightness(1)',offset:.25},
+      {transform:T((a.x+b.x)/2,Math.min(a.y,b.y)-140,(1+s)/2,b.x>a.x?12:-12),offset:.62},
+      {transform:T(b.x,b.y,s),opacity:1,filter:'brightness(1)'}
+    ],{duration:1500,easing:'cubic-bezier(.45,0,.3,1)',fill:'forwards',direction:back?'reverse':'normal'});
+    var end=false,fin=function(){if(end)return;end=true;im.remove();done()};an.onfinish=fin;setTimeout(fin,1650);
+  }
+  function emerge(stay){
+    if(busy||out||!on)return;busy=true;side='right';setMx();
+    card.classList.add('m-out');
+    fly(photoR(),dockR(),false,function(){snap(function(){M.classList.add('in')});out=true;busy=false;hop();say(hello[0],hello[1],5600);if(!stay&&window.scrollY<20)goHome()});
+  }
+  function goHome(){
+    if(busy||!out||!photo)return;busy=true;bub.classList.remove('show');
+    var from=dockR();snap(function(){M.classList.remove('in')});
+    fly(photoR(),from,true,function(){card.classList.remove('m-out');out=false;busy=false;side='right';setMx();if(window.scrollY>60)emerge()});
+  }
+  function walkTo(s){if(s===side||busy||!out)return false;bub.classList.remove('show');side=s;M.classList.add('trek');setMx();clearTimeout(tk);tk=setTimeout(function(){M.classList.remove('trek')},1150);return true}
+  addEventListener('scroll',function(){
+    var y=window.scrollY;
+    if(on){M.classList.add('walk');clearTimeout(ws);ws=setTimeout(function(){M.classList.remove('walk')},260)}
+    if(photo&&on){if(y>60&&!out)emerge();else if(y<20&&lastY>=20&&out)goHome()}
+    lastY=y;
+  },{passive:true});
+  addEventListener('resize',setMx);
+  /* each section he reaches, he walks to the other side of the screen and explains it */
+  var seen={},order=Object.keys(lines).map(function(id){return document.getElementById(id)}).filter(Boolean).sort(function(a,b){return a.compareDocumentPosition(b)&4?-1:1});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting||!on||!out)return;var id=e.target.id,i=order.indexOf(e.target);var moved=walkTo(i%2?'right':'left');if(!seen[id]){seen[id]=1;setTimeout(function(){say(lines[id][0],lines[id][1])},moved?1150:300)}})},{threshold:.3});order.forEach(function(el){io.observe(el)})}
   var pokes=[["Hey! That tickles.","laugh"],["Want my CV? Hit Resume up top.","side"],["Hmm, what should I build next?","think"],["Ahlan! Welcome.","laugh"]],pk=0;
   body.addEventListener('click',function(){hop();var p=pokes[pk++%pokes.length];say(p[0],p[1])});
-  document.getElementById('m-close').addEventListener('click',function(){on=false;M.classList.remove('in');bub.classList.remove('show');open.style.display='block';try{sessionStorage.setItem(KEY,1)}catch(e){}});
-  open.addEventListener('click',function(){on=true;open.style.display='none';M.classList.add('in');try{sessionStorage.removeItem(KEY)}catch(e){}say("I'm back!","laugh")});
+  document.getElementById('m-close').addEventListener('click',function(){on=false;M.classList.remove('in');bub.classList.remove('show');open.style.display='block';if(card){card.classList.remove('m-out');out=false}try{sessionStorage.setItem(KEY,1)}catch(e){}});
+  open.addEventListener('click',function(){on=true;open.style.display='none';try{sessionStorage.removeItem(KEY)}catch(e){}if(photo&&!out){emerge(true);return}M.classList.add('in');say("I'm back!","laugh")});
   if(!on){open.style.display='block';return}
+  if(photo){if(window.scrollY>60){card.classList.add('m-out');out=true;setTimeout(function(){M.classList.add('in');setTimeout(function(){hop();say("I'm out of my photo and walking the page with you.","laugh",5200)},900)},600)}return}
   setTimeout(function(){M.classList.add('in');setTimeout(function(){hop();say(hello[0],hello[1],5200)},900)},1200);
 })();

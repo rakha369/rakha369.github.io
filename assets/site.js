@@ -521,8 +521,8 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=doc
     var s=b.w/a.w,T=function(x,y,k,r){return 'translate('+x+'px,'+y+'px) scale('+k+') rotate('+(r||0)+'deg)'};
     var an=im.animate([
       {transform:T(a.x,a.y,1),opacity:0,filter:'brightness(2.4)'},
-      {transform:T(a.x,a.y-16,1.05,-3),opacity:1,filter:'brightness(1)',offset:.25},
-      {transform:T((a.x+b.x)/2,Math.min(a.y,b.y)-140,(1+s)/2,b.x>a.x?12:-12),offset:.62},
+      {transform:T(a.x,a.y-16,1.05),opacity:1,filter:'brightness(1)',offset:.25},
+      {transform:T((a.x+b.x)/2,Math.min(a.y,b.y)-140,(1+s)/2,b.x>a.x?4:-4),offset:.62},
       {transform:T(b.x,b.y,s),opacity:1,filter:'brightness(1)'}
     ],{duration:1500,easing:'cubic-bezier(.45,0,.3,1)',fill:'forwards',direction:back?'reverse':'normal'});
     var end=false,fin=function(){if(end)return;end=true;im.remove();done()};an.onfinish=fin;setTimeout(fin,1650);
@@ -540,7 +540,6 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=doc
   function walkTo(s){if(s===side||busy||!out)return false;bub.classList.remove('show');side=s;M.classList.add('trek');setMx();clearTimeout(tk);tk=setTimeout(function(){M.classList.remove('trek')},1150);return true}
   addEventListener('scroll',function(){
     var y=window.scrollY;
-    if(on){M.classList.add('walk');clearTimeout(ws);ws=setTimeout(function(){M.classList.remove('walk')},260)}
     if(photo&&on){if(y>60&&!out)emerge();else if(y<20&&lastY>=20&&out)goHome()}
     lastY=y;
   },{passive:true});

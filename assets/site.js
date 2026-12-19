@@ -493,3 +493,24 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=doc
   });
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!m.hidden)close();});
 })();
+
+/* mascot guide (EN only) */
+(function(){
+  var M=document.getElementById('mascot');if(!M)return;
+  var bub=document.getElementById('m-bub'),face=document.getElementById('m-face'),txt=document.getElementById('m-txt'),body=document.getElementById('m-body'),open=document.getElementById('m-open');
+  var on=true,t=0,KEY='mascotHidden';
+  try{if(sessionStorage.getItem(KEY))on=false}catch(e){}
+  function say(s,f,ms){if(!on)return;face.src='/assets/mascot/m_'+(f||'neutral')+'.png';txt.textContent=s;bub.classList.add('show');clearTimeout(t);t=setTimeout(function(){bub.classList.remove('show')},ms||4200)}
+  function hop(){body.classList.remove('hop');void body.offsetWidth;body.classList.add('hop')}
+  var path=location.pathname;
+  var lines={about:["That's how I pay the bills.","neutral"],modes:["Pick a mode. I switch between all three.","side"],projects:["Side projects that grew up. Open one!","laugh"],work:["Every stop taught me a craft.","think"],cards:["Every task goes through these three circles.","think"],contact:["Coffee's on me. Book a slot!","laugh"],"turning-point":["This one changed my plan.","think"],degrees:["B.Eng, then M.Sc. Twice the heat.","laugh"],campus:["Campus life was half my education.","side"],"abu-dhabi":["Abu Dhabi, where trust is built.","neutral"],internships:["Summer 2023 was busy.","laugh"]};
+  var hello=path.indexOf('/experience')===0?["Welcome to my work journey!","laugh"]:path.indexOf('/education')===0?["Here's where I studied.","neutral"]:path.indexOf('/projects')===0?["This is one of my favourite builds.","laugh"]:["Hi, I'm Ammar! Scroll, I'll show you around.","laugh"];
+  var seen={};
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var id=e.target.id;if(e.isIntersecting&&!seen[id]){seen[id]=1;say(lines[id][0],lines[id][1])}})},{threshold:.3});Object.keys(lines).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})}
+  var pokes=[["Hey! That tickles.","laugh"],["Want my CV? Hit Resume up top.","side"],["Hmm, what should I build next?","think"],["Ahlan! Welcome.","laugh"]],pk=0;
+  body.addEventListener('click',function(){hop();var p=pokes[pk++%pokes.length];say(p[0],p[1])});
+  document.getElementById('m-close').addEventListener('click',function(){on=false;M.classList.remove('in');bub.classList.remove('show');open.style.display='block';try{sessionStorage.setItem(KEY,1)}catch(e){}});
+  open.addEventListener('click',function(){on=true;open.style.display='none';M.classList.add('in');try{sessionStorage.removeItem(KEY)}catch(e){}say("I'm back!","laugh")});
+  if(!on){open.style.display='block';return}
+  setTimeout(function(){M.classList.add('in');setTimeout(function(){hop();say(hello[0],hello[1],5200)},900)},1200);
+})();

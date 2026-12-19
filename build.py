@@ -73,6 +73,11 @@ def page(slug, title, body, desc="Ammar Yasser Rakha: Data Engineer, university 
 </main>
 {site_footer("en", foot, slug == "")}
 </div>
+<div id="mascot" aria-live="polite">
+  <div id="m-bub"><button id="m-close" type="button" aria-label="Hide Ammar">×</button><img id="m-face" src="/assets/mascot/m_neutral.png" alt="" width="52" height="52"><span id="m-txt"></span></div>
+  <button id="m-body" type="button" aria-label="Ammar, your guide. Click to say hi"><img src="/assets/mascot/m_body.png" alt="Ammar with arms crossed"></button>
+</div>
+<button id="m-open" type="button" aria-label="Show Ammar again"><img src="/assets/mascot/m_laugh.png" alt=""></button>
 {__import__("letter").modal("en", RESUME)}
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>

@@ -1466,3 +1466,9 @@ html[lang=ar] #m-bub{font-size:16px;line-height:1.5}
 body.hr-open #mascot,body.hr-open #m-open{display:none}
 
 @keyframes mhop{30%{transform:translateY(-24px) rotate(3deg)}60%{transform:translateY(0) scale(1.04,.96)}}
+
+/* text in motion */
+.tx-w{display:inline-block}
+.tx-typing::after{content:"";display:inline-block;width:.07em;height:.85em;background:currentColor;margin-inline-start:.08em;vertical-align:-.06em;animation:txblink .7s steps(1) infinite}
+@keyframes txblink{50%{opacity:0}}
+#mascot.quick{transition-duration:.5s}

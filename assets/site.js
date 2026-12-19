@@ -501,11 +501,19 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=doc
   var bub=document.getElementById('m-bub'),face=document.getElementById('m-face'),txt=document.getElementById('m-txt'),body=document.getElementById('m-body'),open=document.getElementById('m-open');
   var on=true,t=0,KEY='mascotHidden';
   try{if(sessionStorage.getItem(KEY))on=false}catch(e){}
-  function say(s,f,ms){if(!on)return;face.src='/assets/mascot/m_'+(f||'neutral')+'.png';txt.textContent=s;bub.classList.add('show');clearTimeout(t);t=setTimeout(function(){bub.classList.remove('show')},ms||4200)}
+  /* speech is typed out letter by letter; screen readers get the whole line at once from a hidden live span */
+  var sr=document.createElement('span'),ty=0;sr.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+  M.removeAttribute('aria-live');sr.setAttribute('aria-live','polite');txt.setAttribute('aria-hidden','true');bub.appendChild(sr);
+  function say(s,f,ms){if(!on)return;face.src='/assets/mascot/m_'+(f||'neutral')+'.png';sr.textContent=s;bub.classList.add('show');clearInterval(ty);clearTimeout(t);
+    var n=0,step=AR?2:1;if(reduce){txt.textContent=s}else{txt.textContent='';ty=setInterval(function(){n+=step;txt.textContent=s.slice(0,n);if(n>=s.length)clearInterval(ty)},28)}
+    t=setTimeout(function(){bub.classList.remove('show')},(ms||4200)+(reduce?0:s.length*28))}
   function hop(){body.classList.remove('hop');void body.offsetWidth;body.classList.add('hop')}
   var path=location.pathname.replace(/^\/ar(?=\/)/,'');
   var lines=AR?{about:["هذي الوظيفة اللي تمشّي أموري.","neutral"],modes:["اختار المود، أنا أتنقّل بين الثلاثة.","side"],projects:["مشاريع جانبية وكبرت. افتح واحد!","laugh"],work:["كل محطة علّمتني صنعة.","think"],cards:["كل شغلة تمرّ على هالثلاث دواير.","think"],contact:["القهوة عليّ. احجز لك موعد!","laugh"],"turning-point":["هذي اللي غيّرت خطتي.","think"],degrees:["بكالوريوس وبعدين ماجستير. الحرّ دبل.","laugh"],campus:["حياة الجامعة كانت نص تعليمي.","side"],"abu-dhabi":["أبوظبي، وين تنبني الثقة.","neutral"],internships:["صيف ٢٠٢٣ كان مزحوم.","laugh"]}
     :{about:["That's how I pay the bills.","neutral"],modes:["Pick a mode. I switch between all three.","side"],projects:["Side projects that grew up. Open one!","laugh"],work:["Every stop taught me a craft.","think"],cards:["Every task goes through these three circles.","think"],contact:["Coffee's on me. Book a slot!","laugh"],"turning-point":["This one changed my plan.","think"],degrees:["B.Eng, then M.Sc. Twice the heat.","laugh"],campus:["Campus life was half my education.","side"],"abu-dhabi":["Abu Dhabi, where trust is built.","neutral"],internships:["Summer 2023 was busy.","laugh"]};
+  /* a second line for each section, said when you come back to it */
+  var again=AR?{about:["الصبح محاضر، والليل رائد أعمال.","side"],modes:["دوس على أي مود وشوف الفرق.","laugh"],projects:["كل مشروع وراه قصة. اختار وحدة.","think"],work:["من الهندسة للبزنس، خطوة خطوة.","neutral"],cards:["ليش؟ وشلون؟ سؤالين يغيّرون كل شي.","think"],contact:["لا تستحي، أرد على الكل.","laugh"],"turning-point":["لولا هاللحظة ما كنت هني.","think"],degrees:["الماجستير لين الحين شغّال.","neutral"],campus:["أحلى ربع كانوا هني.","laugh"],"abu-dhabi":["هني تعلّمت أشتغل وياك مب عندك.","side"],internships:["كل تدريب كان درس جديد.","neutral"]}
+    :{about:["Lecturer by day, entrepreneur by night.","side"],modes:["Tap any mode and see the switch.","laugh"],projects:["Every build has a story. Pick one.","think"],work:["From engineering to business, step by step.","neutral"],cards:["Why and how. Two questions that change everything.","think"],contact:["Don't be shy, I answer everyone.","laugh"],"turning-point":["Without this moment I wouldn't be here.","think"],degrees:["The M.Sc. is still running.","neutral"],campus:["Best crew I ever had.","laugh"],"abu-dhabi":["Here I learned to work with people, not for them.","side"],internships:["Every internship taught me something new.","neutral"]};
   var hello=path.indexOf('/experience')===0?[L("Welcome to my work journey!","حيّاك في رحلة شغلي!"),"laugh"]:path.indexOf('/education')===0?[L("Here's where I studied.","هني درست."),"neutral"]:path.indexOf('/projects')===0?[L("This is one of my favourite builds.","هذا من أحب المشاريع لقلبي."),"laugh"]:[L("Hi, I'm Ammar! Scroll, I'll show you around.","هلا! أنا عمّار. انزل تحت وأنا أفرّجك."),"laugh"];
   /* home page: Ammar steps out of the hero photo on scroll and walks back into it at the top */
   var photo=document.querySelector('.hero-photo'),card=photo&&photo.closest('.hero-card');
@@ -547,18 +555,30 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=doc
     var from=dockR();snap(function(){M.classList.remove('in')});
     fly(photoR(),from,true,function(){card.classList.remove('m-out');out=false;busy=false;side='right';setMx();if(window.scrollY>60)emerge()});
   }
-  function walkTo(s){if(s===side||busy||!out)return false;bub.classList.remove('show');side=s;
-    if(reduce){M.classList.remove('in');setTimeout(function(){setMx();M.classList.add('in')},160);return true}
-    M.classList.add('trek');setMx();clearTimeout(tk);tk=setTimeout(function(){M.classList.remove('trek')},1150);return true}
+  /* he crosses the screen a different way each time: walk, jump, skate, or duck out and pop up on the other side.
+     Returns how long to wait before he talks (0 = he didn't move). */
+  var moves=['walk','jump','skate','duck'],lastMove='walk';
+  function walkTo(s){if(s===side||busy||!out)return 0;bub.classList.remove('show');
+    if(reduce){side=s;M.classList.remove('in');setTimeout(function(){setMx();M.classList.add('in')},160);return 400}
+    var g=window.gsap,opts=moves.filter(function(m){return m!==lastMove&&(g||m==='walk'||m==='duck')}),mv=opts[Math.random()*opts.length|0]||'walk',dir=s==='left'?-1:1;lastMove=mv;
+    if(mv==='duck'){M.classList.add('quick');M.classList.remove('in');setTimeout(function(){side=s;snap(setMx);M.classList.add('in');setTimeout(function(){M.classList.remove('quick')},560)},540);return 1150}
+    side=s;setMx();
+    if(mv==='walk'){M.classList.add('trek');clearTimeout(tk);tk=setTimeout(function(){M.classList.remove('trek')},1150)}
+    else if(mv==='jump'){g.timeline().to(body,{y:-110,rotation:8*dir,duration:.55,ease:'power2.out'}).to(body,{y:0,rotation:0,duration:.5,ease:'power2.in'}).to(body,{scaleY:.95,duration:.08,yoyo:true,repeat:1,transformOrigin:'50% 100%'})}
+    else{g.timeline().to(body,{rotation:7*dir,x:-12*dir,duration:.3,ease:'power2.out'}).to(body,{rotation:0,x:0,duration:.45,ease:'back.out(2)'},'+=.4')}
+    return 1150}
+  /* if you stop scrolling for a while, he nudges you once */
+  var idle=0,nudged=false;
+  function armIdle(){clearTimeout(idle);if(nudged)return;idle=setTimeout(function(){if(on&&out&&!busy&&!bub.classList.contains('show')){nudged=true;hop();say(L("Psst… there's more below.","تراه في أشياء أكثر تحت، كمّل."),"side")}else armIdle()},15000)}
   addEventListener('scroll',function(){
-    var y=window.scrollY;
+    var y=window.scrollY;armIdle();
     if(photo&&on){if(y>60&&!out)emerge();else if(y<20&&lastY>=20&&out)goHome()}
     lastY=y;
   },{passive:true});
   addEventListener('resize',setMx);
   /* each section he reaches, he walks to the other side of the screen and explains it */
   var seen={},order=Object.keys(lines).map(function(id){return document.getElementById(id)}).filter(Boolean).sort(function(a,b){return a.compareDocumentPosition(b)&4?-1:1});
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting||!on||!out)return;var id=e.target.id,i=order.indexOf(e.target);var moved=walkTo(i%2?'right':'left');if(!seen[id]){seen[id]=1;setTimeout(function(){say(lines[id][0],lines[id][1])},moved?1150:300)}})},{threshold:.3});order.forEach(function(el){io.observe(el)})}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting||!on||!out)return;var id=e.target.id,i=order.indexOf(e.target);var wait=walkTo(i%2?'right':'left')||300,ln=!seen[id]?lines[id]:seen[id]===1&&again[id]?again[id]:null;if(ln){seen[id]=(seen[id]||0)+1;setTimeout(function(){say(ln[0],ln[1])},wait)}})},{threshold:.3});order.forEach(function(el){io.observe(el)})}
   var pokes=AR?[["هيه! تدغدغني.","laugh"],["تبا سيرتي الذاتية؟ تحصّلها فوق.","side"],["همم، شو أبني المرة الياية؟","think"],["أهلين! حيّاك الله.","laugh"]]:[["Hey! That tickles.","laugh"],["Want my CV? Hit Resume up top.","side"],["Hmm, what should I build next?","think"],["Ahlan! Welcome.","laugh"]],pk=0;
   body.addEventListener('click',function(){hop();var p=pokes[pk++%pokes.length];say(p[0],p[1])});
   document.getElementById('m-close').addEventListener('click',function(){on=false;M.classList.remove('in');bub.classList.remove('show');open.style.display='block';if(card){card.classList.remove('m-out');out=false}try{sessionStorage.setItem(KEY,1)}catch(e){}});
@@ -566,4 +586,55 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=doc
   if(!on){open.style.display='block';return}
   if(photo){if(window.scrollY>60){card.classList.add('m-out');out=true;setTimeout(function(){M.classList.add('in');setTimeout(function(){hop();say(L("I'm out of my photo and walking the page with you.","طلعت من صورتي وأمشي وياك في الصفحة."),"laugh",5200)},900)},600)}return}
   setTimeout(function(){M.classList.add('in');setTimeout(function(){hop();say(hello[0],hello[1],5200)},900)},1200);
+})();
+
+/* Text in motion: every section heading reveals in a different style, rotating through
+   rise, type, slide, pop and flip (EN + AR). Arabic is split by words only, never letters,
+   so the joined script stays intact. Skipped entirely under reduced motion. */
+(function(){
+  if(!window.gsap||!window.ScrollTrigger)return;
+  gsap.registerPlugin(ScrollTrigger);
+  var AR=document.documentElement.lang==='ar';
+  function wrap(el,chars){
+    var units=[];
+    (function walk(n){
+      [].slice.call(n.childNodes).forEach(function(c){
+        if(c.nodeType===1){walk(c);return}
+        if(c.nodeType!==3||!c.nodeValue.trim())return;
+        var f=document.createDocumentFragment();
+        c.nodeValue.split(/(\s+)/).forEach(function(p){
+          if(!p)return;
+          if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}
+          var w=document.createElement('span');w.className='tx-w';w.setAttribute('aria-hidden','true');
+          if(chars){p.split('').forEach(function(ch){var s=document.createElement('span');s.className='tx-c';s.textContent=ch;w.appendChild(s);units.push(s)})}
+          else{w.textContent=p;units.push(w)}
+          f.appendChild(w);
+        });
+        n.replaceChild(f,c);
+      });
+    })(el);
+    return units;
+  }
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',function(){
+    var hs=[].slice.call(document.querySelectorAll('main h2')).filter(function(h){return h.textContent.trim().length>1&&!h.dataset.tx});
+    var styles=['rise','type','slide','pop','flip'],done=[];
+    hs.forEach(function(h,i){
+      var st=styles[i%styles.length],orig=h.innerHTML;
+      h.dataset.tx=st;h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());
+      done.push(function(){h.innerHTML=orig;h.removeAttribute('aria-label');delete h.dataset.tx;h.classList.remove('tx-typing')});
+      var u=wrap(h,st==='type'&&!AR),trig={trigger:h,start:'top 86%',once:true};
+      if(st==='rise')gsap.fromTo(u,{y:'.7em',autoAlpha:0},{y:0,autoAlpha:1,duration:.6,ease:'power3.out',stagger:.06,scrollTrigger:trig});
+      else if(st==='type')gsap.fromTo(u,{autoAlpha:0},{autoAlpha:1,duration:.01,ease:'none',stagger:AR?.11:.035,scrollTrigger:trig,
+        onStart:function(){h.classList.add('tx-typing')},onComplete:function(){setTimeout(function(){h.classList.remove('tx-typing')},900)}});
+      else if(st==='slide')gsap.fromTo(u,{x:AR?36:-36,autoAlpha:0},{x:0,autoAlpha:1,duration:.55,ease:'power2.out',stagger:.05,scrollTrigger:trig});
+      else if(st==='pop')gsap.fromTo(u,{scale:.4,autoAlpha:0,transformOrigin:'50% 80%'},{scale:1,autoAlpha:1,duration:.5,ease:'back.out(2)',stagger:.05,scrollTrigger:trig});
+      else gsap.fromTo(u,{rotationX:-90,autoAlpha:0,transformPerspective:600,transformOrigin:'50% 100%'},{rotationX:0,autoAlpha:1,duration:.6,ease:'power3.out',stagger:.06,scrollTrigger:trig});
+    });
+    /* the small line above the hero headline types itself in on load */
+    var role=document.querySelector('.hero-role');
+    if(role&&!role.dataset.tx){role.dataset.tx='type';var ro=role.innerHTML;role.setAttribute('aria-label',role.textContent.trim());
+      done.push(function(){role.innerHTML=ro;role.removeAttribute('aria-label');delete role.dataset.tx});
+      gsap.fromTo(wrap(role,!AR),{autoAlpha:0},{autoAlpha:1,duration:.01,ease:'none',stagger:AR?.09:.022,delay:.3})}
+    return function(){done.forEach(function(f){f()})};
+  });
 })();
